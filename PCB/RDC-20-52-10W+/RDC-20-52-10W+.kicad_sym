@@ -1,0 +1,170 @@
+(kicad_symbol_lib
+	(version 20211014)
+	(generator kicad_symbol_editor)
+	(symbol "RDC-20-52-10W+"
+		(pin_names (offset 1.016))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(id 0)
+			(at -7.62 10.16 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "RDC-20-52-10W+"
+			(id 1)
+			(at 0 -10.16 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "RDC-20-52-10W+:RDC-20-52-10W+"
+			(id 2)
+			(at 0 -12.7 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "Datasheet" "https://www.minicircuits.com/pdfs/RDC-20-52-10W+.pdf"
+			(id 3)
+			(at 0 -15.24 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "Description" "Mini-Circuits SMT bi-directional coupler, 19 dB, 30-520 MHz, 10 W, case TT1491-7"
+			(id 4)
+			(at 0 -17.78 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "Manufacturer" "Mini-Circuits"
+			(id 5)
+			(at 0 -20.32 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "MPN" "RDC-20-52-10W+"
+			(id 6)
+			(at 0 -22.86 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "Case_Style" "TT1491-7"
+			(id 7)
+			(at 0 -25.4 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "ki_keywords" "RF coupler bidirectional Mini-Circuits"
+			(id 8)
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(property "ki_fp_filters" "RDC-20-52-10W+*"
+			(id 9)
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) hide)
+		)
+		(symbol "RDC-20-52-10W+_0_1"
+			(rectangle
+				(start -5.08 7.62)
+				(end 5.08 -7.62)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+			(polyline
+				(pts (xy -5.08 0) (xy -2.54 0))
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(polyline
+				(pts (xy -2.54 0) (xy 2.54 0))
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(polyline
+				(pts (xy 2.54 0) (xy 5.08 0))
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(polyline
+				(pts (xy 0 0) (xy 0 2.54) (xy 2.54 5.08) (xy 5.08 5.08))
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(polyline
+				(pts (xy 0 0) (xy 0 -2.54) (xy 2.54 -5.08) (xy 5.08 -5.08))
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(circle
+				(center -2.54 0)
+				(radius 0.508)
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(circle
+				(center 2.54 0)
+				(radius 0.508)
+				(stroke (width 0.254) (type default))
+				(fill (type none))
+			)
+			(text "19dB"
+				(at 0 6.35 0)
+				(effects (font (size 1.27 1.27)))
+			)
+		)
+		(symbol "RDC-20-52-10W+_1_1"
+			(pin passive line
+				(at -7.62 0 0)
+				(length 2.54)
+				(name "IN"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 7.62 5.08 180)
+				(length 2.54)
+				(name "CPL_F"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 7.62 -5.08 180)
+				(length 2.54)
+				(name "CPL_R"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at 0 10.16 270)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "6"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+	)
+)
