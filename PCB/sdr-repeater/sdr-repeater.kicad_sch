@@ -1434,6 +1434,172 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:D_Schottky"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Schottky"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Schottky diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode Schottky"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Schottky_0_1"
+				(polyline
+					(pts
+						(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Schottky_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:FerriteBead_Small"
 			(pin_numbers
 				(hide yes)
@@ -11194,7 +11360,7 @@
 	)
 	(text "ADC for SWR"
 		(exclude_from_sim no)
-		(at 241.046 337.058 0)
+		(at 614.426 395.478 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11257,6 +11423,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "017168c8-52e6-4556-8140-f2159064f19e")
+	)
+	(junction
+		(at 149.86 52.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "056479b5-26ee-47f3-bc69-32a56cb1f72d")
 	)
 	(junction
 		(at 149.86 74.93)
@@ -11427,16 +11599,16 @@
 		(uuid "32eb318d-011c-4ba4-af47-b61273e2fcf9")
 	)
 	(junction
+		(at 528.32 420.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "32f2b63c-2ede-47f6-8e06-287cef1c9dfe")
+	)
+	(junction
 		(at 72.39 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "330b348f-1055-40de-987a-e92a00899479")
-	)
-	(junction
-		(at 97.79 85.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "33c59205-3dc8-47aa-8448-2845d480af6e")
 	)
 	(junction
 		(at 412.75 299.72)
@@ -11475,6 +11647,18 @@
 		(uuid "3dc256e2-695e-4f45-b72d-51dca334a16e")
 	)
 	(junction
+		(at 149.86 54.61)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "40829ad3-65b9-4265-afde-83650c0e8cc3")
+	)
+	(junction
+		(at 554.99 420.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "40de65a1-c899-4f62-937d-75bbf2f0d121")
+	)
+	(junction
 		(at 306.07 176.53)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11491,6 +11675,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "47a44d84-7fa9-44c2-9540-d44d89fcaf28")
+	)
+	(junction
+		(at 542.29 394.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "47c27154-c64d-431f-b721-b7955fe861d8")
 	)
 	(junction
 		(at 312.42 45.72)
@@ -11637,10 +11827,10 @@
 		(uuid "75dc09b0-81d7-444f-b83a-a9a813fddc06")
 	)
 	(junction
-		(at 97.79 87.63)
+		(at 542.29 402.59)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "79735c18-9101-4769-b018-0fe729f69345")
+		(uuid "764d7344-25bf-4b53-b83b-8f9acb7b4d94")
 	)
 	(junction
 		(at 314.96 176.53)
@@ -11659,12 +11849,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7d2ecdc0-b8cd-4a01-b9e2-eeb5cfd60442")
-	)
-	(junction
-		(at 97.79 82.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7e308976-6a45-4722-9cf3-019808c00255")
 	)
 	(junction
 		(at 190.5 236.22)
@@ -11689,6 +11873,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "85b71c41-1ae7-416d-af35-2813144b71ec")
+	)
+	(junction
+		(at 149.86 57.15)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86c592f0-cf0b-4cde-8da2-6872422036d7")
 	)
 	(junction
 		(at 243.84 215.9)
@@ -11755,6 +11945,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "951befda-20d4-416b-b383-557644baefa3")
+	)
+	(junction
+		(at 554.99 394.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b70f4da-b2a9-402e-9d58-7c604c843540")
 	)
 	(junction
 		(at 412.75 280.67)
@@ -11913,6 +12109,12 @@
 		(uuid "c4632e9f-3628-4ac9-a4df-47cb9a15efe5")
 	)
 	(junction
+		(at 542.29 420.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c50ee3eb-cc7a-458c-a2fb-acbc2f4da901")
+	)
+	(junction
 		(at 72.39 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11925,12 +12127,6 @@
 		(uuid "c7e6c6a4-a0ec-46fc-8c69-9d9ac7af71c4")
 	)
 	(junction
-		(at 97.79 90.17)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c9aa4d54-96dc-4a5b-9bf4-f321ac88aadf")
-	)
-	(junction
 		(at 316.23 297.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11941,6 +12137,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ceaf5be1-56aa-4e5b-bffb-e38653d5026b")
+	)
+	(junction
+		(at 542.29 427.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d05c1828-128d-40d9-a37e-637d9fb5c350")
 	)
 	(junction
 		(at 72.39 82.55)
@@ -11959,12 +12161,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d4e02f93-2b73-4e65-a6c3-cd54ae034649")
-	)
-	(junction
-		(at 97.79 92.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d7a1125e-6427-45aa-a020-15c812bc44b4")
 	)
 	(junction
 		(at 443.23 302.26)
@@ -12063,6 +12259,12 @@
 		(uuid "f4bd3cdc-23b7-4cb4-8b2a-c4a75de65b60")
 	)
 	(junction
+		(at 528.32 394.97)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f5e58766-0c21-442a-bbdd-ee84fa5174e5")
+	)
+	(junction
 		(at 443.23 297.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -12099,6 +12301,10 @@
 		(uuid "fc86bff3-c842-4c2f-8d3b-30854bdd8cf1")
 	)
 	(no_connect
+		(at 595.63 403.86)
+		(uuid "185b2e1f-4de3-4e03-9f36-ed7e7e5303ba")
+	)
+	(no_connect
 		(at 327.66 133.35)
 		(uuid "1e54e625-73c0-43e8-b486-49777f580951")
 	)
@@ -12109,6 +12315,14 @@
 	(no_connect
 		(at 327.66 128.27)
 		(uuid "645bc26d-8d04-4626-b636-e079be21475d")
+	)
+	(no_connect
+		(at 595.63 408.94)
+		(uuid "9b3a18cd-a6cf-4399-a876-42429ec4a2f4")
+	)
+	(no_connect
+		(at 514.35 321.31)
+		(uuid "d0bf977a-de2b-495a-b4fc-68be858e5f3f")
 	)
 	(no_connect
 		(at 327.66 135.89)
@@ -12770,16 +12984,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 85.09) (xy 97.79 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ea53b01-3abb-4813-948d-d4bc912a7694")
-	)
-	(wire
-		(pts
 			(xy 222.25 224.79) (xy 222.25 227.33)
 		)
 		(stroke
@@ -12787,6 +12991,26 @@
 			(type default)
 		)
 		(uuid "1efd1dfe-5fb9-4925-955d-dc96d60405f2")
+	)
+	(wire
+		(pts
+			(xy 567.69 420.37) (xy 586.74 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f4a2ec1-e38a-4cb0-811d-d6635252c793")
+	)
+	(wire
+		(pts
+			(xy 524.51 420.37) (xy 528.32 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fb758ff-6882-435c-a767-4078ad4ff84a")
 	)
 	(wire
 		(pts
@@ -13040,6 +13264,16 @@
 	)
 	(wire
 		(pts
+			(xy 595.63 411.48) (xy 586.74 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ed15715-316f-45ac-a395-676bdae26962")
+	)
+	(wire
+		(pts
 			(xy 308.61 46.99) (xy 312.42 46.99)
 		)
 		(stroke
@@ -13057,6 +13291,16 @@
 			(type default)
 		)
 		(uuid "31206757-0dda-45ff-98b3-866f0f0a0f26")
+	)
+	(wire
+		(pts
+			(xy 542.29 394.97) (xy 560.07 394.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3170a7d1-6c7f-42e2-b6c5-e879a585f54e")
 	)
 	(wire
 		(pts
@@ -13090,6 +13334,16 @@
 	)
 	(wire
 		(pts
+			(xy 521.97 326.39) (xy 524.51 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "339406a0-9a72-4e9a-add1-6a3f2c16163c")
+	)
+	(wire
+		(pts
 			(xy 222.25 217.17) (xy 222.25 215.9)
 		)
 		(stroke
@@ -13107,16 +13361,6 @@
 			(type default)
 		)
 		(uuid "33c40010-9f2e-41d7-9bda-6ef66823b72e")
-	)
-	(wire
-		(pts
-			(xy 97.79 82.55) (xy 97.79 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34a230f2-cbf5-4a7a-8378-c97c3a15571e")
 	)
 	(wire
 		(pts
@@ -13290,6 +13534,16 @@
 	)
 	(wire
 		(pts
+			(xy 542.29 402.59) (xy 554.99 402.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dbf037b-db40-492d-af95-43735c9e8cfb")
+	)
+	(wire
+		(pts
 			(xy 43.18 31.75) (xy 72.39 31.75)
 		)
 		(stroke
@@ -13430,6 +13684,16 @@
 	)
 	(wire
 		(pts
+			(xy 528.32 427.99) (xy 542.29 427.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44f3de9b-2dc8-4fc5-a330-602d2cb0efa4")
+	)
+	(wire
+		(pts
 			(xy 314.96 176.53) (xy 314.96 177.8)
 		)
 		(stroke
@@ -13467,6 +13731,16 @@
 			(type default)
 		)
 		(uuid "46b3922b-f639-4b7d-b81a-9e6c30c1b3d2")
+	)
+	(wire
+		(pts
+			(xy 586.74 411.48) (xy 586.74 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "473e5d92-70ec-4779-ba3b-3e2bb8775b3f")
 	)
 	(wire
 		(pts
@@ -13560,6 +13834,16 @@
 	)
 	(wire
 		(pts
+			(xy 586.74 394.97) (xy 586.74 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d356553-4e87-4bab-8262-f4ddd58ccae4")
+	)
+	(wire
+		(pts
 			(xy 53.34 138.43) (xy 55.88 138.43)
 		)
 		(stroke
@@ -13610,6 +13894,16 @@
 	)
 	(wire
 		(pts
+			(xy 521.97 336.55) (xy 524.51 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f780692-bf23-45b3-b0fd-d72010b1e681")
+	)
+	(wire
+		(pts
 			(xy 344.17 138.43) (xy 327.66 138.43)
 		)
 		(stroke
@@ -13637,6 +13931,16 @@
 			(type default)
 		)
 		(uuid "51affdda-a41c-4765-8d20-da2dc060f1c9")
+	)
+	(wire
+		(pts
+			(xy 586.74 401.32) (xy 595.63 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52e33a80-d9bd-4b08-8aa8-9ceb80d61143")
 	)
 	(wire
 		(pts
@@ -13860,6 +14164,16 @@
 	)
 	(wire
 		(pts
+			(xy 528.32 420.37) (xy 534.67 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67196de6-2cd4-49da-97dc-bf457544f7fe")
+	)
+	(wire
+		(pts
 			(xy 274.32 143.51) (xy 276.86 143.51)
 		)
 		(stroke
@@ -14007,6 +14321,16 @@
 			(type default)
 		)
 		(uuid "6d07d41b-5c1e-43bb-a8aa-9b74479c2bef")
+	)
+	(wire
+		(pts
+			(xy 511.81 394.97) (xy 516.89 394.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d5df95b-0e17-4aca-9777-5e499b6984cb")
 	)
 	(wire
 		(pts
@@ -14480,6 +14804,16 @@
 	)
 	(wire
 		(pts
+			(xy 605.79 387.35) (xy 605.79 393.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "863b04df-a468-43b3-ba8b-bcc94b8ec9e6")
+	)
+	(wire
+		(pts
 			(xy 323.85 185.42) (xy 323.85 186.69)
 		)
 		(stroke
@@ -14487,6 +14821,16 @@
 			(type default)
 		)
 		(uuid "87125da2-b0c4-47fb-b052-fae286776892")
+	)
+	(wire
+		(pts
+			(xy 524.51 394.97) (xy 528.32 394.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87306fb7-bb95-4c0d-ac63-a5cff7ef226f")
 	)
 	(wire
 		(pts
@@ -14760,13 +15104,13 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 90.17) (xy 97.79 92.71)
+			(xy 567.69 394.97) (xy 586.74 394.97)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "96f9c707-c514-4538-ba6b-3b72c354a1b7")
+		(uuid "9630c542-5cd6-43ce-a77f-531f274c12ba")
 	)
 	(wire
 		(pts
@@ -15290,6 +15634,26 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 52.07) (xy 149.86 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3d6a217-f7b7-4308-95d8-85a90efa8d2f")
+	)
+	(wire
+		(pts
+			(xy 528.32 402.59) (xy 542.29 402.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3e3f764-5c5a-4ba4-a2a0-b7efc518998b")
+	)
+	(wire
+		(pts
 			(xy 271.78 55.88) (xy 279.4 55.88)
 		)
 		(stroke
@@ -15497,6 +15861,16 @@
 			(type default)
 		)
 		(uuid "c2414ebd-5897-4115-9894-5382d6c7a6ef")
+	)
+	(wire
+		(pts
+			(xy 542.29 420.37) (xy 560.07 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3541d07-a906-4a45-888b-0b9f0549c8cc")
 	)
 	(wire
 		(pts
@@ -15880,6 +16254,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 54.61) (xy 149.86 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd11b884-92e3-4096-b772-aeb94710fd1a")
+	)
+	(wire
+		(pts
 			(xy 379.73 68.58) (xy 379.73 71.12)
 		)
 		(stroke
@@ -16100,6 +16484,16 @@
 	)
 	(wire
 		(pts
+			(xy 528.32 394.97) (xy 534.67 394.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecdbe639-2ad2-4b65-809f-d71a7f60ed20")
+	)
+	(wire
+		(pts
 			(xy 204.47 227.33) (xy 204.47 226.06)
 		)
 		(stroke
@@ -16200,16 +16594,6 @@
 	)
 	(wire
 		(pts
-			(xy 97.79 87.63) (xy 97.79 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f57b0c80-042c-4ce5-b208-672f5b24954d")
-	)
-	(wire
-		(pts
 			(xy 379.73 66.04) (xy 379.73 68.58)
 		)
 		(stroke
@@ -16217,6 +16601,26 @@
 			(type default)
 		)
 		(uuid "f5886a78-56d8-42de-83c1-992821dae16e")
+	)
+	(wire
+		(pts
+			(xy 542.29 427.99) (xy 554.99 427.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8966c46-040a-41b4-b4dc-24d42e033263")
+	)
+	(wire
+		(pts
+			(xy 510.54 420.37) (xy 516.89 420.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f94d4465-2504-400f-afde-2d43fa0b9b86")
 	)
 	(wire
 		(pts
@@ -16428,6 +16832,16 @@
 		)
 		(uuid "60429d2a-0c74-4412-885f-97dd95333e13")
 	)
+	(label "reverse DC"
+		(at 570.23 420.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6388220e-f5c6-4412-8cb8-e900b72beedb")
+	)
 	(label "TCXO_CLK"
 		(at 269.24 123.19 180)
 		(effects
@@ -16558,6 +16972,36 @@
 		)
 		(uuid "b4de119b-fd18-49f5-804d-99273c275f89")
 	)
+	(label "Reverse vswr"
+		(at 510.54 420.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b8bb694e-daa2-4cde-874f-e85c8fe11ae3")
+	)
+	(label "Forward vswr"
+		(at 524.51 326.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9069a3d-cb19-4d0f-8594-f3c07c9dd795")
+	)
+	(label "Forward DC"
+		(at 570.23 394.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d7ed2818-8503-4930-8885-1e2ecfa869d6")
+	)
 	(label "VR_PA"
 		(at 276.86 105.41 180)
 		(effects
@@ -16588,6 +17032,16 @@
 		)
 		(uuid "e0eeea67-70a6-40bd-b082-0e3cf165215c")
 	)
+	(label "Forward vswr"
+		(at 511.81 394.97 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e1865d9c-f43b-4605-8728-a92c326a654b")
+	)
 	(label "UHF"
 		(at 447.04 289.56 0)
 		(effects
@@ -16607,6 +17061,16 @@
 			(justify left bottom)
 		)
 		(uuid "ec0ae42a-1487-4dec-88b3-c58fdd8bbd46")
+	)
+	(label "Reverse vswr"
+		(at 524.51 336.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f65ac09b-e38f-4f4f-be91-02900b7083ac")
 	)
 	(global_label "RFIC_RESET_N"
 		(shape input)
@@ -17280,6 +17744,30 @@
 			)
 		)
 	)
+	(global_label "SPI_MISO"
+		(shape input)
+		(at 615.95 406.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2a8949e9-600f-479f-bc7b-b0644c60c9ff")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 627.5833 406.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2C_SDA"
 		(shape input)
 		(at 72.39 52.07 180)
@@ -17616,6 +18104,30 @@
 			)
 		)
 	)
+	(global_label "GND"
+		(shape input)
+		(at 97.79 100.33 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "714892a3-e805-4860-89a8-1b500d1402ba")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.6457 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "+1V8"
 		(shape input)
 		(at 33.02 36.83 180)
@@ -17712,6 +18224,30 @@
 			)
 		)
 	)
+	(global_label "SPI_MOSI"
+		(shape input)
+		(at 615.95 403.86 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "89100b71-309f-420f-9a62-4dd91285ac81")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 627.5833 403.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2S_LRCLK"
 		(shape input)
 		(at 97.79 62.23 0)
@@ -17725,6 +18261,30 @@
 		(uuid "90e91fa4-c296-4846-9e59-f54a33dbcb33")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 110.6328 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "SPI_CLK"
+		(shape input)
+		(at 615.95 401.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9aa104ae-fa07-463a-8b4e-54fc2fb38413")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 626.5552 401.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17997,6 +18557,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "SPI_CS_ADC_N"
+		(shape input)
+		(at 615.95 408.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b607c81b-b364-4ac9-8ca6-aef7a80a4d52")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 632.3609 408.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -18511,6 +19095,17 @@
 		)
 		(uuid "7141d9d3-ff10-4ea7-81a0-fd605ac9e3e9")
 	)
+	(hierarchical_label "RF_ATT_DATA"
+		(shape input)
+		(at 97.79 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "76da2672-7123-4dbe-939c-78b43a05137a")
+	)
 	(hierarchical_label "RF_ATT_CLK"
 		(shape input)
 		(at 275.59 63.5 180)
@@ -18532,6 +19127,28 @@
 			(justify right)
 		)
 		(uuid "aa8c6c40-e25f-4b93-b026-f0b9391ef1f4")
+	)
+	(hierarchical_label "RF_ATT_LE2"
+		(shape input)
+		(at 97.79 90.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b75c4fbf-68d4-4738-b864-97abc1d3c266")
+	)
+	(hierarchical_label "RF_ATT_CLK"
+		(shape input)
+		(at 97.79 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dd7ddf34-2832-469d-90c9-feaafb466b28")
 	)
 	(hierarchical_label "RF_ATT_DATA"
 		(shape input)
@@ -19718,6 +20335,88 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 542.29 398.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0b5f8a07-f488-48a4-a87c-2d31291e582d")
+		(property "Reference" "C23"
+			(at 546.1 397.5099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100pf"
+			(at 546.1 400.0499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 541.3248 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 542.29 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 542.29 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "79bb5fa5-e3a9-4289-8fdd-a617b9cb9da6")
+		)
+		(pin "1"
+			(uuid "6ea62e23-b8e7-4b19-a841-3a9337506912")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -21012,6 +21711,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 542.29 427.99 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "15b2eed8-3dbc-4448-b1b2-15a41849b0f4")
+		(property "Reference" "#PWR055"
+			(at 542.29 434.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 542.29 432.1231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 542.29 427.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 542.29 427.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 542.29 427.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6d8242ea-e797-4f7f-a801-39c952951767")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 190.5 227.33 180)
 		(unit 1)
@@ -21307,6 +22085,85 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 542.29 402.59 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1d3cddb7-a8a6-4fdf-9f48-fecd330f3910")
+		(property "Reference" "#PWR054"
+			(at 542.29 408.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 542.29 406.7231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 542.29 402.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 542.29 402.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 542.29 402.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d3ec148b-e8a0-4f20-b2cb-d7e2ea13df47")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -21624,10 +22481,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "2572e499-3970-40a8-a275-e16fb251a22b")
 		(property "Reference" "U3"
-			(at 516.4933 318.77 0)
+			(at 503.682 326.644 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21638,7 +22494,7 @@
 			)
 		)
 		(property "Value" "RDC-20-52-10W+"
-			(at 516.4933 321.31 0)
+			(at 487.172 328.676 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21815,6 +22671,86 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 563.88 394.97 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "27fca01a-3a34-45cf-9ff7-5dcd3b937c8d")
+		(property "Reference" "R10"
+			(at 563.88 388.62 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "120"
+			(at 563.88 391.16 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 563.88 393.192 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 563.88 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 563.88 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "93f6dbe0-a152-4552-9e04-153cb6762121")
+		)
+		(pin "1"
+			(uuid "bb6fcf83-421f-484f-a09e-a3f075b7dd86")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -22055,6 +22991,85 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "FB7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 605.79 419.1 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2db7cbbb-f959-4c88-919b-84fc86dc67d1")
+		(property "Reference" "#PWR056"
+			(at 605.79 425.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 605.79 423.2331 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 605.79 419.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 605.79 419.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 605.79 419.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a11165fe-b508-423c-ab82-5dd654e437ec")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -22812,6 +23827,85 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 538.48 420.37 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c51c6da-e00a-4ba2-99a7-2774c4f43545")
+		(property "Reference" "D3"
+			(at 538.226 417.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT1504WH6327XTSA"
+			(at 539.242 416.306 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 538.48 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 538.48 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 538.48 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b4ec61a0-b998-4cc9-8fba-f2a0b7c3ac0b")
+		)
+		(pin "2"
+			(uuid "36023433-e8e9-4071-9d71-8540683e08b9")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -24586,6 +25680,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 538.48 394.97 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d7409a2-edee-4517-9f16-61ff3d612c2f")
+		(property "Reference" "D2"
+			(at 538.226 392.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BAT1504WH6327XTSA"
+			(at 539.242 390.906 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 538.48 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 538.48 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 538.48 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ea4b933-7c5d-40b5-82a2-9701c2ff720c")
+		)
+		(pin "2"
+			(uuid "1c251c32-db76-4515-92d7-c04d7c100feb")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:L")
 		(at 440.69 358.14 90)
 		(unit 1)
@@ -26212,6 +27385,86 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 563.88 420.37 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5ba24432-f797-46b2-9ec4-7357c5fbf313")
+		(property "Reference" "R13"
+			(at 563.88 414.02 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "120"
+			(at 563.88 416.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 563.88 418.592 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 563.88 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 563.88 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "df38d5d0-d664-40d3-a72d-176b3a3ee958")
+		)
+		(pin "1"
+			(uuid "246261c8-c399-4c74-bae3-83ae61c0ca0d")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:FerriteBead_Small")
 		(at 40.64 31.75 90)
 		(unit 1)
@@ -26524,6 +27777,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 605.79 387.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "61346b4d-afc4-4d04-8d09-3696d79bed3f")
+		(property "Reference" "#PWR016"
+			(at 605.79 391.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 605.79 383.2169 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 605.79 387.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 605.79 387.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 605.79 387.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fd19966a-cdf7-406c-a4cb-03edcd73fe47")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:L")
 		(at 194.31 251.46 0)
 		(unit 1)
@@ -26820,7 +28151,7 @@
 	)
 	(symbol
 		(lib_id "Analog_ADC:ADS1118IDGS")
-		(at 232.41 347.98 0)
+		(at 605.79 406.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26831,7 +28162,7 @@
 		(fields_autoplaced yes)
 		(uuid "63cf106e-aaeb-42b1-9749-d44a48e4084a")
 		(property "Reference" "U8"
-			(at 234.5533 332.74 0)
+			(at 607.9333 391.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26842,7 +28173,7 @@
 			)
 		)
 		(property "Value" "ADS1118IDGS"
-			(at 234.5533 335.28 0)
+			(at 607.9333 393.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26853,7 +28184,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 231.14 349.25 0)
+			(at 604.52 407.67 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26864,7 +28195,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/ads1118.pdf"
-			(at 209.55 337.82 0)
+			(at 582.93 396.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26875,7 +28206,7 @@
 			)
 		)
 		(property "Description" "Ultrasmall, Low-Power, SPI-Compatible, 16-Bit Analog-to-Digital Converter with Internal Reference and Temperature Sensor, VSSOP-10"
-			(at 232.41 347.98 0)
+			(at 605.79 406.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29069,6 +30400,86 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 520.7 394.97 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "814be9e3-6fa8-461a-9276-255b1eb4f6ef")
+		(property "Reference" "C22"
+			(at 520.7 387.35 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100pf"
+			(at 520.7 389.89 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 524.51 394.0048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 520.7 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 520.7 394.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c41b3dd2-0509-42f9-be24-6219f11c063f")
+		)
+		(pin "1"
+			(uuid "a6ba45ac-43d3-481c-8f41-cb70c6fa579e")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -31786,6 +33197,167 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 542.29 424.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b5dcfe35-e196-4540-9222-abe6e6c7d069")
+		(property "Reference" "C25"
+			(at 546.1 422.9099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100pf"
+			(at 546.1 425.4499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 541.3248 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 542.29 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 542.29 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2bee65d2-d041-4359-8789-0dddb1e2894c")
+		)
+		(pin "1"
+			(uuid "72cd3526-9305-4bd7-96c8-2b0c12c12be4")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 514.35 341.63 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b85ff4ce-a615-41e9-baf4-5331c8d4b7a3")
+		(property "Reference" "#PWR053"
+			(at 514.35 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 514.35 345.7631 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 514.35 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 514.35 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 514.35 341.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "57492180-b4af-4358-9a62-94c7a13c80a8")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:FerriteBead_Small")
 		(at 46.99 36.83 90)
 		(unit 1)
@@ -32395,6 +33967,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 528.32 424.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "be3115a3-610c-4f23-b9a6-d85a8319c9fd")
+		(property "Reference" "R11"
+			(at 530.86 422.9099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "49,9"
+			(at 530.86 425.4499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 530.098 424.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 528.32 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 528.32 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "989b80bb-5880-4854-8b98-19a64215869a")
+		)
+		(pin "1"
+			(uuid "f71e612a-28b9-40a3-a0d9-3b72a6412e4c")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 355.6 186.69 0)
 		(unit 1)
@@ -32657,6 +34311,168 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 554.99 398.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c3c3975a-5c5a-4def-bb50-d75af9179ca8")
+		(property "Reference" "R9"
+			(at 557.53 397.5099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10K"
+			(at 557.53 400.0499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 556.768 398.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 554.99 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 554.99 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "6f621468-894c-42d6-a265-a543011e5169")
+		)
+		(pin "1"
+			(uuid "f9f82375-2f76-4daa-b9a9-403c8e0068d0")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 520.7 420.37 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c6f8cb3a-1317-4b62-bdf3-c8d14958b22e")
+		(property "Reference" "C24"
+			(at 520.7 412.75 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100pf"
+			(at 520.7 415.29 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 524.51 419.4048 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 520.7 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 520.7 420.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "eaf19bfb-1e36-4100-85af-042c18d42fdd")
+		)
+		(pin "1"
+			(uuid "4f7d4e97-fb3a-4b2d-9056-5a34a0f8a69f")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -33729,6 +35545,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 554.99 424.18 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d3220ff5-0e27-4bf7-807e-69aa8fa7a9e9")
+		(property "Reference" "R12"
+			(at 557.53 422.9099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10K"
+			(at 557.53 425.4499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 556.768 424.18 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 554.99 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 554.99 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f41fec26-5bed-4daa-8283-91f11b6af7e9")
+		)
+		(pin "1"
+			(uuid "cbe60044-b0c4-4b33-a11a-c50528a931e2")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 231.14 120.65 0)
 		(unit 1)
@@ -33871,6 +35769,88 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 528.32 398.78 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d49a0896-d16c-497d-96fd-82d5a755ec94")
+		(property "Reference" "R8"
+			(at 530.86 397.5099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "49,9"
+			(at 530.86 400.0499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 530.098 398.78 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 528.32 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 528.32 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "484e0356-a930-4f1d-bd28-0e56a9dec84c")
+		)
+		(pin "1"
+			(uuid "97b25ca5-cb07-48eb-8e1f-45b57c36bf0f")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(reference "R8")
 					(unit 1)
 				)
 			)
