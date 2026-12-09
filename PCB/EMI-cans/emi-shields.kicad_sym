@@ -1,0 +1,1761 @@
+(kicad_symbol_lib (version 20251024) (generator "emi_shields_generator")
+  (generator_version "0.1")
+  (symbol "Shield_Can"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Can"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" ""
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "EMI/RF shield can (generic)"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Can_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Can_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S1721-46R"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S1721-46R"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clip_Harwin_S1721-46R"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://content.harwin.com/m/f9f98907d2413479/original/DRG-02196-Technical-Drawing-Datasheet-S1721R-pdf.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S1721-46R"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S1721-46R EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "2.23mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S1721-46R_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S1721-46R_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S1711-46R"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S1711-46R"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clip_Harwin_S1711-46R"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://content.harwin.com/m/bfd10d4459b50ec8/original/DRG-02194-Technical-Drawing-Datasheet-S1711-46R-pdf.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S1711-46R"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S1711-46R EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.55mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S1711-46R_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S1711-46R_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S03-10100300"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S03-10100300"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clips_Harwin_S03-10100300_10.15x10.15mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://content.harwin.com/asset/9d2105d8-3f3b-4215-9142-f06c96f06c62/DRG-03105-Technical-Drawing-Datasheet-S03-XXXXXXX0-pdf.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S03-10100300"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S03-10100300 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.15mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S03-10100300_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S03-10100300_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S02-20150300"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S02-20150300"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clips_Harwin_S02-20150300_20.2x15.2mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://content.harwin.com/asset/ca46d615-8350-44f2-8498-a35286f94f67/DRG-02145-Technical-Drawing-Datasheet-S02-XXXXXXX0-pdf.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S02-20150300"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S02-20150300 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.2mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S02-20150300_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S02-20150300_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S02-30200250"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S02-30200250"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clips_Harwin_S02-30200250_30.2x20.2mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://content.harwin.com/asset/ca46d615-8350-44f2-8498-a35286f94f67/DRG-02145-Technical-Drawing-Datasheet-S02-XXXXXXX0-pdf.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S02-30200250"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S02-30200250 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "2.7mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S02-30200250_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S02-30200250_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Harwin_S01-30300500"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Harwin_S01-30300500"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Clips_Harwin_S01-30300500_30.3x30.3mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://static.chipdip.ru/lib/490/DOC035490657.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Harwin"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "S01-30300500"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Harwin S01-30300500 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "5.3mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Harwin_S01-30300500_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Harwin_S01-30300500_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Laird_BMI-S-101"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Laird_BMI-S-101"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-101_13.66x12.7x2.54mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-101-sales.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Laird"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "BMI-S-101"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Laird BMI-S-101 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "2.54mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Laird_BMI-S-101_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Laird_BMI-S-101_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Laird_BMI-S-102"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Laird_BMI-S-102"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-102_16.5x16.5x3.6mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-102-sales.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Laird"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "BMI-S-102"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Laird BMI-S-102 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.6mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Laird_BMI-S-102_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Laird_BMI-S-102_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Laird_BMI-S-103"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Laird_BMI-S-103"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-103_26.21x26.21x5.08mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-103-sales.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Laird"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "BMI-S-103"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Laird BMI-S-103 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "5.08mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Laird_BMI-S-103_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Laird_BMI-S-103_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Laird_BMI-S-104"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Laird_BMI-S-104"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-104_32x32x6mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-104-sales.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Laird"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "BMI-S-104"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Laird BMI-S-104 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "6.0mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Laird_BMI-S-104_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Laird_BMI-S-104_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Laird_BMI-S-107"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Laird_BMI-S-107"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-107_44.37x44.37x9.75mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-107-sales.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Laird"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "BMI-S-107"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Laird BMI-S-107 EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "9.75mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Laird_BMI-S-107_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Laird_BMI-S-107_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Wurth_36903205S"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Wurth_36903205S"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Wurth_WE-SHC_36903205S_20.4x20.4x3.2mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36903205S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36903205S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Wurth 36903205S EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.2mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Wurth_36903205S_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Wurth_36903205S_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Wurth_36907406S"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Wurth_36907406S"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36907406S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36907406S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Wurth 36907406S EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "9.75mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Wurth_36907406S_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Wurth_36907406S_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Wurth_36103205S"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Wurth_36103205S"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Wurth_WE-SHC_36103205S_20.4x20.4x3mm_Frame"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36103205S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36103205S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Cover_MPN" "36003200S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Wurth 36103205S EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.0mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Wurth_36103205S_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Wurth_36103205S_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Cover_Wurth_36003200S"
+    (exclude_from_sim yes)
+    (in_bom yes)
+    (on_board no)
+    (property "Reference" "SHC"
+      (at 0 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Cover_Wurth_36003200S"
+      (at 0 -3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36003200S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36003200S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "EMI shield cover (BOM only)"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Cover_Wurth_36003200S_0_1"
+      (rectangle (start -3.81 2.54) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (text "COVER" (at 0 0 0)
+        (effects (font (size 1.0 1.0))))
+    )
+  )
+  (symbol "Shield_Wurth_36103166S"
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "SH"
+      (at 0 5.08 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Wurth_36103166S"
+      (at 0 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" "Shield_Wurth_WE-SHC_36103166S_16.5x16.5x3.6mm_Frame"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36103166S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36103166S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Cover_MPN" "36003160S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "Wurth 36103166S EMI shield"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Height" "3.6mm"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_keywords" "shield can EMI RF"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "ki_fp_filters" "Shield_*"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Wurth_36103166S_0_1"
+      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+      (polyline
+        (pts (xy 0 1.27) (xy 0 -0.635))
+        (stroke (width 0.1) (type solid)) (fill (type none)))
+    )
+    (symbol "Shield_Wurth_36103166S_1_1"
+      (pin passive line (at 0 -5.08 90) (length 2.54)
+        (name "GND" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27)))))
+    )
+  )
+  (symbol "Shield_Cover_Wurth_36003160S"
+    (exclude_from_sim yes)
+    (in_bom yes)
+    (on_board no)
+    (property "Reference" "SHC"
+      (at 0 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Value" "Shield_Cover_Wurth_36003160S"
+      (at 0 -3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Footprint" ""
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36003160S.pdf"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Manufacturer" "Wurth"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "MPN" "36003160S"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (property "Description" "EMI shield cover (BOM only)"
+      (at 0 0 0)
+      (hide yes)      (effects
+        (font
+          (size 1.27 1.27)
+        )
+      )
+    )
+    (symbol "Shield_Cover_Wurth_36003160S_0_1"
+      (rectangle (start -3.81 2.54) (end 3.81 -2.54)
+        (stroke (width 0.254) (type solid)) (fill (type background)))
+      (text "COVER" (at 0 0 0)
+        (effects (font (size 1.0 1.0))))
+    )
+  )
+)

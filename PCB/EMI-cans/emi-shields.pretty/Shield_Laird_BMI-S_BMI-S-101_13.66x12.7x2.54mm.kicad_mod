@@ -1,0 +1,385 @@
+(footprint "Shield_Laird_BMI-S_BMI-S-101_13.66x12.7x2.54mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "EMI/RF shield can")
+	(tags "shield can EMI RF Laird")
+	(property "Reference" "REF**"
+		(at 0 -8 0)
+		(layer "F.SilkS")
+		(uuid "3749d2ae-39e1-4255-9104-75b2cc9c3ad5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Shield_Laird_BMI-S_BMI-S-101_13.66x12.7x2.54mm"
+		(at 0 8 0)
+		(layer "F.Fab")
+		(uuid "7f8daaeb-37dc-4df8-a289-7fe999f4e0c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-101-sales.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd481894-f9b4-40d8-855a-d2c276821dcb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Laird BMI-S-101 EMI shield"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5e0dd7c4-cbd9-4979-9600-5d0a979b05c8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "Laird"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fc7069b8-4956-4d8b-ad6d-973f438497f7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "BMI-S-101"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5400cd6b-b183-4ae1-9126-a509653dd47c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Height" "2.54mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e240d357-aa62-4b75-b28c-d2c84a6e1f32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Keywords" "shield can EMI RF Laird"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a3038e8e-97c2-45f5-8e2a-9a42ad2dbbe6")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -7.43 -6.95)
+		(end 7.43 -6.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "093f0cc4-ec7b-4e2e-890b-e66b6ac1d274")
+	)
+	(fp_line
+		(start -7.43 6.95)
+		(end -7.43 -6.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ca823eb4-57a7-47f3-9472-24bd1c7b4124")
+	)
+	(fp_line
+		(start 7.43 -6.95)
+		(end 7.43 6.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7df12a99-8995-494a-87be-e09cbc635333")
+	)
+	(fp_line
+		(start 7.43 6.95)
+		(end -7.43 6.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2491a50f-c7c4-45d7-a866-8ce6e9e28f4d")
+	)
+	(fp_line
+		(start -6.63 -6.15)
+		(end 6.63 -6.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "95b27c95-be76-473d-92b4-a3a411e6f3e8")
+	)
+	(fp_line
+		(start -6.63 6.15)
+		(end -6.63 -6.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "9cebb2b7-8a6c-41e0-aa29-836e20fd2eb9")
+	)
+	(fp_line
+		(start 6.63 -6.15)
+		(end 6.63 6.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "c81a5be5-94db-4dc2-96e9-c6324885393d")
+	)
+	(fp_line
+		(start 6.63 6.15)
+		(end -6.63 6.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "Cmts.User")
+		(uuid "33d3a8a7-39e2-4eae-a58f-7f5f15b2fb91")
+	)
+	(fp_line
+		(start -7.48 -7)
+		(end 7.48 -7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d0277f70-6bde-47cd-aa88-683f37525512")
+	)
+	(fp_line
+		(start -7.48 7)
+		(end -7.48 -7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "eddf00ca-12dc-44d4-bea6-a126deb7c27f")
+	)
+	(fp_line
+		(start 7.48 -7)
+		(end 7.48 7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3346e15f-096c-4ab7-8d03-cc144de424ca")
+	)
+	(fp_line
+		(start 7.48 7)
+		(end -7.48 7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8e6bb0e1-233b-402a-ada7-6d84abb09a68")
+	)
+	(fp_line
+		(start -6.83 -6.35)
+		(end 6.83 -6.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "59b5dc68-a13d-4fb2-b381-7cf0cd6107bd")
+	)
+	(fp_line
+		(start -6.83 6.35)
+		(end -6.83 -6.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "979e4b4f-7f0d-4143-89d4-0a7529e87dfc")
+	)
+	(fp_line
+		(start 6.83 -6.35)
+		(end 6.83 6.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "046dd9ff-f35d-41a6-a5a5-0df6e1e2feae")
+	)
+	(fp_line
+		(start 6.83 6.35)
+		(end -6.83 6.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b696add3-5bf0-47b6-bb5c-739caec8798a")
+	)
+	(fp_text user "inner H clear ~2.34mm"
+		(at 0 0 0)
+		(layer "Cmts.User")
+		(uuid "0c335b96-e36f-4cde-b39b-08ddf26c0d9e")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -6.73 -6.25)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d503dd95-2041-4cba-97a3-e7e545b6ccf6")
+	)
+	(pad "1" smd roundrect
+		(at -6.73 -4.685)
+		(size 1 2.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "af8254bd-cdab-4730-8b43-64db3b66678e")
+	)
+	(pad "1" smd roundrect
+		(at -6.73 4.685)
+		(size 1 2.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "eb100d24-1e28-4da4-9fcd-18d65ad11e6e")
+	)
+	(pad "1" smd roundrect
+		(at -6.73 6.25)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "a6720814-6b15-4686-b8ef-858483e0f6ef")
+	)
+	(pad "1" smd roundrect
+		(at -5.4 -6.25)
+		(size 1.66 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7a905dfb-2fbb-4db3-b452-51bfeebbd935")
+	)
+	(pad "1" smd roundrect
+		(at -5.4 6.25)
+		(size 1.66 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "4d4e8411-1fb2-483b-afce-e3ac49bff1f0")
+	)
+	(pad "1" smd roundrect
+		(at 0 -6.25)
+		(size 3.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "409e359a-afca-4d38-b413-a77b33cfd888")
+	)
+	(pad "1" smd roundrect
+		(at 0 6.25)
+		(size 3.8 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "97cc97f8-bd25-4391-9451-0e78ea457e1a")
+	)
+	(pad "1" smd roundrect
+		(at 5.4 -6.25)
+		(size 1.66 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d3b2280d-deb4-40e1-bae6-cabbc3643406")
+	)
+	(pad "1" smd roundrect
+		(at 5.4 6.25)
+		(size 1.66 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "04052764-a90e-4950-b270-84a426f7d996")
+	)
+	(pad "1" smd roundrect
+		(at 6.73 -6.25)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "5b4b398b-7870-4604-b1ca-a53a9428de05")
+	)
+	(pad "1" smd roundrect
+		(at 6.73 -4.685)
+		(size 1 2.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "cce5bb1a-8b0d-4fb1-ab46-cbaf20947d62")
+	)
+	(pad "1" smd roundrect
+		(at 6.73 4.685)
+		(size 1 2.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7fc924e8-bdce-49d4-b9a1-ee87cfad2d5a")
+	)
+	(pad "1" smd roundrect
+		(at 6.73 6.25)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "0cb36ebf-deef-4bd7-af2e-645be0e418dd")
+	)
+	(embedded_fonts no)
+	(model "${EMI_SHIELDS_3D}/emi-shields.3dshapes/Laird_BMI-S-101.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
