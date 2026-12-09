@@ -1,0 +1,5746 @@
+(kicad_symbol_lib
+	(version 20251024)
+	(generator "SDR-lib-consolidate")
+	(generator_version "1.0")
+	(symbol "ADS1118IDGSR" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
+	    (property "Reference" "U" (id 0) (at 0 2.54 0)
+	      (effects (font (size 1.524 1.524)))
+	    )
+	    (property "Value" "ADS1118IDGSR" (id 1) (at 0 0 0)
+	      (effects (font (size 1.524 1.524)))
+	    )
+	    (property "Footprint" "DGS0010A_N" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27) italic) hide)
+	    )
+	    (property "Datasheet" "https://www.ti.com/lit/gpn/ads1118" (id 3) (at 0 0 0)
+	      (effects (font (size 1.27 1.27) italic) hide)
+	    )
+	    (property "ki_keywords" "ADS1118IDGSR" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (property "ki_locked" "" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (property "ki_fp_filters" "DGS0010A_N DGS0010A_M DGS0010A_L" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (symbol "ADS1118IDGSR_0_1"
+	      (polyline
+	        (pts
+	          (xy -20.32 -10.16)
+	          (xy 20.32 -10.16)
+	        )
+	        (stroke (width 0.2032) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy 20.32 -10.16)
+	          (xy 20.32 10.16)
+	        )
+	        (stroke (width 0.2032) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy 20.32 10.16)
+	          (xy -20.32 10.16)
+	        )
+	        (stroke (width 0.2032) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy -20.32 10.16)
+	          (xy -20.32 -10.16)
+	        )
+	        (stroke (width 0.2032) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (pin input line (at 25.4 5.08 180) (length 5.08)
+	        (name "SCLK" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 25.4 2.54 180) (length 5.08)
+	        (name "CS_N" (effects (font (size 1.27 1.27))))
+	        (number "2" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at 25.4 -7.62 180) (length 5.08)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "3" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at -25.4 0 0) (length 5.08)
+	        (name "AIN0" (effects (font (size 1.27 1.27))))
+	        (number "4" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at -25.4 -2.54 0) (length 5.08)
+	        (name "AIN1" (effects (font (size 1.27 1.27))))
+	        (number "5" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at -25.4 -5.08 0) (length 5.08)
+	        (name "AIN2" (effects (font (size 1.27 1.27))))
+	        (number "6" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at -25.4 -7.62 0) (length 5.08)
+	        (name "AIN3" (effects (font (size 1.27 1.27))))
+	        (number "7" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at -25.4 5.08 0) (length 5.08)
+	        (name "VDD" (effects (font (size 1.27 1.27))))
+	        (number "8" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 25.4 0 180) (length 5.08)
+	        (name "DOUT_DRDY_N" (effects (font (size 1.27 1.27))))
+	        (number "9" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 25.4 -2.54 180) (length 5.08)
+	        (name "DIN" (effects (font (size 1.27 1.27))))
+	        (number "10" (effects (font (size 1.27 1.27))))
+	      )
+	    )
+	  )
+	(symbol "Shield_Can"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Can"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" ""
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" ""
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "EMI/RF shield can (generic)"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Can_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Can_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S1721-46R"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S1721-46R"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clip_Harwin_S1721-46R"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://content.harwin.com/m/f9f98907d2413479/original/DRG-02196-Technical-Drawing-Datasheet-S1721R-pdf.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S1721-46R"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S1721-46R EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "2.23mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S1721-46R_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S1721-46R_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S1711-46R"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S1711-46R"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clip_Harwin_S1711-46R"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://content.harwin.com/m/bfd10d4459b50ec8/original/DRG-02194-Technical-Drawing-Datasheet-S1711-46R-pdf.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S1711-46R"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S1711-46R EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.55mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S1711-46R_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S1711-46R_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S03-10100300"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S03-10100300"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clips_Harwin_S03-10100300_10.15x10.15mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://content.harwin.com/asset/9d2105d8-3f3b-4215-9142-f06c96f06c62/DRG-03105-Technical-Drawing-Datasheet-S03-XXXXXXX0-pdf.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S03-10100300"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S03-10100300 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.15mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S03-10100300_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S03-10100300_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S02-20150300"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S02-20150300"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clips_Harwin_S02-20150300_20.2x15.2mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://content.harwin.com/asset/ca46d615-8350-44f2-8498-a35286f94f67/DRG-02145-Technical-Drawing-Datasheet-S02-XXXXXXX0-pdf.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S02-20150300"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S02-20150300 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.2mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S02-20150300_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S02-20150300_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S02-30200250"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S02-30200250"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clips_Harwin_S02-30200250_30.2x20.2mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://content.harwin.com/asset/ca46d615-8350-44f2-8498-a35286f94f67/DRG-02145-Technical-Drawing-Datasheet-S02-XXXXXXX0-pdf.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S02-30200250"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S02-30200250 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "2.7mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S02-30200250_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S02-30200250_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Harwin_S01-30300500"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Harwin_S01-30300500"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Clips_Harwin_S01-30300500_30.3x30.3mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://static.chipdip.ru/lib/490/DOC035490657.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Harwin"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "S01-30300500"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Harwin S01-30300500 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "5.3mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Harwin_S01-30300500_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Harwin_S01-30300500_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Laird_BMI-S-101"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Laird_BMI-S-101"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-101_13.66x12.7x2.54mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-101-sales.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Laird"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "BMI-S-101"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Laird BMI-S-101 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "2.54mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Laird_BMI-S-101_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Laird_BMI-S-101_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Laird_BMI-S-102"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Laird_BMI-S-102"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-102_16.5x16.5x3.6mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-102-sales.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Laird"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "BMI-S-102"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Laird BMI-S-102 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.6mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Laird_BMI-S-102_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Laird_BMI-S-102_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Laird_BMI-S-103"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Laird_BMI-S-103"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-103_26.21x26.21x5.08mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-103-sales.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Laird"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "BMI-S-103"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Laird BMI-S-103 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "5.08mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Laird_BMI-S-103_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Laird_BMI-S-103_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Laird_BMI-S-104"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Laird_BMI-S-104"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-104_32x32x6mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-104-sales.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Laird"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "BMI-S-104"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Laird BMI-S-104 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "6.0mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Laird_BMI-S-104_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Laird_BMI-S-104_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Laird_BMI-S-107"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Laird_BMI-S-107"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Laird_BMI-S_BMI-S-107_44.37x44.37x9.75mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.laird.com/sites/default/files/bmi-s-107-sales.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Laird"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "BMI-S-107"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Laird BMI-S-107 EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "9.75mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Laird_BMI-S-107_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Laird_BMI-S-107_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Wurth_36903205S"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Wurth_36903205S"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Wurth_WE-SHC_36903205S_20.4x20.4x3.2mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36903205S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36903205S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Wurth 36903205S EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.2mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Wurth_36903205S_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Wurth_36903205S_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Wurth_36907406S"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Wurth_36907406S"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36907406S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36907406S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Wurth 36907406S EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "9.75mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Wurth_36907406S_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Wurth_36907406S_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Wurth_36103205S"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Wurth_36103205S"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Wurth_WE-SHC_36103205S_20.4x20.4x3mm_Frame"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36103205S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36103205S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Cover_MPN" "36003200S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Wurth 36103205S EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.0mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Wurth_36103205S_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Wurth_36103205S_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Cover_Wurth_36003200S"
+	    (exclude_from_sim yes)
+	    (in_bom yes)
+	    (on_board no)
+	    (property "Reference" "SHC"
+	      (at 0 3.81 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Cover_Wurth_36003200S"
+	      (at 0 -3.81 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" ""
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36003200S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36003200S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "EMI shield cover (BOM only)"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Cover_Wurth_36003200S_0_1"
+	      (rectangle (start -3.81 2.54) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (text "COVER" (at 0 0 0)
+	        (effects (font (size 1.0 1.0))))
+	    )
+	  )
+	(symbol "Shield_Wurth_36103166S"
+	    (exclude_from_sim no)
+	    (in_bom yes)
+	    (on_board yes)
+	    (property "Reference" "SH"
+	      (at 0 5.08 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Wurth_36103166S"
+	      (at 0 -6.35 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" "Shield_Wurth_WE-SHC_36103166S_16.5x16.5x3.6mm_Frame"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36103166S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36103166S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Cover_MPN" "36003160S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "Wurth 36103166S EMI shield"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Height" "3.6mm"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_keywords" "shield can EMI RF"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "ki_fp_filters" "Shield_*"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Wurth_36103166S_0_1"
+	      (rectangle (start -3.81 3.81) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (rectangle (start -2.54 2.54) (end 2.54 -1.27)
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy -1.27 1.27) (xy 1.27 1.27))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	      (polyline
+	        (pts (xy 0 1.27) (xy 0 -0.635))
+	        (stroke (width 0.1) (type solid)) (fill (type none)))
+	    )
+	    (symbol "Shield_Wurth_36103166S_1_1"
+	      (pin passive line (at 0 -5.08 90) (length 2.54)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27)))))
+	    )
+	  )
+	(symbol "Shield_Cover_Wurth_36003160S"
+	    (exclude_from_sim yes)
+	    (in_bom yes)
+	    (on_board no)
+	    (property "Reference" "SHC"
+	      (at 0 3.81 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Value" "Shield_Cover_Wurth_36003160S"
+	      (at 0 -3.81 0)
+	      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Footprint" ""
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Datasheet" "https://www.we-online.com/components/products/datasheet/36003160S.pdf"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Manufacturer" "Wurth"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "MPN" "36003160S"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (property "Description" "EMI shield cover (BOM only)"
+	      (at 0 0 0)
+	      (hide yes)      (effects
+	        (font
+	          (size 1.27 1.27)
+	        )
+	      )
+	    )
+	    (symbol "Shield_Cover_Wurth_36003160S_0_1"
+	      (rectangle (start -3.81 2.54) (end 3.81 -2.54)
+	        (stroke (width 0.254) (type solid)) (fill (type background)))
+	      (text "COVER" (at 0 0 0)
+	        (effects (font (size 1.0 1.0))))
+	    )
+	  )
+	(symbol "PE42820"
+			(pin_names (offset 0.254))
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(id 0)
+				(at 0 13.97 0)
+				(effects (font (size 1.27 1.27))))
+			(property "Value" "PE42820"
+				(id 1)
+				(at 0 -13.97 0)
+				(effects (font (size 1.27 1.27))))
+			(property "Footprint" "PE42820:PE42820"
+				(id 2)
+				(at 0 -16.51 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "Datasheet" "https://www.psemi.com/pdf/datasheets/pe42820ds.pdf"
+				(id 3)
+				(at 0 -19.05 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "Description" "pSemi UltraCMOS SPDT RF switch, 30-2700 MHz, +43 dBm CW, QFN-32 5x5mm"
+				(id 4)
+				(at 0 -21.59 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "Manufacturer" "pSemi"
+				(id 5)
+				(at 0 -24.13 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "MPN" "PE42820B-X"
+				(id 6)
+				(at 0 -26.67 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "ki_keywords" "RF SPDT switch pSemi UltraCMOS PE42820"
+				(id 7)
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(property "ki_fp_filters" "PE42820*"
+				(id 8)
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) hide))
+			(symbol "PE42820_0_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(text "SPDT"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(symbol "PE42820_1_1"
+				(pin passive line
+					(at -12.7 8.89 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "1"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 6.35 0)
+					(length 2.54)
+					(name "RF1"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "2"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "3"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "4"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 -1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "5"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 -3.81 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "6"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 -6.35 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "7"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -12.7 -8.89 0)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "8"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -8.89 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "9"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -6.35 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "10"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -3.81 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "11"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin power_in line
+					(at -1.27 -12.7 90)
+					(length 2.54)
+					(name "VDD"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "12"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin input line
+					(at 1.27 -12.7 90)
+					(length 2.54)
+					(name "V1"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "13"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 3.81 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "14"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 6.35 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "15"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 8.89 -12.7 90)
+					(length 2.54)
+					(name "VSS_EXT"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "16"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 8.89 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "24"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 6.35 180)
+					(length 2.54)
+					(name "RF2"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "23"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 3.81 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "22"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 1.27 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "21"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 -1.27 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "20"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 -3.81 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "19"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 -6.35 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "18"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 12.7 -8.89 180)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "17"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -8.89 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "32"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -6.35 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "31"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -3.81 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "30"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at -1.27 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "29"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 1.27 12.7 270)
+					(length 2.54)
+					(name "RFC"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "28"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 3.81 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "27"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 6.35 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "26"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin passive line
+					(at 8.89 12.7 270)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "25"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+				(pin power_in line
+					(at 0 -15.24 90)
+					(length 2.54)
+					(name "EP"
+						(effects (font (size 1.016 1.016)))
+					)
+					(number "33"
+						(effects (font (size 1.016 1.016)))
+					)
+				)
+			)
+		)
+	(symbol "RDC-20-52-10W+"
+			(pin_names (offset 1.016))
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(id 0)
+				(at -7.62 10.16 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Value" "RDC-20-52-10W+"
+				(id 1)
+				(at 0 -10.16 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Footprint" "RDC-20-52-10W+:RDC-20-52-10W+"
+				(id 2)
+				(at 0 -12.7 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "Datasheet" "https://www.minicircuits.com/pdfs/RDC-20-52-10W+.pdf"
+				(id 3)
+				(at 0 -15.24 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "Description" "Mini-Circuits SMT bi-directional coupler, 19 dB, 30-520 MHz, 10 W, case TT1491-7"
+				(id 4)
+				(at 0 -17.78 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "Manufacturer" "Mini-Circuits"
+				(id 5)
+				(at 0 -20.32 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "MPN" "RDC-20-52-10W+"
+				(id 6)
+				(at 0 -22.86 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "Case_Style" "TT1491-7"
+				(id 7)
+				(at 0 -25.4 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "ki_keywords" "RF coupler bidirectional Mini-Circuits"
+				(id 8)
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(property "ki_fp_filters" "RDC-20-52-10W+*"
+				(id 9)
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) hide)
+			)
+			(symbol "RDC-20-52-10W+_0_1"
+				(rectangle
+					(start -5.08 7.62)
+					(end 5.08 -7.62)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+				(polyline
+					(pts (xy -5.08 0) (xy -2.54 0))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy -2.54 0) (xy 2.54 0))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 2.54 0) (xy 5.08 0))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 0) (xy 0 2.54) (xy 2.54 5.08) (xy 5.08 5.08))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(polyline
+					(pts (xy 0 0) (xy 0 -2.54) (xy 2.54 -5.08) (xy 5.08 -5.08))
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(circle
+					(center -2.54 0)
+					(radius 0.508)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(circle
+					(center 2.54 0)
+					(radius 0.508)
+					(stroke (width 0.254) (type default))
+					(fill (type none))
+				)
+				(text "19dB"
+					(at 0 6.35 0)
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(symbol "RDC-20-52-10W+_1_1"
+				(pin passive line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "IN"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "1"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "2"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 2.54)
+					(name "CPL_F"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "3"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 2.54)
+					(name "CPL_R"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "4"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin no_connect line
+					(at 0 10.16 270)
+					(length 2.54)
+					(name "NC"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "5"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "OUT"
+						(effects (font (size 1.27 1.27)))
+					)
+					(number "6"
+						(effects (font (size 1.27 1.27)))
+					)
+				)
+			)
+		)
+	(symbol "1773455" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+	    (property "Reference" "J" (id 0) (at -6.85 7.62 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Value" "1773455" (id 1) (at -6.35 -10.16 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Footprint" "1773455:PHOENIX_1773455" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MF" "Phoenix Contact" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MAXIMUM_PACKAGE_HEIGHT" "" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Package" "None" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Price" "None" (id 7) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Check_prices" "https://www.snapeda.com/parts/1773455/Phoenix+Contact/view-part/?ref=eda" (id 8) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "STANDARD" "Manufacturer Recommendations" (id 9) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "PARTREV" "" (id 10) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "SnapEDA_Link" "https://www.snapeda.com/parts/1773455/Phoenix+Contact/view-part/?ref=snap" (id 11) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MP" "1773455" (id 12) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Description" "\n                        \n                            Pluggable Header 7.62mm 12AWG 630V 16A 5 Position Combicon Power Series | Phoenix Contact 1773455\n                        \n" (id 13) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Availability" "Not in stock" (id 14) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MANUFACTURER" "PHOENIX" (id 15) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (symbol "1773455_0_0"
+	      (rectangle (start -5.715 4.7625) (end -4.1275 5.3975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -5.715 2.2225) (end -4.1275 2.8575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -5.715 -0.3175) (end -4.1275 0.3175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -5.715 -2.8575) (end -4.1275 -2.2225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -5.715 -5.3975) (end -4.1275 -4.7625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -6.35 -7.62) (end 6.35 7.62)
+	        (stroke (width 0.254)) (fill (type background))
+	      )
+	      (pin passive line (at -10.16 5.08 0) (length 5.08)
+	        (name "1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -10.16 2.54 0) (length 5.08)
+	        (name "2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -10.16 0.0 0) (length 5.08)
+	        (name "3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -10.16 -2.54 0) (length 5.08)
+	        (name "4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -10.16 -5.08 0) (length 5.08)
+	        (name "5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	    )
+	  )
+	(symbol "SX1255IWLTRT" (pin_names (offset 0.254)) (in_bom yes) (on_board yes)
+	    (property "Reference" "U" (id 0) (at 25.4 10.16 0)
+	      (effects (font (size 1.524 1.524)))
+	    )
+	    (property "Value" "SX1255IWLTRT" (id 1) (at 25.4 7.62 0)
+	      (effects (font (size 1.524 1.524)))
+	    )
+	    (property "Footprint" "MLPQW-32_SEM" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27) italic) hide)
+	    )
+	    (property "Datasheet" "SX1255IWLTRT" (id 3) (at 0 0 0)
+	      (effects (font (size 1.27 1.27) italic) hide)
+	    )
+	    (property "ki_keywords" "SX1255IWLTRT" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (property "ki_locked" "" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (property "ki_fp_filters" "MLPQW-32_SEM MLPQW-32_SEM-M MLPQW-32_SEM-L" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) hide)
+	    )
+	    (symbol "SX1255IWLTRT_0_1"
+	      (polyline
+	        (pts
+	          (xy 7.62 5.08)
+	          (xy 7.62 -45.72)
+	        )
+	        (stroke (width 0.127) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy 7.62 -45.72)
+	          (xy 43.18 -45.72)
+	        )
+	        (stroke (width 0.127) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy 43.18 -45.72)
+	          (xy 43.18 5.08)
+	        )
+	        (stroke (width 0.127) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts
+	          (xy 43.18 5.08)
+	          (xy 7.62 5.08)
+	        )
+	        (stroke (width 0.127) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (pin power_in line (at 0 0 0) (length 7.62)
+	        (name "VR_PA" (effects (font (size 1.27 1.27))))
+	        (number "1" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at 0 -2.54 0) (length 7.62)
+	        (name "VBAT1" (effects (font (size 1.27 1.27))))
+	        (number "2" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at 0 -5.08 0) (length 7.62)
+	        (name "VR_ANA1" (effects (font (size 1.27 1.27))))
+	        (number "3" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 0 -7.62 0) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "4" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at 0 -10.16 0) (length 7.62)
+	        (name "VR_DIG" (effects (font (size 1.27 1.27))))
+	        (number "5" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 0 -12.7 0) (length 7.62)
+	        (name "XTA" (effects (font (size 1.27 1.27))))
+	        (number "6" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 0 -15.24 0) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "7" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 0 -17.78 0) (length 7.62)
+	        (name "XTB" (effects (font (size 1.27 1.27))))
+	        (number "8" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 0 -20.32 0) (length 7.62)
+	        (name "RESET" (effects (font (size 1.27 1.27))))
+	        (number "9" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 0 -22.86 0) (length 7.62)
+	        (name "CLK_OUT" (effects (font (size 1.27 1.27))))
+	        (number "10" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 0 -25.4 0) (length 7.62)
+	        (name "CLK_IN" (effects (font (size 1.27 1.27))))
+	        (number "11" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 0 -27.94 0) (length 7.62)
+	        (name "Q_IN" (effects (font (size 1.27 1.27))))
+	        (number "12" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 0 -30.48 0) (length 7.62)
+	        (name "I_IN" (effects (font (size 1.27 1.27))))
+	        (number "13" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 0 -33.02 0) (length 7.62)
+	        (name "Q_OUT" (effects (font (size 1.27 1.27))))
+	        (number "14" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 0 -35.56 0) (length 7.62)
+	        (name "I_OUT" (effects (font (size 1.27 1.27))))
+	        (number "15" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_in line (at 0 -38.1 0) (length 7.62)
+	        (name "VBAT2" (effects (font (size 1.27 1.27))))
+	        (number "16" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 50.8 -40.64 180) (length 7.62)
+	        (name "SCK" (effects (font (size 1.27 1.27))))
+	        (number "17" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 50.8 -38.1 180) (length 7.62)
+	        (name "MISO" (effects (font (size 1.27 1.27))))
+	        (number "18" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 50.8 -35.56 180) (length 7.62)
+	        (name "MOSI" (effects (font (size 1.27 1.27))))
+	        (number "19" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 50.8 -33.02 180) (length 7.62)
+	        (name "NSS" (effects (font (size 1.27 1.27))))
+	        (number "20" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -30.48 180) (length 7.62)
+	        (name "DIO0" (effects (font (size 1.27 1.27))))
+	        (number "21" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -27.94 180) (length 7.62)
+	        (name "DIO1" (effects (font (size 1.27 1.27))))
+	        (number "22" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -25.4 180) (length 7.62)
+	        (name "DIO2" (effects (font (size 1.27 1.27))))
+	        (number "23" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -22.86 180) (length 7.62)
+	        (name "DIO3" (effects (font (size 1.27 1.27))))
+	        (number "24" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -20.32 180) (length 7.62)
+	        (name "VR_ANA2" (effects (font (size 1.27 1.27))))
+	        (number "25" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 50.8 -17.78 180) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "26" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin input line (at 50.8 -15.24 180) (length 7.62)
+	        (name "RF_IN" (effects (font (size 1.27 1.27))))
+	        (number "27" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 50.8 -12.7 180) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "28" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 50.8 -10.16 180) (length 7.62)
+	        (name "RF_ON" (effects (font (size 1.27 1.27))))
+	        (number "29" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin output line (at 50.8 -7.62 180) (length 7.62)
+	        (name "RF_OP" (effects (font (size 1.27 1.27))))
+	        (number "30" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 50.8 -5.08 180) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "31" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin bidirectional line (at 50.8 -2.54 180) (length 7.62)
+	        (name "VBAT3" (effects (font (size 1.27 1.27))))
+	        (number "32" (effects (font (size 1.27 1.27))))
+	      )
+	      (pin power_out line (at 50.8 0 180) (length 7.62)
+	        (name "GND" (effects (font (size 1.27 1.27))))
+	        (number "33" (effects (font (size 1.27 1.27))))
+	      )
+	    )
+	  )
+	(symbol "86093967113755ELF" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+	    (property "Reference" "J" (id 0) (at -7.62 41.91 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Value" "86093967113755ELF" (id 1) (at -7.62 -45.72 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Footprint" "86093967113755ELF:AMPHENOL_86093967113755ELF" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "DigiKey_Part_Number" "609-5279-ND" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "SnapEDA_Link" "https://www.snapeda.com/parts/86093967113755ELF/Amphenol/view-part/?ref=snap" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MAXIMUM_PACKAGE_HEIGHT" "11.1mm" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Package" "None" (id 7) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Check_prices" "https://www.snapeda.com/parts/86093967113755ELF/Amphenol/view-part/?ref=eda" (id 8) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "STANDARD" "Manufacturer Recommendations" (id 9) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "PARTREV" "F" (id 10) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MF" "Amphenol FCI" (id 11) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MP" "86093967113755ELF" (id 12) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Description" "\n                        \n                            Conn; Rect; DIN 41612; Header; 96 Pos; Style C; Rt Angle; Class II, 3mm Tail | Amphenol FCI (Amphenol CS) 86093967113755ELF\n                        \n" (id 13) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MANUFACTURER" "Amphenol" (id 14) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "SNAPEDA_PN" "86093967113755ELF" (id 15) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (symbol "86093967113755ELF_1_0"
+	      (polyline
+	        (pts (xy -7.62 38.1) (xy -5.715 38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 37.7825) (end -5.3975 38.4175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 35.56) (xy -5.715 35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 35.2425) (end -5.3975 35.8775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 33.02) (xy -5.715 33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 32.7025) (end -5.3975 33.3375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 30.48) (xy -5.715 30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 30.1625) (end -5.3975 30.7975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 27.94) (xy -5.715 27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 27.6225) (end -5.3975 28.2575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 25.4) (xy -5.715 25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 25.0825) (end -5.3975 25.7175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 22.86) (xy -5.715 22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 22.5425) (end -5.3975 23.1775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 20.32) (xy -5.715 20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 20.0025) (end -5.3975 20.6375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 17.78) (xy -5.715 17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 17.4625) (end -5.3975 18.0975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 15.24) (xy -5.715 15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 14.9225) (end -5.3975 15.5575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 12.7) (xy -5.715 12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 12.3825) (end -5.3975 13.0175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 10.16) (xy -5.715 10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 9.8425) (end -5.3975 10.4775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 7.62) (xy -5.715 7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 7.3025) (end -5.3975 7.9375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 5.08) (xy -5.715 5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 4.7625) (end -5.3975 5.3975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 2.54) (xy -5.715 2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 2.2225) (end -5.3975 2.8575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 0.0) (xy -5.715 0.0)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -0.3175) (end -5.3975 0.3175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 38.1) (xy 5.715 38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 37.7825) (end 6.985 38.4175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 35.56) (xy 5.715 35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 35.2425) (end 6.985 35.8775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 33.02) (xy 5.715 33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 32.7025) (end 6.985 33.3375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 30.48) (xy 5.715 30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 30.1625) (end 6.985 30.7975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 27.94) (xy 5.715 27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 27.6225) (end 6.985 28.2575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 25.4) (xy 5.715 25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 25.0825) (end 6.985 25.7175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 22.86) (xy 5.715 22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 22.5425) (end 6.985 23.1775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 20.32) (xy 5.715 20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 20.0025) (end 6.985 20.6375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 17.78) (xy 5.715 17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 17.4625) (end 6.985 18.0975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 15.24) (xy 5.715 15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 14.9225) (end 6.985 15.5575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 12.7) (xy 5.715 12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 12.3825) (end 6.985 13.0175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 10.16) (xy 5.715 10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 9.8425) (end 6.985 10.4775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 7.62) (xy 5.715 7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 7.3025) (end 6.985 7.9375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 5.08) (xy 5.715 5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 4.7625) (end 6.985 5.3975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 2.54) (xy 5.715 2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 2.2225) (end 6.985 2.8575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 0.0) (xy 5.715 0.0)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -0.3175) (end 6.985 0.3175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -2.54) (xy -5.715 -2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -2.8575) (end -5.3975 -2.2225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -5.08) (xy -5.715 -5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -5.3975) (end -5.3975 -4.7625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -7.62) (xy -5.715 -7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -7.9375) (end -5.3975 -7.3025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -10.16) (xy -5.715 -10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -10.4775) (end -5.3975 -9.8425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -12.7) (xy -5.715 -12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -13.0175) (end -5.3975 -12.3825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -15.24) (xy -5.715 -15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -15.5575) (end -5.3975 -14.9225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -17.78) (xy -5.715 -17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -18.0975) (end -5.3975 -17.4625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -20.32) (xy -5.715 -20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -20.6375) (end -5.3975 -20.0025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -22.86) (xy -5.715 -22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -23.1775) (end -5.3975 -22.5425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -25.4) (xy -5.715 -25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -25.7175) (end -5.3975 -25.0825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -27.94) (xy -5.715 -27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -28.2575) (end -5.3975 -27.6225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -30.48) (xy -5.715 -30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -30.7975) (end -5.3975 -30.1625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -33.02) (xy -5.715 -33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -33.3375) (end -5.3975 -32.7025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -35.56) (xy -5.715 -35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -35.8775) (end -5.3975 -35.2425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -38.1) (xy -5.715 -38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -38.4175) (end -5.3975 -37.7825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -40.64) (xy -5.715 -40.64)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -40.9575) (end -5.3975 -40.3225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -2.54) (xy 5.715 -2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -2.8575) (end 6.985 -2.2225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -5.08) (xy 5.715 -5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -5.3975) (end 6.985 -4.7625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -7.62) (xy 5.715 -7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -7.9375) (end 6.985 -7.3025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -10.16) (xy 5.715 -10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -10.4775) (end 6.985 -9.8425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -12.7) (xy 5.715 -12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -13.0175) (end 6.985 -12.3825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -15.24) (xy 5.715 -15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -15.5575) (end 6.985 -14.9225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -17.78) (xy 5.715 -17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -18.0975) (end 6.985 -17.4625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -20.32) (xy 5.715 -20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -20.6375) (end 6.985 -20.0025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -22.86) (xy 5.715 -22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -23.1775) (end 6.985 -22.5425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -25.4) (xy 5.715 -25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -25.7175) (end 6.985 -25.0825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -27.94) (xy 5.715 -27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -28.2575) (end 6.985 -27.6225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -30.48) (xy 5.715 -30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -30.7975) (end 6.985 -30.1625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -33.02) (xy 5.715 -33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -33.3375) (end 6.985 -32.7025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -35.56) (xy 5.715 -35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -35.8775) (end 6.985 -35.2425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -38.1) (xy 5.715 -38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -38.4175) (end 6.985 -37.7825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy 7.62 -40.64) (xy 5.715 -40.64)) (stroke (width 0.254))
+	      )
+	      (rectangle (start 5.3975 -40.9575) (end 6.985 -40.3225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -7.62 -43.18) (end 7.62 40.64)
+	        (stroke (width 0.254)) (fill (type background))
+	      )
+	      (pin passive line (at -12.7 38.1 0) (length 5.08)
+	        (name "A1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 38.1 180.0) (length 5.08)
+	        (name "B1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 35.56 0) (length 5.08)
+	        (name "A2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 33.02 0) (length 5.08)
+	        (name "A3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 30.48 0) (length 5.08)
+	        (name "A4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 27.94 0) (length 5.08)
+	        (name "A5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 25.4 0) (length 5.08)
+	        (name "A6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 22.86 0) (length 5.08)
+	        (name "A7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 20.32 0) (length 5.08)
+	        (name "A8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 17.78 0) (length 5.08)
+	        (name "A9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 15.24 0) (length 5.08)
+	        (name "A10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 12.7 0) (length 5.08)
+	        (name "A11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 10.16 0) (length 5.08)
+	        (name "A12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 7.62 0) (length 5.08)
+	        (name "A13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 5.08 0) (length 5.08)
+	        (name "A14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 2.54 0) (length 5.08)
+	        (name "A15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 0.0 0) (length 5.08)
+	        (name "A16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 35.56 180.0) (length 5.08)
+	        (name "B2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 33.02 180.0) (length 5.08)
+	        (name "B3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 30.48 180.0) (length 5.08)
+	        (name "B4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 27.94 180.0) (length 5.08)
+	        (name "B5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 25.4 180.0) (length 5.08)
+	        (name "B6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 22.86 180.0) (length 5.08)
+	        (name "B7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 20.32 180.0) (length 5.08)
+	        (name "B8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 17.78 180.0) (length 5.08)
+	        (name "B9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 15.24 180.0) (length 5.08)
+	        (name "B10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 12.7 180.0) (length 5.08)
+	        (name "B11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 10.16 180.0) (length 5.08)
+	        (name "B12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 7.62 180.0) (length 5.08)
+	        (name "B13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 5.08 180.0) (length 5.08)
+	        (name "B14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 2.54 180.0) (length 5.08)
+	        (name "B15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 0.0 180.0) (length 5.08)
+	        (name "B16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -2.54 0) (length 5.08)
+	        (name "A17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -2.54 180.0) (length 5.08)
+	        (name "B17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -5.08 0) (length 5.08)
+	        (name "A18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -7.62 0) (length 5.08)
+	        (name "A19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -10.16 0) (length 5.08)
+	        (name "A20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -12.7 0) (length 5.08)
+	        (name "A21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -15.24 0) (length 5.08)
+	        (name "A22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -17.78 0) (length 5.08)
+	        (name "A23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -20.32 0) (length 5.08)
+	        (name "A24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -22.86 0) (length 5.08)
+	        (name "A25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -25.4 0) (length 5.08)
+	        (name "A26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -27.94 0) (length 5.08)
+	        (name "A27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -30.48 0) (length 5.08)
+	        (name "A28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -33.02 0) (length 5.08)
+	        (name "A29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -35.56 0) (length 5.08)
+	        (name "A30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -38.1 0) (length 5.08)
+	        (name "A31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -40.64 0) (length 5.08)
+	        (name "A32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -5.08 180.0) (length 5.08)
+	        (name "B18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -7.62 180.0) (length 5.08)
+	        (name "B19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -10.16 180.0) (length 5.08)
+	        (name "B20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -12.7 180.0) (length 5.08)
+	        (name "B21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -15.24 180.0) (length 5.08)
+	        (name "B22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -17.78 180.0) (length 5.08)
+	        (name "B23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -20.32 180.0) (length 5.08)
+	        (name "B24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -22.86 180.0) (length 5.08)
+	        (name "B25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -25.4 180.0) (length 5.08)
+	        (name "B26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -27.94 180.0) (length 5.08)
+	        (name "B27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -30.48 180.0) (length 5.08)
+	        (name "B28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -33.02 180.0) (length 5.08)
+	        (name "B29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -35.56 180.0) (length 5.08)
+	        (name "B30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -38.1 180.0) (length 5.08)
+	        (name "B31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 12.7 -40.64 180.0) (length 5.08)
+	        (name "B32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	    )
+	    (symbol "86093967113755ELF_2_0"
+	      (polyline
+	        (pts (xy -7.62 38.1) (xy -5.715 38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 37.7825) (end -5.3975 38.4175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 35.56) (xy -5.715 35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 35.2425) (end -5.3975 35.8775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 33.02) (xy -5.715 33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 32.7025) (end -5.3975 33.3375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 30.48) (xy -5.715 30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 30.1625) (end -5.3975 30.7975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 27.94) (xy -5.715 27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 27.6225) (end -5.3975 28.2575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 25.4) (xy -5.715 25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 25.0825) (end -5.3975 25.7175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 22.86) (xy -5.715 22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 22.5425) (end -5.3975 23.1775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 20.32) (xy -5.715 20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 20.0025) (end -5.3975 20.6375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 17.78) (xy -5.715 17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 17.4625) (end -5.3975 18.0975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 15.24) (xy -5.715 15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 14.9225) (end -5.3975 15.5575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 12.7) (xy -5.715 12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 12.3825) (end -5.3975 13.0175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 10.16) (xy -5.715 10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 9.8425) (end -5.3975 10.4775)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 7.62) (xy -5.715 7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 7.3025) (end -5.3975 7.9375)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 5.08) (xy -5.715 5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 4.7625) (end -5.3975 5.3975)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 2.54) (xy -5.715 2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 2.2225) (end -5.3975 2.8575)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 0.0) (xy -5.715 0.0)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -0.3175) (end -5.3975 0.3175)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -2.54) (xy -5.715 -2.54)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -2.8575) (end -5.3975 -2.2225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -5.08) (xy -5.715 -5.08)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -5.3975) (end -5.3975 -4.7625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -7.62) (xy -5.715 -7.62)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -7.9375) (end -5.3975 -7.3025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -10.16) (xy -5.715 -10.16)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -10.4775) (end -5.3975 -9.8425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -12.7) (xy -5.715 -12.7)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -13.0175) (end -5.3975 -12.3825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -15.24) (xy -5.715 -15.24)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -15.5575) (end -5.3975 -14.9225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -17.78) (xy -5.715 -17.78)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -18.0975) (end -5.3975 -17.4625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -20.32) (xy -5.715 -20.32)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -20.6375) (end -5.3975 -20.0025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -22.86) (xy -5.715 -22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -23.1775) (end -5.3975 -22.5425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -25.4) (xy -5.715 -25.4)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -25.7175) (end -5.3975 -25.0825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -27.94) (xy -5.715 -27.94)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -28.2575) (end -5.3975 -27.6225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -30.48) (xy -5.715 -30.48)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -30.7975) (end -5.3975 -30.1625)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -33.02) (xy -5.715 -33.02)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -33.3375) (end -5.3975 -32.7025)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -35.56) (xy -5.715 -35.56)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -35.8775) (end -5.3975 -35.2425)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -38.1) (xy -5.715 -38.1)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -38.4175) (end -5.3975 -37.7825)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (polyline
+	        (pts (xy -7.62 -40.64) (xy -5.715 -40.64)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -6.985 -40.9575) (end -5.3975 -40.3225)
+	        (stroke (width 0.1)) (fill (type outline))
+	      )
+	      (rectangle (start -7.62 -43.18) (end 7.62 40.64)
+	        (stroke (width 0.254)) (fill (type background))
+	      )
+	      (pin passive line (at -12.7 38.1 0) (length 5.08)
+	        (name "C1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 35.56 0) (length 5.08)
+	        (name "C2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 33.02 0) (length 5.08)
+	        (name "C3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 30.48 0) (length 5.08)
+	        (name "C4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 27.94 0) (length 5.08)
+	        (name "C5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 25.4 0) (length 5.08)
+	        (name "C6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 22.86 0) (length 5.08)
+	        (name "C7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 20.32 0) (length 5.08)
+	        (name "C8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 17.78 0) (length 5.08)
+	        (name "C9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 15.24 0) (length 5.08)
+	        (name "C10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 12.7 0) (length 5.08)
+	        (name "C11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 10.16 0) (length 5.08)
+	        (name "C12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 7.62 0) (length 5.08)
+	        (name "C13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 5.08 0) (length 5.08)
+	        (name "C14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 2.54 0) (length 5.08)
+	        (name "C15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 0.0 0) (length 5.08)
+	        (name "C16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -2.54 0) (length 5.08)
+	        (name "C17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -5.08 0) (length 5.08)
+	        (name "C18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -7.62 0) (length 5.08)
+	        (name "C19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -10.16 0) (length 5.08)
+	        (name "C20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -12.7 0) (length 5.08)
+	        (name "C21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -15.24 0) (length 5.08)
+	        (name "C22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -17.78 0) (length 5.08)
+	        (name "C23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -20.32 0) (length 5.08)
+	        (name "C24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -22.86 0) (length 5.08)
+	        (name "C25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -25.4 0) (length 5.08)
+	        (name "C26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -27.94 0) (length 5.08)
+	        (name "C27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -30.48 0) (length 5.08)
+	        (name "C28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -33.02 0) (length 5.08)
+	        (name "C29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -35.56 0) (length 5.08)
+	        (name "C30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -38.1 0) (length 5.08)
+	        (name "C31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -12.7 -40.64 0) (length 5.08)
+	        (name "C32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	    )
+	  )
+	(symbol "86093968114755V1LF" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+	    (property "Reference" "J" (id 0) (at -10.16 85.09 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Value" "86093968114755V1LF" (id 1) (at -10.16 -86.36 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Footprint" "86093968114755V1LF:AMPHENOL_86093968114755V1LF" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "DigiKey_Part_Number" "609-3571-ND" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "SnapEDA_Link" "https://www.snapeda.com/parts/86093968114755V1LF/Amphenol/view-part/?ref=snap" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MAXIMUM_PACKAGE_HEIGHT" "11.6 mm" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Package" "None" (id 7) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Check_prices" "https://www.snapeda.com/parts/86093968114755V1LF/Amphenol/view-part/?ref=eda" (id 8) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "STANDARD" "Manufacturer Recommendations" (id 9) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "PARTREV" "F" (id 10) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MF" "Amphenol ICC" (id 11) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MP" "86093968114755V1LF" (id 12) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Description" "\n                        \n                            Conn;Rect;SldrtoBrd;RackConn;96Cnts;Solder;STR;4mmLTail;ClassII | Amphenol FCI (Amphenol CS) 86093968114755V1LF\n                        \n" (id 13) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MANUFACTURER" "Amphenol ICC" (id 14) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (symbol "86093968114755V1LF_0_0"
+	      (polyline
+	        (pts (xy -10.16 30.48) (xy -8.89 30.48)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 31.115) (mid -8.89 30.48) (end -8.255 29.845)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 33.02) (xy -8.89 33.02)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 33.655) (mid -8.89 33.02) (end -8.255 32.385)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 35.56) (xy -8.89 35.56)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 36.195) (mid -8.89 35.56) (end -8.255 34.925)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 38.1) (xy -8.89 38.1)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 38.735) (mid -8.89 38.1) (end -8.255 37.465)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 40.64) (xy -8.89 40.64)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 41.275) (mid -8.89 40.64) (end -8.255 40.005)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 43.18) (xy -8.89 43.18)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 43.815) (mid -8.89 43.18) (end -8.255 42.545)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 45.72) (xy -8.89 45.72)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 46.355) (mid -8.89 45.72) (end -8.255 45.085)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 48.26) (xy -8.89 48.26)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 48.895) (mid -8.89 48.26) (end -8.255 47.625)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 50.8) (xy -8.89 50.8)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 51.435) (mid -8.89 50.8) (end -8.255 50.165)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 55.88) (xy -8.89 55.88)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 56.515) (mid -8.89 55.88) (end -8.255 55.245)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 58.42) (xy -8.89 58.42)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 59.055) (mid -8.89 58.42) (end -8.255 57.785)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 60.96) (xy -8.89 60.96)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 61.595) (mid -8.89 60.96) (end -8.255 60.325)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 63.5) (xy -8.89 63.5)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 64.135) (mid -8.89 63.5) (end -8.255 62.865)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 66.04) (xy -8.89 66.04)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 66.675) (mid -8.89 66.04) (end -8.255 65.405)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 68.58) (xy -8.89 68.58)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 69.215) (mid -8.89 68.58) (end -8.255 67.945)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 71.12) (xy -8.89 71.12)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 71.755) (mid -8.89 71.12) (end -8.255 70.485)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 73.66) (xy -8.89 73.66)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 74.295) (mid -8.89 73.66) (end -8.255 73.025)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 76.2) (xy -8.89 76.2)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 76.835) (mid -8.89 76.2) (end -8.255 75.565)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 78.74) (xy -8.89 78.74)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 79.375) (mid -8.89 78.74) (end -8.255 78.105)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 81.28) (xy -8.89 81.28)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 81.915) (mid -8.89 81.28) (end -8.255 80.645)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 2.54) (xy -8.89 2.54)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 3.175) (mid -8.89 2.54) (end -8.255 1.905)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 5.08) (xy -8.89 5.08)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 5.715) (mid -8.89 5.08) (end -8.255 4.445)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 7.62) (xy -8.89 7.62)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 8.255) (mid -8.89 7.62) (end -8.255 6.985)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 10.16) (xy -8.89 10.16)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 10.795) (mid -8.89 10.16) (end -8.255 9.525)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 12.7) (xy -8.89 12.7)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 13.335) (mid -8.89 12.7) (end -8.255 12.065)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 15.24) (xy -8.89 15.24)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 15.875) (mid -8.89 15.24) (end -8.255 14.605)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 17.78) (xy -8.89 17.78)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 18.415) (mid -8.89 17.78) (end -8.255 17.145)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 27.94) (xy -8.89 27.94)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -10.16 25.4) (xy -8.89 25.4)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 28.575) (mid -8.89 27.94) (end -8.255 27.305)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 26.035) (mid -8.89 25.4) (end -8.255 24.765)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 53.34) (xy -8.89 53.34)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 53.975) (mid -8.89 53.34) (end -8.255 52.705)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.89 22.86) (mid -8.704 22.411) (end -8.255 22.225)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 23.495) (mid -8.704 23.309) (end -8.89 22.86)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.89 20.32) (mid -8.704 19.871) (end -8.255 19.685)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 20.955) (mid -8.704 20.769) (end -8.89 20.32)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 20.32) (xy -8.89 20.32)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -10.16 22.86) (xy -8.89 22.86)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -53.34) (xy -8.89 -53.34)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -52.705) (mid -8.89 -53.34) (end -8.255 -53.975)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -50.8) (xy -8.89 -50.8)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -50.165) (mid -8.89 -50.8) (end -8.255 -51.435)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -48.26) (xy -8.89 -48.26)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -47.625) (mid -8.89 -48.26) (end -8.255 -48.895)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -45.72) (xy -8.89 -45.72)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -45.085) (mid -8.89 -45.72) (end -8.255 -46.355)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -43.18) (xy -8.89 -43.18)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -42.545) (mid -8.89 -43.18) (end -8.255 -43.815)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -40.64) (xy -8.89 -40.64)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -40.005) (mid -8.89 -40.64) (end -8.255 -41.275)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -38.1) (xy -8.89 -38.1)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -37.465) (mid -8.89 -38.1) (end -8.255 -38.735)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -35.56) (xy -8.89 -35.56)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -34.925) (mid -8.89 -35.56) (end -8.255 -36.195)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -33.02) (xy -8.89 -33.02)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -32.385) (mid -8.89 -33.02) (end -8.255 -33.655)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -27.94) (xy -8.89 -27.94)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -27.305) (mid -8.89 -27.94) (end -8.255 -28.575)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -25.4) (xy -8.89 -25.4)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -24.765) (mid -8.89 -25.4) (end -8.255 -26.035)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -22.86) (xy -8.89 -22.86)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -22.225) (mid -8.89 -22.86) (end -8.255 -23.495)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -20.32) (xy -8.89 -20.32)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -19.685) (mid -8.89 -20.32) (end -8.255 -20.955)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -17.78) (xy -8.89 -17.78)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -17.145) (mid -8.89 -17.78) (end -8.255 -18.415)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -15.24) (xy -8.89 -15.24)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -14.605) (mid -8.89 -15.24) (end -8.255 -15.875)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -12.7) (xy -8.89 -12.7)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -12.065) (mid -8.89 -12.7) (end -8.255 -13.335)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -10.16) (xy -8.89 -10.16)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -9.525) (mid -8.89 -10.16) (end -8.255 -10.795)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -7.62) (xy -8.89 -7.62)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -6.985) (mid -8.89 -7.62) (end -8.255 -8.255)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -5.08) (xy -8.89 -5.08)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -4.445) (mid -8.89 -5.08) (end -8.255 -5.715)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -2.54) (xy -8.89 -2.54)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -1.905) (mid -8.89 -2.54) (end -8.255 -3.175)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -81.28) (xy -8.89 -81.28)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -80.645) (mid -8.89 -81.28) (end -8.255 -81.915)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -78.74) (xy -8.89 -78.74)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -78.105) (mid -8.89 -78.74) (end -8.255 -79.375)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -76.2) (xy -8.89 -76.2)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -75.565) (mid -8.89 -76.2) (end -8.255 -76.835)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -73.66) (xy -8.89 -73.66)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -73.025) (mid -8.89 -73.66) (end -8.255 -74.295)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -71.12) (xy -8.89 -71.12)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -70.485) (mid -8.89 -71.12) (end -8.255 -71.755)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -68.58) (xy -8.89 -68.58)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -67.945) (mid -8.89 -68.58) (end -8.255 -69.215)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -66.04) (xy -8.89 -66.04)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -65.405) (mid -8.89 -66.04) (end -8.255 -66.675)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -55.88) (xy -8.89 -55.88)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -58.42) (xy -8.89 -58.42)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -55.245) (mid -8.89 -55.88) (end -8.255 -56.515)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 -57.785) (mid -8.89 -58.42) (end -8.255 -59.055)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -30.48) (xy -8.89 -30.48)) (stroke (width 0.254))
+	      )
+	      (arc (start -8.255 -29.845) (mid -8.89 -30.48) (end -8.255 -31.115)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.89 -60.96) (mid -8.704 -61.409) (end -8.255 -61.595)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 -60.325) (mid -8.704 -60.511) (end -8.89 -60.96)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.89 -63.5) (mid -8.704 -63.949) (end -8.255 -64.135)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start -8.255 -62.865) (mid -8.704 -63.051) (end -8.89 -63.5)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -63.5) (xy -8.89 -63.5)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -10.16 -60.96) (xy -8.89 -60.96)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 10.16 30.48) (xy 8.89 30.48)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 31.115) (mid 8.89 30.48) (end 8.255 29.845)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 33.02) (xy 8.89 33.02)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 33.655) (mid 8.89 33.02) (end 8.255 32.385)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 35.56) (xy 8.89 35.56)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 36.195) (mid 8.89 35.56) (end 8.255 34.925)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 38.1) (xy 8.89 38.1)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 38.735) (mid 8.89 38.1) (end 8.255 37.465)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 40.64) (xy 8.89 40.64)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 41.275) (mid 8.89 40.64) (end 8.255 40.005)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 43.18) (xy 8.89 43.18)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 43.815) (mid 8.89 43.18) (end 8.255 42.545)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 45.72) (xy 8.89 45.72)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 46.355) (mid 8.89 45.72) (end 8.255 45.085)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 48.26) (xy 8.89 48.26)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 48.895) (mid 8.89 48.26) (end 8.255 47.625)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 50.8) (xy 8.89 50.8)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 51.435) (mid 8.89 50.8) (end 8.255 50.165)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 55.88) (xy 8.89 55.88)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 56.515) (mid 8.89 55.88) (end 8.255 55.245)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 58.42) (xy 8.89 58.42)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 59.055) (mid 8.89 58.42) (end 8.255 57.785)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 60.96) (xy 8.89 60.96)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 61.595) (mid 8.89 60.96) (end 8.255 60.325)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 63.5) (xy 8.89 63.5)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 64.135) (mid 8.89 63.5) (end 8.255 62.865)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 66.04) (xy 8.89 66.04)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 66.675) (mid 8.89 66.04) (end 8.255 65.405)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 68.58) (xy 8.89 68.58)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 69.215) (mid 8.89 68.58) (end 8.255 67.945)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 71.12) (xy 8.89 71.12)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 71.755) (mid 8.89 71.12) (end 8.255 70.485)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 73.66) (xy 8.89 73.66)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 74.295) (mid 8.89 73.66) (end 8.255 73.025)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 76.2) (xy 8.89 76.2)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 76.835) (mid 8.89 76.2) (end 8.255 75.565)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 78.74) (xy 8.89 78.74)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 79.375) (mid 8.89 78.74) (end 8.255 78.105)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 81.28) (xy 8.89 81.28)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 81.915) (mid 8.89 81.28) (end 8.255 80.645)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 2.54) (xy 8.89 2.54)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 3.175) (mid 8.89 2.54) (end 8.255 1.905)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 5.08) (xy 8.89 5.08)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 5.715) (mid 8.89 5.08) (end 8.255 4.445)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 7.62) (xy 8.89 7.62)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 8.255) (mid 8.89 7.62) (end 8.255 6.985)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 10.16) (xy 8.89 10.16)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 10.795) (mid 8.89 10.16) (end 8.255 9.525)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 12.7) (xy 8.89 12.7)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 13.335) (mid 8.89 12.7) (end 8.255 12.065)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 15.24) (xy 8.89 15.24)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 15.875) (mid 8.89 15.24) (end 8.255 14.605)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 17.78) (xy 8.89 17.78)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 18.415) (mid 8.89 17.78) (end 8.255 17.145)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 27.94) (xy 8.89 27.94)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 10.16 25.4) (xy 8.89 25.4)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 28.575) (mid 8.89 27.94) (end 8.255 27.305)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start 8.255 26.035) (mid 8.89 25.4) (end 8.255 24.765)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 53.34) (xy 8.89 53.34)) (stroke (width 0.254))
+	      )
+	      (arc (start 8.255 53.975) (mid 8.89 53.34) (end 8.255 52.705)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start 8.89 22.86) (mid 8.704 22.411) (end 8.255 22.225)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start 8.255 23.495) (mid 8.704 23.309) (end 8.89 22.86)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start 8.89 20.32) (mid 8.704 19.871) (end 8.255 19.685)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (arc (start 8.255 20.955) (mid 8.704 20.769) (end 8.89 20.32)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 10.16 20.32) (xy 8.89 20.32)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 10.16 22.86) (xy 8.89 22.86)) (stroke (width 0.254))
+	      )
+	      (rectangle (start -10.16 -83.82) (end 10.16 83.82)
+	        (stroke (width 0.254)) (fill (type background))
+	      )
+	      (pin passive line (at -15.24 81.28 0) (length 5.08)
+	        (name "A1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 81.28 180.0) (length 5.08)
+	        (name "B1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 78.74 0) (length 5.08)
+	        (name "A2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 76.2 0) (length 5.08)
+	        (name "A3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 73.66 0) (length 5.08)
+	        (name "A4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 71.12 0) (length 5.08)
+	        (name "A5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 68.58 0) (length 5.08)
+	        (name "A6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 66.04 0) (length 5.08)
+	        (name "A7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 63.5 0) (length 5.08)
+	        (name "A8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 60.96 0) (length 5.08)
+	        (name "A9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 58.42 0) (length 5.08)
+	        (name "A10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 55.88 0) (length 5.08)
+	        (name "A11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 53.34 0) (length 5.08)
+	        (name "A12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 50.8 0) (length 5.08)
+	        (name "A13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 48.26 0) (length 5.08)
+	        (name "A14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 45.72 0) (length 5.08)
+	        (name "A15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 43.18 0) (length 5.08)
+	        (name "A16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 40.64 0) (length 5.08)
+	        (name "A17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 38.1 0) (length 5.08)
+	        (name "A18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 35.56 0) (length 5.08)
+	        (name "A19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 33.02 0) (length 5.08)
+	        (name "A20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 78.74 180.0) (length 5.08)
+	        (name "B2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 76.2 180.0) (length 5.08)
+	        (name "B3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 73.66 180.0) (length 5.08)
+	        (name "B4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 71.12 180.0) (length 5.08)
+	        (name "B5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 68.58 180.0) (length 5.08)
+	        (name "B6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 66.04 180.0) (length 5.08)
+	        (name "B7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 63.5 180.0) (length 5.08)
+	        (name "B8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 60.96 180.0) (length 5.08)
+	        (name "B9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 58.42 180.0) (length 5.08)
+	        (name "B10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 55.88 180.0) (length 5.08)
+	        (name "B11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 53.34 180.0) (length 5.08)
+	        (name "B12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 50.8 180.0) (length 5.08)
+	        (name "B13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 48.26 180.0) (length 5.08)
+	        (name "B14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 45.72 180.0) (length 5.08)
+	        (name "B15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 43.18 180.0) (length 5.08)
+	        (name "B16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 40.64 180.0) (length 5.08)
+	        (name "B17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 38.1 180.0) (length 5.08)
+	        (name "B18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 35.56 180.0) (length 5.08)
+	        (name "B19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 33.02 180.0) (length 5.08)
+	        (name "B20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -2.54 0) (length 5.08)
+	        (name "C1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -5.08 0) (length 5.08)
+	        (name "C2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -7.62 0) (length 5.08)
+	        (name "C3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C3"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -10.16 0) (length 5.08)
+	        (name "C4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C4"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -12.7 0) (length 5.08)
+	        (name "C5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C5"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -15.24 0) (length 5.08)
+	        (name "C6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C6"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -17.78 0) (length 5.08)
+	        (name "C7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C7"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -20.32 0) (length 5.08)
+	        (name "C8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C8"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -22.86 0) (length 5.08)
+	        (name "C9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C9"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -25.4 0) (length 5.08)
+	        (name "C10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C10"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -27.94 0) (length 5.08)
+	        (name "C11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C11"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -30.48 0) (length 5.08)
+	        (name "C12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C12"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -33.02 0) (length 5.08)
+	        (name "C13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C13"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -35.56 0) (length 5.08)
+	        (name "C14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C14"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -38.1 0) (length 5.08)
+	        (name "C15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C15"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -40.64 0) (length 5.08)
+	        (name "C16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C16"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -43.18 0) (length 5.08)
+	        (name "C17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C17"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -45.72 0) (length 5.08)
+	        (name "C18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C18"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -48.26 0) (length 5.08)
+	        (name "C19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C19"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -50.8 0) (length 5.08)
+	        (name "C20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C20"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 30.48 0) (length 5.08)
+	        (name "A21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 30.48 180.0) (length 5.08)
+	        (name "B21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 27.94 0) (length 5.08)
+	        (name "A22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 25.4 0) (length 5.08)
+	        (name "A23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 22.86 0) (length 5.08)
+	        (name "A24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 20.32 0) (length 5.08)
+	        (name "A25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 17.78 0) (length 5.08)
+	        (name "A26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 15.24 0) (length 5.08)
+	        (name "A27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 12.7 0) (length 5.08)
+	        (name "A28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 10.16 0) (length 5.08)
+	        (name "A29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 7.62 0) (length 5.08)
+	        (name "A30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 27.94 180.0) (length 5.08)
+	        (name "B22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 25.4 180.0) (length 5.08)
+	        (name "B23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 22.86 180.0) (length 5.08)
+	        (name "B24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 20.32 180.0) (length 5.08)
+	        (name "B25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 17.78 180.0) (length 5.08)
+	        (name "B26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 15.24 180.0) (length 5.08)
+	        (name "B27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 12.7 180.0) (length 5.08)
+	        (name "B28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 10.16 180.0) (length 5.08)
+	        (name "B29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 7.62 180.0) (length 5.08)
+	        (name "B30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 5.08 0) (length 5.08)
+	        (name "A31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 2.54 0) (length 5.08)
+	        (name "A32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "A32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 5.08 180.0) (length 5.08)
+	        (name "B31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at 15.24 2.54 180.0) (length 5.08)
+	        (name "B32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "B32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -53.34 0) (length 5.08)
+	        (name "C21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C21"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -55.88 0) (length 5.08)
+	        (name "C22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C22"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -58.42 0) (length 5.08)
+	        (name "C23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C23"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -60.96 0) (length 5.08)
+	        (name "C24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C24"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -63.5 0) (length 5.08)
+	        (name "C25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C25"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -66.04 0) (length 5.08)
+	        (name "C26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C26"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -68.58 0) (length 5.08)
+	        (name "C27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C27"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -71.12 0) (length 5.08)
+	        (name "C28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C28"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -73.66 0) (length 5.08)
+	        (name "C29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C29"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -76.2 0) (length 5.08)
+	        (name "C30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C30"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -78.74 0) (length 5.08)
+	        (name "C31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C31"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin passive line (at -15.24 -81.28 0) (length 5.08)
+	        (name "C32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "C32"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	    )
+	  )
+	(symbol "92_N-50-0-6_111_NY" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
+	    (property "Reference" "J" (id 0) (at -3.81 4.318 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Value" "92_N-50-0-6_111_NY" (id 1) (at -3.81 2.032 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom left))
+	    )
+	    (property "Footprint" "92_N-50-0-6_111_NY:HUBER_SUHNER_92_N-50-0-6_111_NY" (id 2) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MF" "HUBER+SUHNER" (id 4) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MAXIMUM_PACKAGE_HEIGHT" "8.44mm" (id 5) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "CREATOR" "ASHISH" (id 6) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "NOTES" "" (id 7) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Package" "None" (id 8) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Check_prices" "https://www.snapeda.com/parts/92_N-50-0-6/111_NY/Huber%252BSuhner/view-part/?ref=eda" (id 9) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "STANDARD" "Manufacturer Recommendations" (id 10) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "PARTREV" "D" (id 11) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "VERIFIER" "" (id 12) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "SnapEDA_Link" "https://www.snapeda.com/parts/92_N-50-0-6/111_NY/Huber%252BSuhner/view-part/?ref=snap" (id 13) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MP" "92_N-50-0-6/111_NY" (id 14) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Description" "\n                        \n                            RF PCB Connector, 92N-50-0-6111NY | HUBER+SUHNER 92_N-50-0-6/111_NY\n                        \n" (id 15) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Availability" "In Stock" (id 16) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "Price" "None" (id 17) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "UNIT" "mm" (id 18) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (property "MANUFACTURER" "HUBER+SUHNER" (id 19) (at 0 0 0)
+	      (effects (font (size 1.27 1.27)) (justify bottom) hide)
+	    )
+	    (symbol "92_N-50-0-6_111_NY_0_0"
+	      (circle (center 0.0 0.0) (radius 1.016)
+	        (stroke (width 0.254)) (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy -1.016 -1.016) (xy 0.0 -1.016)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -1.016) (xy 1.016 -1.016)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -1.016) (xy 0.0 -2.54)) (stroke (width 0.254))
+	      )
+	      (circle (center 0.0 -2.54) (radius 0.254)
+	        (stroke (width 0.254)) (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -2.54) (xy 0.0 -4.572)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -4.572) (xy -0.762 -4.572)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -4.572) (xy 0.762 -4.572)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy -0.762 -4.572) (xy -1.27 -5.334)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -4.572) (xy -0.508 -5.334)) (stroke (width 0.254))
+	      )
+	      (polyline
+	        (pts (xy 0.762 -4.572) (xy 0.254 -5.334)) (stroke (width 0.254))
+	      )
+	      (arc (start -3.175 0.635) (mid -2.54 -0.0) (end -3.175 -0.635)
+	        (stroke (width 0.254) (type default) (color 0 0 0 0))
+	        (fill (type none))
+	      )
+	      (polyline
+	        (pts (xy 0.0 -2.54) (xy 5.08 -2.54)) (stroke (width 0.1524))
+	      )
+	      (pin passive line (at 2.54 0.0 180.0) (length 5.08)
+	        (name "~"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin power_in line (at 2.54 -5.08 90.0) (length 2.54)
+	        (name "~"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "G1"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	      (pin power_in line (at 5.08 -5.08 90.0) (length 2.54)
+	        (name "~"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	        (number "G2"
+	          (effects (font (size 1.016 1.016)))
+	        )
+	      )
+	    )
+	  )
+)

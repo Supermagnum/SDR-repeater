@@ -371,7 +371,7 @@
 		(uuid "0cb36ebf-deef-4bd7-af2e-645be0e418dd")
 	)
 	(embedded_fonts no)
-	(model "${EMI_SHIELDS_3D}/emi-shields.3dshapes/Laird_BMI-S-101.step"
+	(model "${KIPRJMOD}/../SDR-lib/SDR-lib.3dshapes/Laird_BMI-S-101.step"
 		(offset
 			(xyz 0 0 0)
 		)
