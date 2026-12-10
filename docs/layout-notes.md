@@ -3,7 +3,7 @@
 Branch: `layout-v1` (from `design-c-dual-pa`).  
 KiCad project: `PCB/sdr-repeater/`.
 
-**Phase status:** RF_50 **option (b)** confirmed. Phase 2 routing not started (pre-route PCB restored).
+**Phase status:** RF_50 **option (b)** confirmed. Phase 2 routing applied (see §Routing).
 
 ## Tools / versions
 
@@ -250,7 +250,35 @@ Placed in **SH2** next to U12 with short path (harmonics 5×32=160 MHz, 14×32=4
 
 ## Routing
 
-RF_50 **option (b)** confirmed. Phase 2 RF routing not started.
+RF_50 **option (b)** confirmed. Phase 2 routing via `PCB/sdr-repeater/scripts/route_layout_v1.py` + KiCad Routing Tools (`route.py`), not FreeRouting.
+
+### Phase 2 status (option b)
+
+| Metric | Result |
+|--------|--------|
+| Tool | `route_layout_v1.py`: GND zones → RF_50 → PA_TEMP → rest → In1 cut-outs + stitch vias |
+| RF_50 | **25/25** nets routed (F.Cu preferred; board-rule neckdowns at fine-pitch pads) |
+| PA_TEMP | **4/4** (`PA_TEMP_UHF`/`PA_TEMP_VHF` + AIN stubs) on **F.Cu + In3.Cu** |
+| Rest | **75/80** nets; vias ~332 before stitch pass |
+| In1 cut-outs | **191** keepouts under RF_50 runs (width **2.90 mm**) |
+| Stitch vias | **672** GND vias along cut-out edges (pitch ≤ **3 mm**, thinned) |
+| Courtyard DRC | **0** overlaps |
+| Unconnected (kicad-cli) | **9** (see open nets below) |
+| Other DRC | Many clearance / track_width / hole_clearance / silk (expected until manual RF clean-up + zone refill) |
+
+**Open / hard nets (placement-limited; no schematic edit):**
+
+| Net | Notes |
+|-----|-------|
+| `+5V` | Partial; L3 pads short to RF match net (air-core pad overlap) — move/space L3 or accept via copper |
+| `Net-(C35-Pad2)` | U4 pad boxed by neighbours |
+| `Net-(Q4-D)` | U2 pin-1 escape blocked |
+| `Net-(U2-V_{EN2})` | U2 pin-15 escape blocked |
+| `GND` / `+1V8` | A few island/via taps still open until zone refill in pcbnew |
+
+**Option (b) copper plan applied:** In1 GND with RF_50 keepouts; In2 GND pours inside SH1–SH4 only; In4/B.Cu GND; control into cans on In3 with PA_TEMP. Removed leftover **+1V8** pour on In4. Zone fill via pcbnew failed headless in this environment — refill zones in the GUI before fab.
+
+**Next:** resolve L3/+5V pad clash; QFN escapes for U2 EN2 / Q4-D / C35; DRU same-footprint pad clearance exemption; GUI zone refill; reduce RF neckdowns toward 1.20 mm where space allows.
 
 ### PA temperature sense lines (Phase 2 plan)
 
