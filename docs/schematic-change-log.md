@@ -126,6 +126,54 @@ Backup: `PCB/sdr-repeater/backups/sch-20261210-063448/`
 
 Checked OK: UHF EVB GJM/GRM 0402 match caps; L3 `parts:0908SQ-23N` for AC2218SQ; L4 LQW18 0603; VHF GQM219 0805 / GQM187 0603; bias/RF resistors 0402 vs MPN.
 
+## Optional DNP TX driver before IN_sel
+
+Sheet: `rfswitch.kicad_sch` (between global `RF_OUT` and U4 RFC).
+
+Default build keeps **R30 = 0 Ω** fitted so `RF_OUT` → U4 is a wire-equivalent bypass. The driver path is entirely **DNP**; fit it only if Heimdall X1 TX is below +2 dBm at IN_sel, and remove R30 when fitting.
+
+### Parts
+
+| Ref | Role | Value / MPN | DNP | Notes |
+|-----|------|-------------|-----|-------|
+| R30 | Bypass select | 0 Ω `RC0402JR-070RL` | no | Fitted default |
+| R31 | Driver select in | 0 Ω | yes | Next to R30 |
+| R32 / R33 / R34 | π-attenuator | 130 / 44.2 / 130 Ω (7 dB default) | yes | 0402; see pad table |
+| C53 / C54 | DC blocks | 1 nF | yes | 0402 |
+| U13 | Gain block | **GALI-6+** (`3157-GALI-6+CT-ND`) | yes | SOT-89; symbol `RF_Amplifier:SPF5189Z` pinout |
+| L16 | Bias choke | 560 nH `LQW18ANR56G80D` | yes | 0603 |
+| R36 | Bias | 3.01 Ω | yes | From +5V toward Vd ≈ 4.8 V @ ~70 mA |
+| C55 / C56 / C57 | Supply decoupling | 100 pF / 100 nF / 10 µF | yes | On bias node |
+| R35 | Driver select out | 0 Ω | yes | Next to R30 / R31 |
+
+Text note on sheet: “Fit only if Heimdall X1 TX output < +2 dBm at IN_sel. Remove bypass 0 Ohm (R30) when fitted.”
+
+### Gain block (GALI-6+)
+
+Datasheet / typical performance (`https://www.minicircuits.com/pdfs/GALI-6+.pdf`, s-parameter view at Icc ≈ 70 mA, Vd ≈ 4.88 V, +25 °C):
+
+| Freq | Gain (typ) | OP1dB (typ) |
+|------|------------|-------------|
+| 150 MHz | **~13.0 dB** | **~17.5 dBm** |
+| 440 MHz | **~12.9 dB** | **~17.7 dBm** |
+
+50 Ω in/out, K > 1.2 over the band (unconditionally stable in the published data). Supply from existing **+5V**. Digi-Key stock checked active (cut-tape `3157-GALI-6+CT-ND`).
+
+### π-pad for net +6 dB / +8 dB (later fitting)
+
+Amp ≈ 13.0 dB; pad attenuation = Gain_amp − Gain_net. 50 Ω π (Rshunt, Rseries, Rshunt), E96/E24 picks:
+
+| Target net gain | Pad atten | Rshunt | Rseries | Schematic default |
+|-----------------|-----------|--------|---------|-------------------|
+| **+6 dB** | 7 dB | **130 Ω** | **44.2 Ω** | **Yes (R32/R33/R34)** |
+| **+8 dB** | 5 dB | **180 Ω** | **30.1 Ω** | Alternate fit |
+
+### Verification
+
+- ERC: **0 new errors** (warnings only).
+- Netlist with DNP excluded: `RF_OUT` = {U11, R30}; `Net-(U4-RFC)` = {R30, U4.RFC} — bypass-only path.
+- New RF nets carry netclass **RF**.
+
 ## Open items
 
 - Confirm new ATC 0505 / WE-CAIR 4248 footprints on first PCB plot
@@ -136,3 +184,4 @@ Checked OK: UHF EVB GJM/GRM 0402 match caps; L3 `parts:0908SQ-23N` for AC2218SQ;
 - Hot-switch: PA off before `BAND_SEL` change (firmware)
 - PCB not updated (schematic only; run “Update PCB from Schematic” locally)
 - Heimdall X1 (U11): **not in production** — [https://github.com/Supermagnum/heimdall](https://github.com/Supermagnum/heimdall)
+- Optional TX driver: leave DNP until Heimdall TX level is measured at IN_sel
