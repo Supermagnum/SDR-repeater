@@ -1,8 +1,10 @@
 # SDR Multiband Repeater System Design
 
-**Revision:** 1.9  
-**Date:** October 2026  
+**Revision:** 1.9.1  
+**Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
+
+> **Revision 1.9.1 changes:** Backplane signal summary aligned to module connector **J2** in KiCad: on-module PE4312 attenuators U6/U7 use `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1` / `RF_ATT_LE2`; J2 pins left unconnected are reserved for future modules. Full pin table in [docs/RF-modules.md](docs/RF-modules.md) §9.5 (r0.4.3).
 
 > **Revision 1.9 changes:** Open RFIC status added (Section 2): one single-chain die covering 130–175 MHz and 400–480 MHz, LinHT drop-in for the SX1255 (pin-compatible), −5 dBm TX output into the module PA, attenuator-default receive front end, DC-offset and IQ calibration moved to the host, 32/36 MHz reference. Links added to the RF front-end spec, the derived limits and the phase-noise validation. Module table, §6.5 and §12 updated to match.  
 
@@ -229,10 +231,12 @@ Key characteristics:
 **Per-module GPIO (one set per slot):**
 
 - PTT, TR_SW, PA_EN, ATT_LE, RFIC_RESET_N — control outputs from ECP5 interface card
+- RF_ATT_DATA, RF_ATT_CLK, RF_ATT_LE1, RF_ATT_LE2 — serial control of on-module PE4312 attenuators **U6** and **U7** (DATA/CLK shared; LE1→U6, LE2→U7)
 - RFIC_IRQ_N, MOD_PRESENT, MOD_ID0, MOD_ID1 — status inputs to ECP5 interface card
 - VCTCXO_TUNE — analog 0–1.8 V per module
 - PPS_REF — optional 1PPS reference
 - ANT_SW — VHF/UHF band-path select on dual-band modules (high = VHF, low = UHF); unused on fixed-band modules — see [docs/RF-modules.md](docs/RF-modules.md) Section 7.3
+- Remaining unconnected J2 pins are **reserved for future modules** (do not ground or reassign on the backplane) — full map in [docs/RF-modules.md](docs/RF-modules.md) §9.5
 
 **Power rails:**
 
@@ -240,7 +244,7 @@ Key characteristics:
 - +5 V, +3.3 V, +1.8 V
 - GND (multiple pins)
 
-Rough total: approximately 75–85 lines across five populated slots, comfortably within the 96-pin DIN 41612 Type C budget with pins to spare for ground and future expansion.
+Rough total: well within the 96-pin DIN 41612 Type C budget; many columns are deliberately left free for future module control lines.
 
 ### Recommended chassis
 
@@ -318,7 +322,7 @@ A custom PCIe card plugs into the Megrez PCIe Gen3 ×4 slot and provides all bac
 - **I2S × 5** (one per module slot) — BCLK, LRCLK, DOUT, DIN per slot
 - **SPI** — CLK, MOSI, MISO, CS lines per module (RFIC and SWR ADC)
 - **I²C** — SCL, SDA utility bus
-- **GPIO** — PTT, TR_SW, PA_EN, ATT_LE, RFIC_RESET_N, IRQ, MOD_PRESENT, MOD_ID per slot
+- **GPIO** — PTT, TR_SW, PA_EN, ATT_LE, RFIC_RESET_N, RF_ATT_DATA/CLK/LE1/LE2, IRQ, MOD_PRESENT, MOD_ID per slot (plus reserved pins for future modules)
 - **PWM** — VCTCXO_TUNE analog output (PWM + RC filter on module PCB) per slot
 
 The ECP5-25F is chosen for cost, open toolchain, proven PCIe hard IP, and widespread use in open SDR and open hardware projects. PCIe Gen1 ×1 provides ~250 MB/s — five modules at 1 MHz IQ, 16-bit stereo is less than 2.5 MB/s total, so the interface is massively over-provisioned relative to actual data rate, which is intentional for low-risk implementation.

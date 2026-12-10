@@ -1,9 +1,9 @@
 # SDR Repeater — RF Module and RFIC Specification
 
 **Document:** Module RF Hardware Design Specification  
-**Revision:** 0.4.2  
-**Date:** October 2026  
-**Relates to:** SDR Multiband Repeater System Design v1.9  
+**Revision:** 0.4.3  
+**Date:** December 2026  
+**Relates to:** SDR Multiband Repeater System Design v1.9.1  
 
 **Status:** This document records **design ideas and a target architecture** — not committed tapeout data, BOMs, or shipping hardware. **No fabrication is planned in this phase** (Section 11). The binding RFIC requirements are in [spec/rf-frontend.md](../spec/rf-frontend.md); the limits behind them in [spec/derived-limits.md](../spec/derived-limits.md); the design status in [HANDOFF.md](HANDOFF.md). Where this document and those files disagree, those files win.
 
@@ -12,6 +12,8 @@
 **Change (r0.4 → r0.4.1):** T/R switch corrected — the SKY13351 (about 1 W) is replaced by the PE42820 (5 W variant) and a PIN-diode switch (20 W variant). Filter-part limits added. Parts survey for 5 W, 20 W and 100 W in [rf-switches-and-filters.md](rf-switches-and-filters.md).
 
 **Change (r0.4.1 → r0.4.2):** Interface open items closed: `ref_36` strap on pin 11, hardware PTT gate on DIO3 (backplane c2), IRQ on DIO1 (backplane c1), LinHT I2S format confirmed. A same-band repeater is **one duplex module** with two RFICs. Five slots, A–E. VHF harmonic filter for full 130–175 MHz in [docs/rf-switches-and-filters.md](rf-switches-and-filters.md).
+
+**Change (r0.4.2 → r0.4.3):** Section 9.5 pin table rewritten from connector **J2** (DIN 41612 Type C). On-module PE4312 attenuators U6/U7 use `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1` / `RF_ATT_LE2` on b24–b27. Unconnected pins b28–b32 and c11–c18 are reserved for future modules. Power: a3=`+5V`, a4=`+3V3`, a5=`+1V8`, a6=`+3V3`.
 
 **Earlier change (r0.2 → r0.3):** PA output power updated to 5 W standard / 20 W maximum across all bands. PA candidate parts, harmonic filter component ratings, +12 V PA rail current budget, duty cycle firmware limit, and risk register updated accordingly.
 
@@ -783,9 +785,10 @@ The SWR ADC (MCP3202) shares the same SPI bus with a dedicated chip-select line 
 | PTT_23CM | host → module | TX enable, 23 cm |
 | SW_23CM | host → module | T/R switch, 23 cm |
 | PA_EN_23CM | host → module | PA enable, 23 cm |
-| ATT_LE_2M | host → module | Attenuator latch enable, 2 m |
-| ATT_LE_70CM | host → module | Attenuator latch enable, 70 cm |
-| ATT_LE_23CM | host → module | Attenuator latch enable, 23 cm |
+| RF_ATT_DATA | host → module | Shared serial data to on-module PE4312 attenuators U6 and U7 |
+| RF_ATT_CLK | host → module | Shared serial clock to U6 and U7 |
+| RF_ATT_LE1 | host → module | Latch enable for attenuator U6 |
+| RF_ATT_LE2 | host → module | Latch enable for attenuator U7 |
 | IRQ_2M | module → host | RFIC event: PLL unlock, AGC, RSSI |
 | IRQ_70CM | module → host | same |
 | IRQ_23CM | module → host | same |
@@ -809,69 +812,72 @@ Pin designations follow the DIN 41612 / IEC 60603-2 naming convention: **rows a,
 
 A second har-bus contact pair may be populated for redundancy or current sharing on high-duty-cycle installs. If har-bus contacts are unavailable on a prototype backplane, use **four or more paralleled signal pins** on J_BACKPLANE with matched PCB trace widths (see paralleling note in Section 9.1).
 
-**J_BACKPLANE — 96-pin signal connector (columns 1–16 assigned; 17–32 GND fence / reserved)**
+**J2 / J_BACKPLANE — 96-pin DIN 41612 Type C (from KiCad netlist)**
 
-Columns 1–8 carry power (low-current), SPI, and GPIO. Columns 9–16 carry I²C, VCTCXO, and I2S. Columns 17–32 are tied to GND on the module PCB (via-fence reference and reserved capacity).
+Pin designations follow DIN 41612 / IEC 60603-2: **rows a, b, c**; **columns 1–32**. The table below is taken from the exported project netlist for connector **J2** (`kicad-cli sch export netlist` on `sdr-repeater.kicad_sch`). Pins named `unconnected-(J2-Pad…)` are **reserved for future modules**.
 
 | Pin | Signal | Direction | Description |
 |-----|--------|-----------|-------------|
-| a1 | GND | — | Ground |
-| a2 | GND | — | Ground |
+| a1–a2 | GND | — | Ground |
 | a3 | +5V | PWR in | 5 V from backplane PSU |
 | a4 | +3V3 | PWR in | 3.3 V from backplane PSU |
 | a5 | +1V8 | PWR in | 1.8 V from backplane PSU |
 | a6 | +3V3 | PWR in | 3.3 V (second pin for current capacity) |
-| a7 | GND | — | Ground |
-| a8 | GND | — | Ground |
-| b1 | SPI_CLK | In | Shared SPI clock from the host (up to 10 MHz) |
-| b2 | SPI_MOSI | In | SPI data from the host to RFIC and SWR ADC |
-| b3 | SPI_MISO | Out | SPI data from RFIC / SWR ADC to the host (tri-state when CS inactive) |
-| b4 | SPI_CS_N | In | Active-low chip select for RFIC (unique per module) |
-| b5 | SPI_CS_ADC_N | In | Active-low chip select for SWR ADC (unique per module; NC if I²C ADC variant fitted). On a **duplex module**: chip select of the TX RFIC (SWR ADC is then the I²C variant) |
-| b6 | ATT_LE | In | Attenuator latch enable (PE4312 parallel mode LE pin) |
-| b7 | RFIC_RESET_N | In | Active-low module reset from the host. 100 kΩ pull-down on the module (reset held until the host drives it high); **inverted on the module** to the RFIC's active-high RESET (pin 9) |
-| b8 | GND | — | Ground |
-| c1 | RFIC_IRQ_N | Out | Active-low IRQ: PLL unlock, AGC threshold, RSSI update. From RFIC DIO1 through an open-drain buffer on the module (on a duplex module, both RFICs' DIO1 wired-OR) |
-| c2 | PTT | In | TX enable from the host (step 1 in PTT sequence). To RFIC DIO3 (hardware PTT gate, active when `ptt_pin_en` is set) through the level translator; the RFIC is also set to TX over SPI |
-| c3 | TR_SW | In | T/R switch control from the host (step 2 in PTT sequence) |
-| c4 | PA_EN | In | PA enable from the host (step 3, after 1 ms delay) |
-| c5 | ANT_SW | In | VHF/UHF band-path select on dual-band modules: high = VHF, low = UHF; 100 kΩ pull-down on module; NC on fixed-band modules (see Section 7.3, Band-path switch) |
-| c6 | MOD_PRESENT | Out | Module presence detect — pulled low on module, open on empty slot |
-| c7 | MOD_ID0 | Out | Module type ID bit 0 (resistor-coded: 00=2m, 01=70cm, 10=23cm, 11=dual-band 2m/70cm) |
-| c8 | MOD_ID1 | Out | Module type ID bit 1 |
-| a9 | GND | — | Ground |
-| a10 | I2C_SCL | In | I²C clock — shared backplane bus (100 kHz); temperature sensor, EEPROM, SWR ADC (ADS1015 variant) |
+| a7–a9 | GND | — | Ground |
+| a10 | I2C_SCL | In | I²C clock — shared backplane bus (100 kHz); temperature sensor, EEPROM, SWR ADC (I²C variant) |
 | a11 | I2C_SDA | Bidir | I²C data |
-| a12 | VCTCXO_TUNE | In | Analog 0–1.8 V to the module's reference oscillator (host PWM + RC filter); discipline method not decided |
-| a13 | PPS_REF | In | Optional 1PPS reference input for module-local timestamp (not required for basic operation) |
-| a14 | GND | — | Ground |
-| a15 | GND | — | Ground |
-| a16 | GND | — | Ground |
-| b9 | GND | — | Ground |
-| b10 | GND | — | Ground |
-| b11 | GND | — | Ground |
-| b12 | GND | — | Ground |
-| b13 | GND | — | Ground |
+| a12 | VCTCXO_TUNE | In | Analog 0–1.8 V to the module's reference oscillator (host PWM + RC filter) |
+| a13 | PPS_REF | In | Optional 1PPS reference input for module-local timestamp |
+| a14–a32 | GND | — | Ground / via-fence reference |
+| b1 | SPI_CLK | In | SPI clock from the host (up to 10 MHz) |
+| b2 | SPI_MOSI | In | SPI data host → module (RFIC / SWR ADC) |
+| b3 | SPI_MISO | Out | SPI data module → host (tri-state when CS inactive) |
+| b4 | SPI_CS_N | In | Active-low chip select for RFIC (unique per module) |
+| b5 | SPI_CS_ADC_N | In | Active-low chip select for SWR ADC (unique per module; NC if I²C ADC variant fitted). On a **duplex module**: chip select of the TX RFIC |
+| b6 | ATT_LE | In | Host attenuator latch-enable line. On-module PE4312 devices **U6** and **U7** are programmed with `RF_ATT_*` below |
+| b7 | RFIC_RESET_N | In | Active-low module reset from the host; **inverted on the module** to the RFIC's active-high RESET |
+| b8–b13 | GND | — | Ground |
 | b14 | I2S_BCLK | Out | I2S bit clock from the RFIC (master, default); In when the RFIC is set to slave |
 | b15 | I2S_LRCLK | Out | I2S word select (IQ sample rate, 500 kHz maximum); In when the RFIC is set to slave |
 | b16 | GND | — | Ground |
+| b17 | NSS | In | RFIC SPI chip-select (module-local name after level translation) |
+| b18 | SPI_SCK | In | RFIC SPI clock (module-local name after level translation) |
+| b19 | DIO0 | Bidir | RFIC DIO0 |
+| b20 | DIO1 | Bidir | RFIC DIO1 |
+| b21 | RESET | In | RFIC reset (active-high at the RFIC after module inversion of `RFIC_RESET_N`) |
+| b22 | DIO3 | Bidir | RFIC DIO3 (hardware PTT gate when `ptt_pin_en` is set) |
+| b23 | GND | — | Ground |
+| b24 | RF_ATT_DATA | In | Serial data to on-module PE4312 attenuators **U6** and **U7** (shared) |
+| b25 | RF_ATT_CLK | In | Serial clock to U6 and U7 (shared) |
+| b26 | RF_ATT_LE2 | In | Latch enable for attenuator **U7** |
+| b27 | RF_ATT_LE1 | In | Latch enable for attenuator **U6** |
+| b28–b32 | — | — | **Reserved for future modules** (unconnected on current PCB) |
+| c1 | RFIC_IRQ_N | Out | Active-low IRQ (open-drain on the module; duplex: both RFICs wired-OR) |
+| c2 | PTT | In | TX enable from the host (step 1 in PTT sequence) |
+| c3 | TR_SW | In | T/R switch control from the host (step 2 in PTT sequence) |
+| c4 | PA_EN | In | PA enable from the host (step 3, after 1 ms delay) |
+| c5 | ANT_SW | In | VHF/UHF band-path select on dual-band modules: high = VHF, low = UHF; NC on fixed-band modules (see Section 7.3) |
+| c6 | MOD_PRESENT | Out | Module presence detect — pulled low on module, open on empty slot |
+| c7 | MOD_ID0 | Out | Module type ID bit 0 (resistor-coded: 00=2m, 01=70cm, 10=23cm, 11=dual-band 2m/70cm) |
+| c8 | MOD_ID1 | Out | Module type ID bit 1 |
 | c9 | I2S_DOUT | Out | I2S data out from RFIC to the host (RX IQ: I=Left, Q=Right, 16-bit) |
 | c10 | I2S_DIN | In | I2S data in to RFIC from the host (TX IQ) |
-| c11–c16 | GND | — | Ground (via-fence reference) |
-| a17–a32 | GND | — | Ground / reserved |
-| b17–b32 | GND | — | Ground / reserved |
-| c17–c32 | GND | — | Ground / reserved |
+| c11–c18 | — | — | **Reserved for future modules** (unconnected on current PCB) |
+| c19–c32 | GND | — | Ground / via-fence reference |
 
-**Notes on J_BACKPLANE:**
+**Notes on J2 / J_BACKPLANE:**
 
-- `MOD_PRESENT` allows the host to detect which slots are populated at boot. The host reads `MOD_ID[1:0]` and module EEPROM to learn each module's band type and PA level variant. An empty slot presents high-impedance on all lines.
-- `I2C_SDA/SCL` are shared across all module slots on the backplane I²C bus. Each module has a unique I²C address for its temperature sensor, EEPROM, and (if the ADS1015 ADC variant is fitted) SWR ADC. Temperature sensors use the LM75 / TMP102 family (7-bit address set by address pins on the module).
-- `VCTCXO_TUNE` is a per-module signal — each module has its own RC-filtered PWM input from a separate host PWM channel, allowing independent VCTCXO discipline per band.
-- `I2S_BCLK`, `I2S_LRCLK`, `I2S_DOUT`, `I2S_DIN` are per slot — each populated module occupies one I2S port on the host interface card.
-- All GPIO signals (PTT, TR_SW, PA_EN, ATT_LE, ANT_SW, RFIC_RESET_N) are 1.8 V logic driven by the host. The HT13G-M has no separate `VDD_IO`: its digital pins run at its 2.7–3.6 V supply, as on the SX1255. The module therefore has **level translators** between the backplane and the RFIC on SPI, I2S and reset. GPIO that drives only module parts is used at 1.8 V where the part accepts it — check each part's input threshold (the PE4259 example is in Section 7.3).
-- `RFIC_RESET_N` stays active-low on the backplane. The module inverts it (one inverter or an NMOS) to drive the RFIC's active-high RESET pin; the RFIC's on-chip power-on reset covers power-up on its own.
+- **Attenuators U6 and U7:** the two on-module PE4312 devices are driven by `RF_ATT_DATA` (b24), `RF_ATT_CLK` (b25), `RF_ATT_LE1` (b27 → U6), and `RF_ATT_LE2` (b26 → U7). Do not repurpose those four pins.
+- **Future modules:** J2 pins **b28–b32** and **c11–c18** are intentionally unconnected so a later module can take extra control/attenuator lines without a backplane respín.
+- **Power on J2:** a3 = `+5V`, a4 = `+3V3`, a5 = `+1V8`, a6 = `+3V3`. The +12 V PA rail remains on the separate har-bus power contacts.
+- `MOD_PRESENT` allows the host to detect which slots are populated at boot. The host reads `MOD_ID[1:0]` and module EEPROM to learn each module's band type and PA level variant.
+- `I2C_SDA/SCL` are shared across all module slots. Each module has a unique I²C address for its temperature sensor, EEPROM, and (if fitted) I²C SWR ADC.
+- `VCTCXO_TUNE` is per-module (separate host PWM channel per slot).
+- `I2S_BCLK`, `I2S_LRCLK`, `I2S_DOUT`, `I2S_DIN` are per slot.
+- Control GPIO (`PTT`, `TR_SW`, `PA_EN`, `ATT_LE`, `ANT_SW`, `RFIC_RESET_N`, `RF_ATT_*`) is 1.8 V logic from the host. The HT13G-M has no separate `VDD_IO`: its digital pins run at its 2.7–3.6 V supply, as on the SX1255. The module therefore has **level translators** between the backplane and the RFIC on SPI, I2S and reset.
+- `RFIC_RESET_N` stays active-low on the backplane. The module inverts it to the RFIC's active-high RESET.
 - `RFIC_IRQ_N` is an open-drain output from the module; a 10 kΩ pull-up to 1.8 V is on the module PCB.
-- `SPI_CS_ADC_N` is a separate chip-select for the SWR ADC (MCP3202 variant). If the I²C ADC variant (ADS1015) is fitted instead, this pin is NC and the ADC is addressed via `I2C_SDA/SCL`.
+- `SPI_CS_ADC_N` is for the SWR ADC (MCP3202 variant). If an I²C ADC (ADS1015 / ADS1118) is fitted instead, this pin is NC and the ADC uses `I2C_SDA/SCL`.
 - I2S and SPI traces require continuous via fences on both sides for their full routed length, extending to within 2 mm of the connector pads (see Section 8.3).
 
 **Module identity EEPROM**
