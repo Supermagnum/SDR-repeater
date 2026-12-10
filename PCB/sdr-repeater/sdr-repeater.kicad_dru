@@ -1,20 +1,29 @@
 (version 1)
 
 # layout-v1 custom rules — see docs/layout-notes.md
-# Stackup: F.Cu 35 um over 0.1 mm FR4 prepreg (er=4.5) to In1.Cu GND.
-# 50 Ohm GCPW (gap 0.6 mm) W ≈ 0.19 mm; 2.4 A rms @ 0.3 mm/A needs W ≥ 0.72 mm.
-# RF class uses the current-limited width; impedance conflict is documented in layout-notes.
-# RF via policy (no vias except deliberate transitions with >=2 GND vias): Phase 2 review.
+# Classes: PA_MATCH (low-Z PA pin nodes), RF_50 (50 Ohm runs), high-power (DC).
 
-(rule "RF_clearance_0p6"
+(rule "PA_MATCH_clearance"
 	(constraint clearance (min 0.6mm))
-	(condition "A.NetClass == 'RF'")
+	(condition "A.NetClass == 'PA_MATCH'")
 )
 
-(rule "RF_track_width_current_limited"
+(rule "PA_MATCH_width"
 	(layer "F.Cu")
 	(constraint track_width (min 0.72mm) (opt 0.72mm))
-	(condition "A.NetClass == 'RF'")
+	(condition "A.NetClass == 'PA_MATCH'")
+)
+
+(rule "RF_50_clearance"
+	(constraint clearance (min 0.6mm))
+	(condition "A.NetClass == 'RF_50'")
+)
+
+# Width pending confirmation of stackup option (a) or (b) — provisional min = current rule 0.21 mm
+(rule "RF_50_width_provisional"
+	(layer "F.Cu")
+	(constraint track_width (min 0.21mm) (opt 0.5mm))
+	(condition "A.NetClass == 'RF_50'")
 )
 
 (rule "high_power_clearance_0p6"

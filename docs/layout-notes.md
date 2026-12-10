@@ -3,7 +3,7 @@
 Branch: `layout-v1` (from `design-c-dual-pa`).  
 KiCad project: `PCB/sdr-repeater/`.
 
-**Phase status:** Placement complete. **Routing not started** — waiting for approval.
+**Phase status:** Placement corrections (steps 0–4) done. **Routing stopped** pending your confirmation of the RF_50 stackup option below.
 
 ## Tools / versions
 
@@ -14,7 +14,49 @@ KiCad project: `PCB/sdr-repeater/`.
 | `kicad-python` (`kipy`) | 0.9.3 (installed for this work; IPC not required for Phase 1 file edits) |
 | via-fence plugin | present under `~/.local/share/kicad/10.0/3rdparty/.../via_fence_generator` (Phase 2) |
 
-Schematics were **not** edited. Footprints were **moved/rotated only** (UUID / hierarchical `path` unchanged). Locked: SH1–SH4, J1, J2, J3, board outline.
+Schematics were **not** edited. Footprints were **moved/rotated only** (UUID / hierarchical `path` unchanged). Locked: SH1–SH4, J1, J2, J3, **FB4–FB9**, board outline.
+
+## Corrections (post–manual FB edit)
+
+1. Reloaded PCB from disk; committed `manual: ferrite bead placement`; **FB4–FB9 locked** (not moved again).
+2. JP1 placed next to U13 (WP jumper); C47–C52 placed near the FB/+rail area (not on JP1).
+3. Shield footprints SH1–SH4: removed closed **F.CrtYd** rectangles so parts inside cans are not flagged as courtyard-overlapping the can (cans remain locked).
+4. Part–part courtyard overlaps cleared by re-spacing (PA cans, SH1/SH2 blocks).
+5. SH1: unfiltered switches (U8/U6/U7) on the **left**; filters + coupler (FL1, L11–L13, U3) on the **right** toward J1; **GND via row** on the centre line between them.
+6. U1/U2: thermal via array upgraded to **3×3** (9× drill 0.2 mm, filled/capped per fab note); ring of GND vias around each QFN; B.Cu heatsink mask opening enlarged to **12×12 mm**.
+
+### DRC (courtyard gate)
+
+| Check | Result |
+|-------|--------|
+| `courtyards_overlap` | **0** |
+| Other errors (pre-routing) | clearance / silk / unconnected expected until Phase 2; 499 unconnected |
+| Report | `kicad-cli pcb drc` after placement fixes |
+
+Updated F.Cu plot: [docs/img/layout/placement_FCu.svg](img/layout/placement_FCu.svg) / [placement_FCu.pdf](img/layout/placement_FCu.pdf).
+
+## Thermal (U1 / U2, 4 W dissipation each)
+
+Sources: GRF5604DS — θjc Stage1 **80 °C/W**, Stage2 **20 °C/W**; Tj,max **190 °C** (MTTF note). User load: **4 W** continuous dissipation per PA.
+
+| Path element | Estimate |
+|--------------|----------|
+| θjc (Stage2, governs at high Pout) | **20 °C/W** |
+| 3×3 filled Cu vias, drill 0.2 mm, h=1.6 mm | ≈ **14 °C/W** (9 in parallel; plated-only ≈28 °C/W) |
+| B.Cu pad 12×12 mm → heatsink (TIM) | needs specified TIM / sink (order **1–5 °C/W**) |
+| Heatsink to ambient | application-dependent |
+
+**Junction:** \(T_j = T_\mathrm{case} + P\cdot\theta_{jc}\). At 4 W and θjc=20 °C/W, junction is **80 °C above case**.
+
+| Case / sink | Tj at P=4 W | vs 190 °C |
+|-------------|-------------|-----------|
+| Tcase = 85 °C (hot board, weak sink) | **165 °C** | ~25 °C margin |
+| Tcase = 60 °C (adequate sink on 12×12) | **140 °C** | ~50 °C margin |
+| Tcase = 110 °C (no useful sink) | **190 °C** | **0 margin — fail** |
+
+**Verdict:** On-board via array + 12×12 B.Cu contact is **necessary but not sufficient** alone. A heatsink (or chassis contact) on the B.Cu opening that holds package-base/case ≲ **70–85 °C** at 4 W is required for comfortable margin. If that cannot be met: more vias (does little once filled 3×3 saturates), larger B.Cu pad, or lower dissipation / duty cycle.
+
+Fab notes (unchanged intent): **ENIG**; **filled/capped** thermal vias; controlled impedance on RF_50 after stackup choice.
 
 ## Schematic ↔ PCB pre-check
 
@@ -52,39 +94,47 @@ Copper finish in file was `None` → fab note requests **ENIG**. εr/thickness a
 
 ---
 
-## Net-class table
+## Net classes / stackup (awaiting confirmation)
 
-Custom rules: `PCB/sdr-repeater/sdr-repeater.kicad_dru`. Project class widths updated to match.
+Custom rules: `PCB/sdr-repeater/sdr-repeater.kicad_dru`.
 
-### DC / high-power currents (from docs / DS)
+### DC / high-power (unchanged)
 
-| Net / rail | Current used | Width @ 0.3 mm/A on 35 µm outer | Clearance |
-|------------|--------------|----------------------------------|-----------|
-| PA VCC2 feeds (each GRF5604) | **2.05 A** DC (`pa-match-and-parts` Corrections) | **≥ 0.65 mm** | 0.6 mm |
-| Other high-power class nets | treat ≥ 1 A until measured | ≥ 0.3 mm | 0.6 mm |
-| +5V driver bias (GALI, if fitted) | ~70 mA | Default OK | — |
+| Net / rail | Current | Width @ 0.3 mm/A (35 µm) | Clearance |
+|------------|---------|---------------------------|-----------|
+| PA VCC feeds | **2.05 A** | **≥ 0.65 mm** | 0.6 mm |
+| Other high-power | ≥ 1 A until measured | ≥ 0.3 mm | 0.6 mm |
 
-Inner copper is also 35 µm in this stackup, so the same mm/A applies on In3 for now.
+### PA_MATCH
 
-### RF
+Low-impedance nodes from each PA pin through the first matching elements (not 50 Ω).
 
-| Item | Value |
+| Rule | Value |
 |------|-------|
-| Geometry | Grounded coplanar on **F.Cu** over **In1**, coplanar gap **0.6 mm** |
-| 50 Ω width (Hammerstad microstrip ≈ GCPW here because gap ≫ h) | **W ≈ 0.19 mm** (h=0.1 mm, εr=4.5, t=0.035 mm) |
-| Current width (2.4 A rms × 0.3 mm/A) | **W ≥ 0.72 mm** |
+| Width | **≥ 0.72 mm** (2.4 A rms × 0.3 mm/A), as short as possible |
 | Clearance | **0.6 mm** |
-| Class setting used | **0.72 mm** track, 0.6 mm clearance |
+| Assigned nets (examples) | `Net-(C6-Pad2)`, `Net-(C20-Pad2)`, `Net-(C3-Pad2)`, `Net-(C17-Pad2)`, `Net-(C10-Pad2)`, … |
 
-**Conflict:** 0.72 mm on this stackup is about **~19 Ω**, not 50 Ω. Not silently ignored.
+### RF_50
 
-**Proposed solutions (choose in Phase 2):**
+All 50 Ω runs (switches, filters, coupler, RX, RFIC ports, PA_UHF/VHF IN/OUT at 50 Ω).
 
-1. Keep **0.19 mm** 50 Ω GCPW for the RF path and carry RF current in a **parallel wide pour / flooded coplanar** tied at pad ends (match networks already transform Z); or  
-2. Use **0.72 mm** trace with **In1 cut-outs / taper** under the run to restore ~50 Ω (calculate per segment); or  
-3. Ask fab for a **thicker RF prepreg** (larger h → wider 50 Ω line that can also meet current).
+| Rule | Value |
+|------|-------|
+| Worst-case current | ≈ **0.7 A rms** (6 W into open/short) → width **≥ 0.21 mm** by 0.3 mm/A |
+| Clearance / coplanar gap | **0.6 mm** |
+| Reject | **0.19 mm** lines next to 0402/0603 pads (present stackup 50 Ω over In1) |
 
-Recommendation for Phase 2: (1) for short PA-to-switch runs inside cans, with explicit 50 Ω launches at PE42820 / coupler pads.
+**Present stackup:** h(F.Cu→In1)=**0.1 mm**, εr=4.5 → W(50 Ω)≈**0.19 mm** — too narrow vs pads.
+
+| Option | Change | h_eff | W(50 Ω) | Fits ~0.5 mm pads? |
+|--------|--------|-------|---------|---------------------|
+| **(a)** | Thicker F.Cu–In1 dielectric (fab stackup change) | **~0.25–0.30 mm** | **~0.47–0.57 mm** | Yes near 0402/0603 |
+| **(b)** | Clear **In1** under RF_50; solid **In2 GND** under cans (no digital on In2 inside cans) | **~0.635 mm** to In2 | **~1.20 mm** | Wide; taper to pads |
+
+**Preferred recommendation: (b)** — no fab stackup change; In2 becomes RF reference under cans; control stays outside can In2 areas. Provisional class width **0.5 mm** opt / **0.21 mm** min until you confirm.
+
+**Please confirm (a) or (b) before Phase 2 RF routing.** Fab stackup must not change until you approve (a).
 
 ---
 
@@ -152,19 +202,18 @@ Placed in **SH2** next to U12 with short path (harmonics 5×32=160 MHz, 14×32=4
 
 ## Routing
 
-*Not started — awaiting approval after Phase 1.*
+*Not started — waiting for RF_50 option (a)/(b) confirmation.*
 
 ---
 
 ## Recommendations
 
-1. **Add SH5** (or larger can) for RF switches if SH1 courtyard DRC fails — change log sized SH5 for IN_sel+OUT_comb; only four cans are on the board.  
-2. **Fitting SH* sheet symbols** to physical cans: schematic SH1 is on the UHF sheet but the locked footprint sits at the filter location — silk/assembly docs should map **physical can → block** as in the table above.  
-3. Can-wall **feed-through filtering** for DC/control: not in schematic — add beads/caps at can entries if EMC requires.  
-4. Resolve **RF width vs 50 Ω** using one of the three options in the net-class section before pouring RF.  
-5. Confirm **no B.Cu components** under heatsink areas after any future bottom-side placement.  
-6. `kicad-python` IPC was not used for placement (batch s-expr edit); optional for Phase 2 interactive via-fence.  
-7. Re-run courtyard/clearance DRC after opening in pcbnew (Phase 1 does not claim 0 DRC).
+1. Confirm **RF_50 option (a) or (b)** before routing.  
+2. Specify **heatsink / chassis TIM** for the 12×12 mm B.Cu pads under U1/U2 (required for 4 W continuous).  
+3. Can-wall **feed-through filtering** for DC/control: not in schematic — add if EMC requires.  
+4. **Add SH5** if SH1 remains too dense after routing.  
+5. Map silk/assembly **physical can → block** (sheet SH* refs vs locked can positions).  
+6. No components on B.Cu under PA heatsink openings.
 
 ---
 

@@ -520,11 +520,24 @@
       {
         "bus_width": 12,
         "clearance": 0.6,
-        "name": "RF",
+        "name": "PA_MATCH",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.72,
+        "tuning_profile": "",
+        "via_diameter": 1.6,
+        "via_drill": 0.4,
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "name": "RF_50",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.72,
+        "track_width": 0.5,
         "tuning_profile": "",
         "via_diameter": 1.6,
         "via_drill": 0.4,
@@ -562,79 +575,82 @@
         "high-power"
       ],
       "/Attunators/att-rf": [
-        "RF"
+        "RF_50"
       ],
       "/RFIC/rf": [
-        "RF"
+        "RF_50"
       ],
       "Net-(C1-Pad2)": [
-        "RF"
+        "PA_MATCH"
       ],
       "Net-(C10-Pad2)": [
-        "RF"
+        "PA_MATCH"
       ],
       "Net-(C15-Pad2)": [
-        "RF"
+        "PA_MATCH"
       ],
       "Net-(C17-Pad2)": [
-        "RF"
+        "PA_MATCH"
+      ],
+      "Net-(C20-Pad2)": [
+        "PA_MATCH"
       ],
       "Net-(C3-Pad2)": [
-        "RF"
+        "PA_MATCH"
       ],
       "Net-(C36-Pad2)": [
-        "RF"
+        "RF_50"
       ],
       "Net-(C6-Pad2)": [
-        "RF"
+        "PA_MATCH"
       ],
       "Net-(L14-Pad2)": [
-        "RF"
+        "RF_50"
       ],
       "Net-(R11-Pad2)": [
-        "RF"
+        "RF_50"
       ],
       "PA_UHF_IN": [
-        "RF"
+        "RF_50"
       ],
       "PA_UHF_OUT": [
-        "RF"
+        "RF_50"
       ],
       "PA_VHF_IN": [
-        "RF"
+        "RF_50"
       ],
       "PA_VHF_OUT": [
-        "RF"
+        "RF_50"
       ],
       "RF-antenna": [
-        "RF"
+        "RF_50"
       ],
       "RF1": [
-        "RF"
+        "RF_50"
       ],
       "RF2": [
-        "RF"
+        "RF_50"
       ],
       "RFC": [
-        "RF"
+        "RF_50"
       ],
       "RF_IN": [
-        "RF"
+        "RF_50"
       ],
       "RF_IN_ATT": [
-        "RF"
+        "RF_50"
       ],
       "RF_OUT": [
-        "RF"
+        "RF_50"
       ],
       "UHF": [
-        "RF"
+        "RF_50"
       ],
       "VHF": [
-        "RF"
+        "RF_50"
       ],
       "VHF{slash}UHF-OUT": [
-        "RF"
+        "RF_50"
       ],
       "VR_PA": [
         "high-power"
@@ -642,36 +658,44 @@
     },
     "netclass_patterns": [
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "RF.*"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "RFC"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "RF[12]"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "PA_.*"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "VHF.*"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "UHF"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "/Attunators/att-rf"
       },
       {
-        "netclass": "RF",
+        "netclass": "RF_50",
         "pattern": "/RFIC/rf"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C6-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C20-Pad2\\)"
       },
       {
         "netclass": "high-power",
