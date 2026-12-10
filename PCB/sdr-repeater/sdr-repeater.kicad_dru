@@ -1,0 +1,28 @@
+(version 1)
+
+# layout-v1 custom rules — see docs/layout-notes.md
+# Stackup: F.Cu 35 um over 0.1 mm FR4 prepreg (er=4.5) to In1.Cu GND.
+# 50 Ohm GCPW (gap 0.6 mm) W ≈ 0.19 mm; 2.4 A rms @ 0.3 mm/A needs W ≥ 0.72 mm.
+# RF class uses the current-limited width; impedance conflict is documented in layout-notes.
+# RF via policy (no vias except deliberate transitions with >=2 GND vias): Phase 2 review.
+
+(rule "RF_clearance_0p6"
+	(constraint clearance (min 0.6mm))
+	(condition "A.NetClass == 'RF'")
+)
+
+(rule "RF_track_width_current_limited"
+	(layer "F.Cu")
+	(constraint track_width (min 0.72mm) (opt 0.72mm))
+	(condition "A.NetClass == 'RF'")
+)
+
+(rule "high_power_clearance_0p6"
+	(constraint clearance (min 0.6mm))
+	(condition "A.NetClass == 'high-power'")
+)
+
+(rule "high_power_track_width_PA_VCC"
+	(constraint track_width (min 0.65mm) (opt 0.65mm))
+	(condition "A.NetClass == 'high-power'")
+)
