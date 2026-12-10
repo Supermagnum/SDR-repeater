@@ -58,6 +58,56 @@ Sources: GRF5604DS — θjc Stage1 **80 °C/W**, Stage2 **20 °C/W**; Tj,max **1
 
 Fab notes (unchanged intent): **ENIG**; **filled/capped** thermal vias; controlled impedance on RF_50 after stackup choice.
 
+### PA NTC sense table (TH1 / TH2 → U9 ADS1118)
+
+Parts: Murata **NCU15XH103F60RC** (10 kΩ @25 °C, B25/50 = **3380 K** ±1%); pull-up **10 kΩ** to **+3V3**; sense node = NTC to GND.  
+\(R(T)=R_{25}\exp\!\big[B(1/T-1/T_{25})\big]\) with \(T\) in kelvin (Murata short sheet only tabulates 20–30 °C; B-equation used for −20…+120 °C).  
+\(V_\mathrm{sense}=3.3\cdot R/(10\,\mathrm{k}\Omega+R)\).  
+
+**PGA:** ADS1118 **±4.096 V** (PGA[2:0]=001). Single-ended vs GND: code \(=\mathrm{round}(V/4.096\cdot 32768)\). PGA ±2.048 V would clip below ~0 °C (\(V_{-20}\approx 2.91\,\mathrm{V}\)).
+
+| T (°C) | R (Ω) | V_sense (V) | ADS1118 code |
+|--------|------:|------------:|-------------:|
+| −20 | 75022 | 2.9119 | 23295 |
+| −15 | 57926 | 2.8142 | 22513 |
+| −10 | 45168 | 2.7018 | 21615 |
+| −5 | 35548 | 2.5755 | 20604 |
+| 0 | 28224 | 2.4367 | 19493 |
+| 5 | 22595 | 2.2876 | 18301 |
+| 10 | 18231 | 2.1311 | 17049 |
+| 15 | 14821 | 1.9705 | 15764 |
+| 20 | 12133 | 1.8090 | 14472 |
+| 25 | 10000 | 1.6500 | 13200 |
+| 30 | 8295 | 1.4962 | 11970 |
+| 35 | 6922 | 1.3499 | 10799 |
+| 40 | 5810 | 1.2127 | 9702 |
+| 45 | 4903 | 1.0857 | 8686 |
+| 50 | 4160 | 0.9695 | 7756 |
+| 55 | 3547 | 0.8641 | 6913 |
+| 60 | 3039 | 0.7692 | 6153 |
+| 65 | 2616 | 0.6842 | 5474 |
+| 70 | 2261 | 0.6086 | 4869 |
+| 75 | 1963 | 0.5415 | 4332 |
+| 80 | 1711 | 0.4821 | 3857 |
+| 85 | 1497 | 0.4297 | 3437 |
+| 90 | 1315 | 0.3834 | 3067 |
+| 95 | 1158 | 0.3426 | 2741 |
+| 100 | 1024 | 0.3066 | 2453 |
+| 105 | 909 | 0.2749 | 2199 |
+| 110 | 809 | 0.2469 | 1975 |
+| 115 | 722 | 0.2222 | 1777 |
+| 120 | 646 | 0.2003 | 1602 |
+
+**Firmware thresholds** (board temperature near the PA; calibrate vs case temperature on hardware):
+
+| Event | T (°C) | ≈ V_sense | ≈ code (±4.096 V) |
+|-------|--------|-----------|-------------------|
+| Warning / power reduction | **70** | 0.609 V | 4869 |
+| TX stop | **85** | 0.430 V | 3437 |
+| Restart allowed below | **60** | 0.769 V | 6153 |
+
+Channels: `PA_TEMP_UHF` → AIN1 (TH1 in SH3); `PA_TEMP_VHF` → AIN2 (TH2 in SH4). Lower voltage / code = hotter.
+
 ## Schematic ↔ PCB pre-check
 
 | Check | Result |
