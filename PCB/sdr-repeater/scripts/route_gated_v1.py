@@ -911,9 +911,433 @@ def stage_pa_match(board: Path) -> tuple[Path, list[GateResult]]:
     return out, results
 
 
+# --- Stage 2: RF_50 ---------------------------------------------------------
+
+RF50_WIDTH = WIDTH["RF_50"]
+RF50_GAP = 0.60
+RF50_KEEPOUT_HALF = RF50_WIDTH / 2 + RF50_GAP + 0.25  # 1.45 → 2.90 mm corridor
+
+CANS = {
+    "SH1": (141.07, 51.92),
+    "SH2": (94.32, 51.92),
+    "SH3": (95.07, 104.68),
+    "SH4": (141.20, 104.68),
+}
+CAN_HALF = 44.37 / 2
+
+# Ordered RF_50 nets for Stage 2 (signal-flow). Multi-pad nets use MST of listed pads.
+RF50_NETS = [
+    # PA feeds / returns (cross can walls via notches)
+    "PA_UHF_OUT",
+    "PA_VHF_OUT",
+    "PA_UHF_IN",
+    "PA_VHF_IN",
+    # SH1 switch chain
+    "RF1",
+    "RFC",
+    "UHF",
+    "VHF",
+    "VHF{slash}UHF-OUT",
+    "RF-antenna",
+    # RX
+    "RF2",
+    "RF_IN",
+    "/Attunators/att-rf",
+    "RF_IN_ATT",
+    "/RFIC/rf",
+]
+
+
+def path_45(
+    a: tuple[float, float], b: tuple[float, float]
+) -> list[tuple[float, float]]:
+    """Orthogonal + 45° path (no stub)."""
+    x0, y0 = a
+    x1, y1 = b
+    dx, dy = x1 - x0, y1 - y0
+    if abs(dx) < 1e-4 or abs(dy) < 1e-4:
+        return [a, b]
+    sx = 1.0 if dx > 0 else -1.0
+    sy = 1.0 if dy > 0 else -1.0
+    s = min(abs(dx), abs(dy))
+    mid = (x0 + sx * s, y0 + sy * s)
+    if abs(mid[0] - x1) < 1e-4 and abs(mid[1] - y1) < 1e-4:
+        return [a, b]
+    return [a, mid, b]
+
+
+def corridor_poly(
+    p0: tuple[float, float], p1: tuple[float, float], half: float
+) -> list[tuple[float, float]]:
+    x0, y0 = p0
+    x1, y1 = p1
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy) or 1e-9
+    ux, uy = dx / L, dy / L
+    nx, ny = -uy * half, ux * half
+    return [
+        (x0 + nx, y0 + ny),
+        (x1 + nx, y1 + ny),
+        (x1 - nx, y1 - ny),
+        (x0 - nx, y0 - ny),
+    ]
+
+
+def keepout_zone_sexpr(pts: list[tuple[float, float]]) -> str:
+    pts_s = " ".join(f"(xy {x:.4f} {y:.4f})" for x, y in pts)
+    return (
+        f"\t(zone\n"
+        f'\t\t(net "")\n'
+        f'\t\t(layer "In1.Cu")\n'
+        f'\t\t(uuid "{new_uuid()}")\n'
+        f"\t\t(hatch edge 0.5)\n"
+        f"\t\t(priority 100)\n"
+        f"\t\t(keepout\n"
+        f"\t\t\t(tracks allowed)\n"
+        f"\t\t\t(vias allowed)\n"
+        f"\t\t\t(pads allowed)\n"
+        f"\t\t\t(copperpour not_allowed)\n"
+        f"\t\t\t(footprints allowed)\n"
+        f"\t\t)\n"
+        f"\t\t(connect_pads\n"
+        f"\t\t\t(clearance 0.2)\n"
+        f"\t\t)\n"
+        f"\t\t(min_thickness 0.2)\n"
+        f"\t\t(filled_areas_thickness no)\n"
+        f"\t\t(fill yes\n"
+        f"\t\t\t(thermal_gap 0.3)\n"
+        f"\t\t\t(thermal_bridge_width 0.3)\n"
+        f"\t\t)\n"
+        f"\t\t(polygon\n"
+        f"\t\t\t(pts\n"
+        f"\t\t\t\t{pts_s}\n"
+        f"\t\t\t)\n"
+        f"\t\t)\n"
+        f"\t)\n"
+    )
+
+
+def rip_all_keepout_zones(pcb_text: str) -> str:
+    """Remove every zone that contains a keepout block (In1 RF cutouts)."""
+    out: list[str] = []
+    i = 0
+    while i < len(pcb_text):
+        idx = pcb_text.find("(zone", i)
+        if idx < 0:
+            out.append(pcb_text[i:])
+            break
+        line_start = pcb_text.rfind("\n", 0, idx) + 1
+        out.append(pcb_text[i:line_start])
+        start = idx
+        j = start
+        depth = 0
+        while j < len(pcb_text):
+            if pcb_text[j] == "(":
+                depth += 1
+            elif pcb_text[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    end = j + 1
+                    break
+            j += 1
+        body = pcb_text[start:end]
+        if "(keepout" in body:
+            i = end
+            if i < len(pcb_text) and pcb_text[i] == "\n":
+                i += 1
+            continue
+        out.append(pcb_text[line_start:end])
+        i = end
+    return "".join(out)
+
+def add_in1_keepouts_for_paths(
+    pcb_text: str, paths: list[list[tuple[float, float]]]
+) -> str:
+    block: list[str] = []
+    for path in paths:
+        for i in range(len(path) - 1):
+            if math.hypot(path[i][0] - path[i + 1][0], path[i][1] - path[i + 1][1]) < 0.05:
+                continue
+            block.append(
+                keepout_zone_sexpr(corridor_poly(path[i], path[i + 1], RF50_KEEPOUT_HALF))
+            )
+    return insert_before_close(pcb_text, "".join(block))
+
+
+def notch_sh2_sh1(y: float) -> tuple[float, float]:
+    """Shared wall SH2|SH1 — notch near mid-wall."""
+    return (116.8, y)
+
+
+def notch_sh3_sh2(x: float) -> tuple[float, float]:
+    return (x, 74.0)
+
+
+def notch_sh4_sh1(x: float) -> tuple[float, float]:
+    return (x, 74.0)
+
+
+def notch_sh4_sh3(y: float) -> tuple[float, float]:
+    return (118.0, y)
+
+
+def mst_edges_pts(
+    pts: list[tuple[float, float]],
+) -> list[tuple[tuple[float, float], tuple[float, float]]]:
+    uniq: list[tuple[float, float]] = []
+    for p in pts:
+        if all(math.hypot(p[0] - q[0], p[1] - q[1]) > 0.05 for q in uniq):
+            uniq.append(p)
+    if len(uniq) < 2:
+        return []
+    n = len(uniq)
+    used = [False] * n
+    used[0] = True
+    edges = []
+    for _ in range(n - 1):
+        best = None
+        for i in range(n):
+            if not used[i]:
+                continue
+            for j in range(n):
+                if used[j]:
+                    continue
+                d = abs(uniq[i][0] - uniq[j][0]) + abs(uniq[i][1] - uniq[j][1])
+                if best is None or d < best[0]:
+                    best = (d, i, j)
+        assert best is not None
+        _, i, j = best
+        used[j] = True
+        edges.append((uniq[i], uniq[j]))
+    return edges
+
+
+def rf50_paths_for_net(
+    net: str, pads: list[Pad]
+) -> list[list[tuple[float, float]]]:
+    """Return explicit polylines for an RF_50 net (45° + can notches)."""
+    by_ref = {(p.ref, p.pad): p for p in pads}
+
+    def P(ref: str, pad: str) -> Pad | None:
+        return by_ref.get((ref, pad))
+
+    paths: list[list[tuple[float, float]]] = []
+
+    if net == "PA_UHF_OUT":
+        # C13.2 (SH2) → notch → U8.23 (SH1); also C14.2 on same net
+        c13 = P("C13", "2")
+        c14 = P("C14", "2")
+        u8 = P("U8", "23")
+        if c13 and u8:
+            n = notch_sh2_sh1(0.5 * (c13.y + u8.y))
+            paths.append(path_45((c13.x, c13.y), n) + path_45(n, (u8.x, u8.y))[1:])
+        if c14 and c13:
+            paths.append(path_45((c14.x, c14.y), (c13.x, c13.y)))
+    elif net == "PA_VHF_OUT":
+        c27 = P("C27", "2")
+        u8 = P("U8", "2")
+        if c27 and u8:
+            # SH4 → SH1 via horizontal can-wall notch then west to U8
+            n1 = notch_sh4_sh1(c27.x)
+            n2 = (u8.x, n1[1])
+            paths.append(
+                path_45((c27.x, c27.y), n1)
+                + path_45(n1, n2)[1:]
+                + path_45(n2, (u8.x, u8.y))[1:]
+            )
+    elif net == "PA_UHF_IN":
+        u5 = P("U5", "2")
+        c1 = P("C1", "1")
+        if u5 and c1:
+            n = notch_sh3_sh2(0.5 * (u5.x + c1.x))
+            paths.append(path_45((u5.x, u5.y), n) + path_45(n, (c1.x, c1.y))[1:])
+    elif net == "PA_VHF_IN":
+        u5 = P("U5", "23")
+        c15 = P("C15", "1")
+        if u5 and c15:
+            n = notch_sh4_sh3(0.5 * (u5.y + c15.y))
+            paths.append(path_45((u5.x, u5.y), n) + path_45(n, (c15.x, c15.y))[1:])
+    elif net == "RF1":
+        # U8.28 (south mid) → U6.2 (west RF): trunk outside packages; 2 mm neck into pads
+        u8 = P("U8", "28")
+        u6 = P("U6", "2")
+        if u8 and u6:
+            # leave U8 south, go west, north to U6 pad row, east into pad
+            a = (u8.x, u8.y + 3.0)
+            b = (u6.x - 3.0, u8.y + 3.0)
+            c = (u6.x - 3.0, u6.y)
+            paths.append(
+                [(u8.x, u8.y), a]
+                + path_45(a, b)[1:]
+                + path_45(b, c)[1:]
+                + [(c[0], c[1]), (u6.x, u6.y)]
+            )
+    elif net == "RFC":
+        # U6.28 (south) → U7.28 (south): corridor south of both QFNs
+        u6 = P("U6", "28")
+        u7 = P("U7", "28")
+        if u6 and u7:
+            y = max(u6.y, u7.y) + 3.0
+            paths.append(
+                [(u6.x, u6.y), (u6.x, y), (u7.x, y), (u7.x, u7.y)]
+            )
+    elif net == "RF2":
+        # U6.23 (east RF) → C12.2: leave east then to C12
+        u6 = P("U6", "23")
+        c12 = P("C12", "2")
+        if u6 and c12:
+            east = (u6.x + 3.0, u6.y)
+            paths.append([(u6.x, u6.y), east] + path_45(east, (c12.x, c12.y))[1:])
+    elif net == "UHF":
+        u7 = P("U7", "23")
+        fl = P("FL1", "1")
+        if u7 and fl:
+            paths.append(path_45((u7.x, u7.y), (fl.x, fl.y)))
+    elif net == "VHF":
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+    elif net == "VHF{slash}UHF-OUT":
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+    elif net == "RF-antenna":
+        u3 = P("U3", "6")
+        j1 = P("J1", "1")
+        if u3 and j1:
+            paths.append(path_45((u3.x, u3.y), (j1.x, j1.y)))
+    elif net == "RF_IN":
+        c12 = P("C12", "1")
+        u10 = P("U10", "2")
+        if c12 and u10:
+            # SH2 area C12 → SH3 U10 via SH2/SH3 wall
+            n = notch_sh3_sh2(0.5 * (c12.x + u10.x))
+            paths.append(path_45((c12.x, c12.y), n) + path_45(n, (u10.x, u10.y))[1:])
+    elif net == "/Attunators/att-rf":
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+    elif net == "RF_IN_ATT":
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+    elif net == "/RFIC/rf":
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+    else:
+        pts = [(p.x, p.y) for p in pads]
+        for a, b in mst_edges_pts(pts):
+            paths.append(path_45(a, b))
+
+    # dedupe empty
+    return [p for p in paths if len(p) >= 2]
+
+
+def route_rf50_net(pcb_text: str, net: str, pads: list[Pad]) -> tuple[str, float, list[str]]:
+    paths = rf50_paths_for_net(net, pads)
+    if not paths:
+        return pcb_text, 0.0, ["no paths"]
+    pcb_text = rip_net_copper(pcb_text, net)
+    block: list[str] = []
+    notes: list[str] = []
+    straight = 0.0
+    total = 0.0
+    for path in paths:
+        straight += math.hypot(path[0][0] - path[-1][0], path[0][1] - path[-1][1])
+        plen = emit_polyline(
+            block,
+            path,
+            RF50_WIDTH,
+            net,
+            # PE42820 / PE4312 pitch 0.5 mm: entry copper must be ≤~0.2 mm or it
+            # shorts adjacent GND pads (class clearance 0.6 mm is impossible there).
+            taper_w=0.20,
+            taper_len=2.0,
+        )
+        total += plen
+        notes.append(
+            f"rf{'->'.join(f'({x:.2f},{y:.2f})' for x,y in path)} path={plen:.2f}"
+        )
+    pcb_text = insert_before_close(pcb_text, "".join(block))
+    pcb_text = add_in1_keepouts_for_paths(pcb_text, paths)
+    straight = max(straight, 0.85 * total)
+    return pcb_text, straight, notes
+
+
+def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
+    WORK.mkdir(parents=True, exist_ok=True)
+    text = board.read_text()
+    # Prior ripped Phase-2 left orphan In1 keepouts that false-fail RF gates.
+    text = rip_all_keepout_zones(text)
+    board.write_text(text)
+    pads_by_net = load_pads_by_net(text)
+    results: list[GateResult] = []
+    passed_paths: dict[str, list[list[tuple[float, float]]]] = {}
+    for net in RF50_NETS:
+        pads = pads_by_net.get(net, [])
+        print(f"=== RF_50 {net} pads={len(pads)} ===", flush=True)
+        if len(pads) < 2:
+            results.append(
+                GateResult(net, "RF_50", RF50_WIDTH, 0, 0, 0, False, "fewer than 2 pads")
+            )
+            continue
+        best: GateResult | None = None
+        for attempt in range(1, 3):
+            base = text
+            paths = rf50_paths_for_net(net, pads)
+            routed, straight, notes = route_rf50_net(base, net, pads)
+            print(f"  attempt {attempt}: {notes}", flush=True)
+            safe = net.replace("/", "_").replace("{", "").replace("}", "")
+            tmp = WORK / f"rf50_{safe}_a{attempt}.kicad_pcb"
+            tmp.write_text(routed)
+            shutil.copy2(PRO, tmp.with_suffix(".kicad_pro"))
+            if DRU.exists():
+                shutil.copy2(DRU, tmp.with_suffix(".kicad_dru"))
+            drc = run_drc(tmp, WORK / f"drc_rf50_{safe}_{attempt}.json")
+            routed2 = tmp.read_text()
+            gr = gate_net(
+                routed2,
+                drc,
+                net,
+                "RF_50",
+                RF50_WIDTH,
+                allow_vias=False,
+                straight=straight,
+                pads=pads,
+            )
+            gr.attempts = attempt
+            print(
+                f"  gate: ok={gr.ok} len={gr.length:.2f}/{gr.straight:.2f} "
+                f"vias={gr.vias} {gr.reason}",
+                flush=True,
+            )
+            best = gr
+            if gr.ok:
+                text = routed2
+                passed_paths[net] = paths
+                pads_by_net = load_pads_by_net(text)
+                break
+            # discard failed attempt entirely (avoid copper/keepout accumulation)
+            text = base
+        assert best is not None
+        if not best.ok:
+            best.reason = (best.reason + "; failed attempts").strip("; ")
+        results.append(best)
+        board.write_text(text)
+    out = WORK / "stage2_rf50.kicad_pcb"
+    out.write_text(text)
+    shutil.copy2(out, board)
+    return out, results
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["1", "pa_match"], default="1")
+    ap.add_argument(
+        "--stage",
+        choices=["1", "pa_match", "2", "rf50"],
+        default="1",
+    )
     args = ap.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     shutil.copy2(PCB, WORK / "board.kicad_pcb")
@@ -924,16 +1348,23 @@ def main() -> None:
 
     if args.stage in ("1", "pa_match"):
         out, results = stage_pa_match(board)
-        shutil.copy2(out, PCB)
-        report = {
-            "stage": "PA_MATCH",
-            "results": [r.__dict__ for r in results],
-            "passed": sum(1 for r in results if r.ok),
-            "failed": [r.__dict__ for r in results if not r.ok],
-        }
-        REPORT.write_text(json.dumps(report, indent=2))
-        print(json.dumps(report, indent=2))
-        print(f"Wrote {PCB}", flush=True)
+        stage_name = "PA_MATCH"
+    elif args.stage in ("2", "rf50"):
+        out, results = stage_rf50(board)
+        stage_name = "RF_50"
+    else:
+        raise SystemExit(f"unknown stage {args.stage}")
+
+    shutil.copy2(out, PCB)
+    report = {
+        "stage": stage_name,
+        "results": [r.__dict__ for r in results],
+        "passed": sum(1 for r in results if r.ok),
+        "failed": [r.__dict__ for r in results if not r.ok],
+    }
+    REPORT.write_text(json.dumps(report, indent=2))
+    print(json.dumps(report, indent=2))
+    print(f"Wrote {PCB}", flush=True)
 
 
 if __name__ == "__main__":

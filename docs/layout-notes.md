@@ -284,6 +284,17 @@ RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reass
 | Courtyard | **0** overlaps after placement |
 | Note | VHF out match nets `Net-(C20/C24/C26-Pad2)` are not yet in the PA_MATCH netclass list — add + route before treating Stage 1 as board-complete |
 
+### Stage 2 — RF_50 (in progress)
+
+| Item | Result |
+|------|--------|
+| Cleanup | Removed **191** orphan In1 keepouts left from the ripped prior Phase 2 (they false-failed RF gates) |
+| Pad math | KiCad **Y-down** CCW rotation in `pad_world` (was Y-up; swapped L4 pad1/pad2) |
+| QFN entry | Trunk **1.20 mm**; last **≤2 mm** neck **0.20 mm** into PE42820/PE4312 pads (0.5 mm pitch vs 0.6 mm clearance) |
+| Gates passed | `RF1`, `VHF{slash}UHF-OUT` (**2 / 15** attempted) |
+| Gates failed | PA_UHF/VHF_IN/OUT, RFC, UHF, VHF, RF-antenna, RF2, RF_IN, attenuator chain, `/RFIC/rf` — mostly track shorts through foreign pads on naive 45° corridors; needs obstacle-aware / part-nudged paths |
+| Script | `scripts/route_gated_v1.py --stage 2` |
+
 ### Phase 2 status (option b) — superseded by routing reset
 
 | Metric | Result |
