@@ -257,28 +257,51 @@ RF_50 **option (b)** confirmed. Phase 2 routing via `PCB/sdr-repeater/scripts/ro
 | Metric | Result |
 |--------|--------|
 | Tool | `route_layout_v1.py`: GND zones → RF_50 → PA_TEMP → rest → In1 cut-outs + stitch vias |
-| RF_50 | **25/25** nets routed (F.Cu preferred; board-rule neckdowns at fine-pitch pads) |
-| PA_TEMP | **4/4** (`PA_TEMP_UHF`/`PA_TEMP_VHF` + AIN stubs) on **F.Cu + In3.Cu** |
-| Rest | **75/80** nets; vias ~332 before stitch pass |
-| In1 cut-outs | **191** keepouts under RF_50 runs (width **2.90 mm**) |
-| Stitch vias | **672** GND vias along cut-out edges (pitch ≤ **3 mm**, thinned) |
+| RF_50 | Nets routed on F.Cu; many runs still **0.0889 mm** (see neckdowns) |
+| PA_TEMP | On **F.Cu + In3.Cu** per can plan |
+| In1 cut-outs | Keepouts under RF_50 runs (width **2.90 mm**) |
 | Courtyard DRC | **0** overlaps |
-| Unconnected (kicad-cli) | **9** (see open nets below) |
-| Other DRC | Many clearance / track_width / hole_clearance / silk (expected until manual RF clean-up + zone refill) |
+| Zones | Refilled headless via `kicad-cli pcb drc --refill-zones --save-board` |
 
-**Open / hard nets (placement-limited; no schematic edit):**
+### DRC clean-up pass (post-2b3a3fe)
 
-| Net | Notes |
-|-----|-------|
-| `+5V` | Partial; L3 pads short to RF match net (air-core pad overlap) — move/space L3 or accept via copper |
-| `Net-(C35-Pad2)` | U4 pad boxed by neighbours |
-| `Net-(Q4-D)` | U2 pin-1 escape blocked |
-| `Net-(U2-V_{EN2})` | U2 pin-15 escape blocked |
-| `GND` / `+1V8` | A few island/via taps still open until zone refill in pcbnew |
+Zones refilled with `kicad-cli pcb drc --refill-zones --save-board` (KiCad 10.0.8).
 
-**Option (b) copper plan applied:** In1 GND with RF_50 keepouts; In2 GND pours inside SH1–SH4 only; In4/B.Cu GND; control into cans on In3 with PA_TEMP. Removed leftover **+1V8** pour on In4. Zone fill via pcbnew failed headless in this environment — refill zones in the GUI before fab.
+| Severity / type | Count (latest filled-zone DRC) | Notes |
+|-----------------|--------------------------------|-------|
+| Errors total | ~1300 | Dominated by RF density rules |
+| `clearance` | 499 | RF_50 / PA_MATCH **0.6 mm** vs skinny autoroute |
+| `track_width` | 199 | RF_50 min **1.20 mm**, PA_MATCH min **0.72 mm** |
+| `solder_mask_bridge` | 199 | Via/pad density |
+| `shorting_items` | ~27 | Down from **199**; L3 pad short **cleared** |
+| `unconnected_items` | ~4 | Mostly GND island taps / +5V F–In3 |
+| Courtyard overlaps | **0** | |
 
-**Next:** resolve L3/+5V pad clash; QFN escapes for U2 EN2 / Q4-D / C35; DRU same-footprint pad clearance exemption; GUI zone refill; reduce RF neckdowns toward 1.20 mm where space allows.
+**Footprint fixes (PCB instance; library updated where applicable):**
+
+| Part | Issue | Fix |
+|------|-------|-----|
+| L3 `parts:0908SQ-23N` (MPN AC2218SQ-23NG / Coilcraft 0908SQ land) | Pads had erroneous **270°** rotation → size 0.64×2.8 aligned with pitch → **pad overlap short** (+5V to match) | Removed pad rotation; land matches Bourns/Coilcraft (**M2=1.9 mm**, pad **0.64×2.8**). Also cleared +5V F.Cu that ran through pad 2 after orientation fix. |
+| U2 QFN-16 (GRF5604) | Left/right pads `0.825×0.25@90` put long axis on pitch → pad–pad shorts | Left/right `0.25×0.825@90`; top/bottom `0.825×0.25@90` |
+| L6/L7 WE-CAIR 744912156 | Land **centers 5.16 mm**, pad **2.62×1.48** | Matches Würth recommended pattern — OK |
+| C6 ATC 100A 0505 | Pads ±0.85, **0.9×1.2** | Between ATC HD and Normal horizontal — OK (no short) |
+| 744912122 | Not on this PCB | — |
+| ATC 100B / 1111 | Not on this PCB | — |
+
+**Net classes:** local PA match nets `Net-(C1/C3/C6/C10/C15/C17-Pad2)` moved from `RF_50` to **`PA_MATCH`** (0.72 mm / 0.6 mm).
+
+**RF_50 / PA_MATCH F.Cu sections narrower than class width** (contiguous runs): **35** runs; **29** longer than **3 mm** (must be widened or re-routed in GUI — in-place widen shorts against SH pads / neighbours). Longest examples: `PA_UHF_OUT` ~70 mm, `PA_VHF_OUT` ~67 mm, `PA_UHF_IN` ~58 mm, `RF_IN` ~50 mm at **0.0889 mm**. Short neckdowns ≤3 mm: keep as pad tapers.
+
+**Open / residual (GUI preferred):**
+
+| Item | Location / why headless blocked |
+|------|----------------------------------|
+| RF_50 → 1.20 mm | Dense cans; autoroute used 0.0889 mm; force 1.2 mm overlaps SH wall pads and parallel RF |
+| Remaining shorts (~27) | C35 vs vias/GND; U4 SOT-89 pad1–pad2 (~0.11 mm gap); U3 NC–GND; +1V8 In3 vs J2 C5 |
+| GND / +5V unconnected | Island taps after stitch-via purge; F–In3 +5V near L3 after clearing pad-2 copper |
+| Stitch vias | Many removed to clear shorts; rebuild at ≥1.5 mm from RF_50 centerlines after widen |
+
+**Option (b) copper plan:** In1 GND with RF_50 keepouts; In2 GND inside SH1–SH4 only; In4/B.Cu GND; control/PA_TEMP into cans on In3.
 
 ### PA temperature sense lines (Phase 2 plan)
 
@@ -322,5 +345,7 @@ Generated with `kicad-cli` after placement:
 |------|---------|
 | [docs/img/layout/placement_FCu.svg](img/layout/placement_FCu.svg) | F.Cu + silk + courtyards |
 | [docs/img/layout/placement_FCu.pdf](img/layout/placement_FCu.pdf) | F.Cu plot PDF |
+| [docs/img/layout/placement_In1.svg](img/layout/placement_In1.svg) | In1.Cu (RF_50 keepouts) |
+| [docs/img/layout/placement_In2.svg](img/layout/placement_In2.svg) | In2.Cu (can GND pours) |
 | [docs/img/layout/placement_BCu.svg](img/layout/placement_BCu.svg) | B.Cu + mask/fab (mirrored) |
 | [docs/img/layout/placement_3d_top.png](img/layout/placement_3d_top.png) | 3D top render |

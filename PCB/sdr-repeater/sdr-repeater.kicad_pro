@@ -606,25 +606,25 @@
         "RF_50"
       ],
       "Net-(C1-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C10-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C15-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C17-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C3-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C36-Pad2)": [
         "RF_50"
       ],
       "Net-(C6-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(L14-Pad2)": [
         "RF_50"
