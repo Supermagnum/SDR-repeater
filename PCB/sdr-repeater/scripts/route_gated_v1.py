@@ -408,17 +408,22 @@ def footprint_from_pad_desc(d: str) -> str | None:
     return None
 
 
+def _blob_has_exact_net(blob: str, net: str) -> bool:
+    """Avoid substring false positives (e.g. RFC vs Net-(U5-RFC))."""
+    return f'"{net}"' in blob or f"[{net}]" in blob
+
+
 def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
     net_refs = {p.ref for p in pads}
     bad = []
     for v in drc.get("violations", []):
         blob = json.dumps(v)
-        if net not in blob:
+        if not _blob_has_exact_net(blob, net):
             continue
         typ = v.get("type")
         descs = item_descs(v)
         if typ == "shorting_items":
-            if any(is_track_desc(d) and net in d for d in descs):
+            if any(is_track_desc(d) and f"[{net}]" in d for d in descs):
                 bad.append(v)
             continue
         if typ == "track_width":
@@ -437,7 +442,7 @@ def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
         if typ == "clearance":
             if all(is_pad_desc(d) for d in descs):
                 continue
-            track_hit = any(is_track_desc(d) and net in d for d in descs)
+            track_hit = any(is_track_desc(d) and f"[{net}]" in d for d in descs)
             if track_hit:
                 pad_fps = [footprint_from_pad_desc(d) for d in descs if is_pad_desc(d)]
                 pad_fps = [f for f in pad_fps if f]
@@ -455,7 +460,16 @@ def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
         ):
             bad.append(v)
     for u in drc.get("unconnected_items", []):
-        if net in json.dumps(u):
+        blob = json.dumps(u)
+        if not _blob_has_exact_net(blob, net):
+            continue
+        # only care if a track of this net is in the unconnected pair
+        descs = item_descs(u) if "items" in u else []
+        if not descs:
+            descs = [json.dumps(u)]
+        if any(is_track_desc(d) and f"[{net}]" in d for d in descs) or any(
+            f"[{net}]" in d for d in descs
+        ):
             bad.append({"type": "unconnected_items", "raw": u})
     return bad
 
@@ -1177,12 +1191,10 @@ def rf50_paths_for_net(
         u6 = P("U6", "28")
         u7 = P("U7", "28")
         if u6 and u7:
-            y = max(u6.y, u7.y) + 3.0
-            paths.append(
-                [(u6.x, u6.y), (u6.x, y), (u7.x, y), (u7.x, u7.y)]
-            )
+            y = max(u6.y, u7.y) + 3.5
+            paths.append([(u6.x, u6.y), (u6.x, y), (u7.x, y), (u7.x, u7.y)])
     elif net == "RF2":
-        # U6.23 (east RF) → C12.2: leave east then to C12
+        # U6.23 (east RF) → C12.2: leave east then around
         u6 = P("U6", "23")
         c12 = P("C12", "2")
         if u6 and c12:
@@ -1192,7 +1204,9 @@ def rf50_paths_for_net(
         u7 = P("U7", "23")
         fl = P("FL1", "1")
         if u7 and fl:
-            paths.append(path_45((u7.x, u7.y), (fl.x, fl.y)))
+            # leave U7 east, then to FL1
+            east = (u7.x + 3.0, u7.y)
+            paths.append([(u7.x, u7.y), east] + path_45(east, (fl.x, fl.y))[1:])
     elif net == "VHF":
         pts = [(p.x, p.y) for p in pads]
         for a, b in mst_edges_pts(pts):
@@ -1205,22 +1219,44 @@ def rf50_paths_for_net(
         u3 = P("U3", "6")
         j1 = P("J1", "1")
         if u3 and j1:
-            paths.append(path_45((u3.x, u3.y), (j1.x, j1.y)))
+            # leave coupler west-ish then east to J1 along board edge corridor
+            paths.append(
+                [(u3.x, u3.y), (u3.x - 2.0, u3.y), (u3.x - 2.0, j1.y), (j1.x, j1.y)]
+            )
     elif net == "RF_IN":
         c12 = P("C12", "1")
         u10 = P("U10", "2")
         if c12 and u10:
-            # SH2 area C12 → SH3 U10 via SH2/SH3 wall
             n = notch_sh3_sh2(0.5 * (c12.x + u10.x))
-            paths.append(path_45((c12.x, c12.y), n) + path_45(n, (u10.x, u10.y))[1:])
+            # approach U10.2 from west
+            west = (u10.x - 3.0, u10.y)
+            paths.append(
+                path_45((c12.x, c12.y), n)
+                + path_45(n, west)[1:]
+                + [(west[0], west[1]), (u10.x, u10.y)]
+            )
     elif net == "/Attunators/att-rf":
-        pts = [(p.x, p.y) for p in pads]
-        for a, b in mst_edges_pts(pts):
-            paths.append(path_45(a, b))
+        # U10.14 (east) ↔ U11.2 (west): go around north of both packages (away from L15)
+        u10 = P("U10", "14")
+        u11 = P("U11", "2")
+        if u10 and u11:
+            y = u10.y - 4.5
+            paths.append(
+                [
+                    (u10.x, u10.y),
+                    (u10.x + 3.0, u10.y),
+                    (u10.x + 3.0, y),
+                    (u11.x - 3.0, y),
+                    (u11.x - 3.0, u11.y),
+                    (u11.x, u11.y),
+                ]
+            )
     elif net == "RF_IN_ATT":
-        pts = [(p.x, p.y) for p in pads]
-        for a, b in mst_edges_pts(pts):
-            paths.append(path_45(a, b))
+        u11 = P("U11", "14")
+        l16 = P("L16", "1")
+        if u11 and l16:
+            east = (u11.x + 3.0, u11.y)
+            paths.append([(u11.x, u11.y), east] + path_45(east, (l16.x, l16.y))[1:])
     elif net == "/RFIC/rf":
         pts = [(p.x, p.y) for p in pads]
         for a, b in mst_edges_pts(pts):
