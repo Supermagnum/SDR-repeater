@@ -3,7 +3,7 @@
 Branch: `layout-v1` (from `design-c-dual-pa`).  
 KiCad project: `PCB/sdr-repeater/`.
 
-**Phase status:** Placement corrections (steps 0–4) done. **Routing stopped** pending your confirmation of the RF_50 stackup option below.
+**Phase status:** RF_50 **option (b)** confirmed. Phase 2 routing not started (pre-route PCB restored).
 
 ## Tools / versions
 
@@ -94,47 +94,45 @@ Copper finish in file was `None` → fab note requests **ENIG**. εr/thickness a
 
 ---
 
-## Net classes / stackup (awaiting confirmation)
+## Net classes / stackup — option (b) confirmed
 
-Custom rules: `PCB/sdr-repeater/sdr-repeater.kicad_dru`.
+Custom rules: `PCB/sdr-repeater/sdr-repeater.kicad_dru`.  
+**Fab stackup unchanged.** RF reference under RF_50 runs is **In2** (In1 copper cleared).
 
-### DC / high-power (unchanged)
+### Layer rules (option b)
 
-| Net / rail | Current | Width @ 0.3 mm/A (35 µm) | Clearance |
-|------------|---------|---------------------------|-----------|
-| PA VCC feeds | **2.05 A** | **≥ 0.65 mm** | 0.6 mm |
-| Other high-power | ≥ 1 A until measured | ≥ 0.3 mm | 0.6 mm |
+| Layer | Rule |
+|-------|------|
+| **In1** | Solid GND everywhere **except** keepout under every RF_50 run. Keepout width = track + both coplanar gaps + 0.25 mm each side = **1.20 + 2×0.6 + 2×0.25 = 2.90 mm**. Keep In1 solid under PA_MATCH and under IC footprints; start In1 cut-out where the vendor layout ends. |
+| **In2** | Solid **GND pour inside SH1–SH4 can areas only**. No other nets on In2 inside cans. Control/digital may use In2 **outside** cans only. |
+| **In3** | Power + control that must enter a can (between In2 and In4 GND). |
+| **In4 / B.Cu** | GND (+ thermal on B.Cu). |
+
+### DC / high-power
+
+| Net / rail | Current | Width | Clearance |
+|------------|---------|-------|-----------|
+| PA VCC feeds | 2.05 A | ≥ **0.65 mm** | 0.6 mm |
 
 ### PA_MATCH
 
-Low-impedance nodes from each PA pin through the first matching elements (not 50 Ω).
-
 | Rule | Value |
 |------|-------|
-| Width | **≥ 0.72 mm** (2.4 A rms × 0.3 mm/A), as short as possible |
+| Width | **≥ 0.72 mm**, short as possible |
 | Clearance | **0.6 mm** |
-| Assigned nets (examples) | `Net-(C6-Pad2)`, `Net-(C20-Pad2)`, `Net-(C3-Pad2)`, `Net-(C17-Pad2)`, `Net-(C10-Pad2)`, … |
+| 50 Ω | **No** |
+| In1 | Remains solid under these nets |
 
-### RF_50
-
-All 50 Ω runs (switches, filters, coupler, RX, RFIC ports, PA_UHF/VHF IN/OUT at 50 Ω).
+### RF_50 (option b)
 
 | Rule | Value |
 |------|-------|
-| Worst-case current | ≈ **0.7 A rms** (6 W into open/short) → width **≥ 0.21 mm** by 0.3 mm/A |
-| Clearance / coplanar gap | **0.6 mm** |
-| Reject | **0.19 mm** lines next to 0402/0603 pads (present stackup 50 Ω over In1) |
-
-**Present stackup:** h(F.Cu→In1)=**0.1 mm**, εr=4.5 → W(50 Ω)≈**0.19 mm** — too narrow vs pads.
-
-| Option | Change | h_eff | W(50 Ω) | Fits ~0.5 mm pads? |
-|--------|--------|-------|---------|---------------------|
-| **(a)** | Thicker F.Cu–In1 dielectric (fab stackup change) | **~0.25–0.30 mm** | **~0.47–0.57 mm** | Yes near 0402/0603 |
-| **(b)** | Clear **In1** under RF_50; solid **In2 GND** under cans (no digital on In2 inside cans) | **~0.635 mm** to In2 | **~1.20 mm** | Wide; taper to pads |
-
-**Preferred recommendation: (b)** — no fab stackup change; In2 becomes RF reference under cans; control stays outside can In2 areas. Provisional class width **0.5 mm** opt / **0.21 mm** min until you confirm.
-
-**Please confirm (a) or (b) before Phase 2 RF routing.** Fab stackup must not change until you approve (a).
+| Reference | F.Cu over **In2** (In1 cleared), εr=4.5, h_eff≈**0.635 mm** |
+| Width | **1.20 mm** (calculated W50≈1.20 mm; Z≈50 Ω) |
+| Coplanar gap | **0.6 mm** |
+| Current floor | ≥ 0.21 mm by 0.3 mm/A @ 0.7 A — **1.20 mm satisfies** |
+| Transitions | Taper 1.20 mm → pad width, as short as possible; vendor layouts under PE42820 / PE4312 / LFCN-490+ / RDC / GRF5604 |
+| Stitching | Fence vias along In1 cut-out edge: F.Cu coplanar GND ↔ In1 cut edge ↔ In2 ↔ all GND; pitch **≤ 3 mm** |
 
 ---
 

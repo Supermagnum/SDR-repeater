@@ -537,7 +537,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 1.2,
         "tuning_profile": "",
         "via_diameter": 1.6,
         "via_drill": 0.4,
@@ -643,6 +643,9 @@
       "RF_OUT": [
         "RF_50"
       ],
+      "Net-(U5-RFC)": [
+        "RF_50"
+      ],
       "UHF": [
         "RF_50"
       ],
@@ -654,6 +657,12 @@
       ],
       "VR_PA": [
         "high-power"
+      ],
+      "PA_TEMP_UHF": [
+        "Default"
+      ],
+      "PA_TEMP_VHF": [
+        "Default"
       ]
     },
     "netclass_patterns": [
@@ -671,7 +680,7 @@
       },
       {
         "netclass": "RF_50",
-        "pattern": "PA_.*"
+        "pattern": "PA_[UV]HF.*"
       },
       {
         "netclass": "RF_50",
