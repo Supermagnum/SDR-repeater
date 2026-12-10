@@ -3,7 +3,7 @@
 Branch: `layout-v1` (from `design-c-dual-pa`).  
 KiCad project: `PCB/sdr-repeater/`.
 
-**Phase status:** RF_50 **option (b)** confirmed. Phase 2 routing applied (see §Routing).
+**Phase status:** RF_50 **option (b)** confirmed. Routing **reset** after can reassignment (see §Placement / §Routing); do not treat prior Phase 2 copper as current.
 
 ## Tools / versions
 
@@ -106,7 +106,7 @@ Parts: Murata **NCU15XH103F60RC** (10 kΩ @25 °C, B25/50 = **3380 K** ±1%); pu
 | TX stop | **85** | 0.430 V | 3437 |
 | Restart allowed below | **60** | 0.769 V | 6153 |
 
-Channels: `PA_TEMP_UHF` → AIN1 (TH1 in SH3); `PA_TEMP_VHF` → AIN2 (TH2 in SH4). Lower voltage / code = hotter.
+Channels: `PA_TEMP_UHF` → AIN1 (TH1 in SH2); `PA_TEMP_VHF` → AIN2 (TH2 in SH4). Lower voltage / code = hotter.
 
 ## Schematic ↔ PCB pre-check
 
@@ -192,21 +192,28 @@ Custom rules: `PCB/sdr-repeater/sdr-repeater.kicad_dru`.
 
 Cans are Würth **36907406S**, **44.37 × 44.37 × 9.75 mm** (locked positions).
 
+**Reassignment (post-`c781f16`):** SH2 ↔ SH3 block swap so both PA outputs can face **SH1** on short shared-wall paths; RFIC/driver leave the top-left can.
+
 | Can | Centre (mm) | Block | Major refs |
 |-----|-------------|-------|------------|
-| **SH2** | 94.32, 51.92 | RFIC + RX DSA + TX driver + IN_sel | U12, Y1, U10, U11, U4, U5, R30–R36, L14–L16 |
-| **SH3** | 95.07, 104.68 | UHF PA + match | U1, L1–L4, C1–C14, Q1–Q3 |
-| **SH4** | 141.20, 104.68 | VHF PA + match | U2, L5–L10, C15–C27, Q4–Q6 |
-| **SH1** | 141.07, 51.92 | Filters + coupler + T/R + band + OUT_comb + SWR | U8, U6, U7, FL1, L11–L13, U3, U9, D1/D2 |
+| **SH2** | 94.32, 51.92 | UHF PA + match + bias/enable + TH1/C58 | U1, L1–L4, C1–C14, Q1–Q3, TH1, C58 |
+| **SH3** | 95.07, 104.68 | RFIC + RX DSA + TX driver + IN_sel | U12, Y1, U10, U11, U4, U5, R24–R36, L14–L16, FB3 |
+| **SH4** | 141.20, 104.68 | VHF PA + match (**unchanged** block) | U2, L5–L10, C15–C27, Q4–Q6, TH2, C60 |
+| **SH1** | 141.07, 51.92 | Filters + coupler + T/R + band + OUT_comb + SWR (**unchanged**) | U8, U6, U7, FL1, L11–L13, U3, U9, D1/D2 |
 
-**Rules check:** PAs (SH3/SH4) do **not** share a can with RX attenuators/RFIC (SH2). Filters + coupler share **SH1** with the high-power switches (signal-flow order into J1).
+**Why:** Keep high-power PAs out of the RFIC/DSA can; put UHF PA in **SH2** so its RF out (+X) faces the shared wall with **SH1**; leave VHF PA in **SH4** (east of SH1 column) with existing match layout. ADS1118 sense passives R37–R40 / C59 / C61 stay near U9 (outside PA cans).
+
+**Orientation:** U1 (UHF) at ~**(98.3, 50.9)**, rot **0°** — RF out toward SH1, shifted east toward the shared wall. U2 (VHF) remains rot **0°** in SH4 (block unchanged). Inductor **90°** pairs preserved. GRF5604 EP **3×3** thermal vias move with each PA footprint; **12×12 / 5×5** `B.Mask` heatsink openings moved with U1 and restored with U2.
+
+**Rules check:** PAs (SH2/SH4) do **not** share a can with RX attenuators/RFIC (SH3). Filters + coupler share **SH1** with the high-power switches (signal-flow order into J1).
 
 | Can | Approx. courtyard occupancy | Can footprint area | Usable (1 mm wall) |
 |-----|----------------------------|--------------------|--------------------|
 | each | see plots | 44.37² ≈ **1969 mm²** | 42.37² ≈ **1795 mm²** |
 | SH1 | densest (~40 parts) | OK with 0402/0603 | tight; verify courtyard DRC after unlock |
-| SH2 | ~32 parts | OK | |
-| SH3 / SH4 | ~28 parts | OK | air-cores L3/L6/L7 need lid clearance |
+| SH2 | ~28 parts (UHF PA) | OK | air-core L3 lid clearance |
+| SH3 | ~32 parts (RFIC) | OK | |
+| SH4 | ~28 parts (VHF PA) | OK | air-cores L6/L7 lid clearance |
 
 Bus ferrites **FB4–FB9** placed within **≤ 5 mm** of J2/J3 pin areas (outside cans). EEPROM U13 and bulk caps near bus, away from RF cans.
 
@@ -244,24 +251,38 @@ Bus ferrites **FB4–FB9** placed within **≤ 5 mm** of J2/J3 pin areas (outsid
 
 ### TCXO Y1
 
-Placed in **SH2** next to U12 with short path (harmonics 5×32=160 MHz, 14×32=448 MHz in-band).
+Placed in **SH3** next to U12 with short path (harmonics 5×32=160 MHz, 14×32=448 MHz in-band).
+
+### Footprint audit (ICs / RF)
+
+Audited pad size / orientation / pitch vs land pattern for **U1–U12, FL1, Y1, L1–L16, J1** (PCB instances). Goal: catch “pad rotated onto its pitch” (same class of bug as L3 / U2).
+
+| Part | Result |
+|------|--------|
+| L3 `0908SQ-23N` | Already fixed earlier: pad **270°** removed; **0.64×2.8** at ±0.95 |
+| U1 GRF5604 QFN-16 | Land matches library: LR **0.825×0.25**, TB **0.25×0.825**, no per-pad rotation |
+| U2 GRF5604 QFN-16 | Board instance keeps equivalent land (pad `@90` with swapped size); same as prior DRC-clean fix — **not** long-axis-on-pitch at rot 0° |
+| U4 GALI-6+ SOT-89 | Pad 2 tab long axis toward pad 1 — **intentional** tab, not a pitch bug |
+| U3 RDC-20-52 | Pad 2 thermal/GND structures per Mini-Circuits land — OK |
+| U5–U12, FL1, Y1, L1–L2, L4–L16, J1 | No pad-on-pitch defects found |
+
+After can reassignment + zone refill: **`courtyards_overlap` = 0**. Residual **`shorting_items` = 2** are the same footprint-local pairs as on `c781f16` (U3 NC–GND, U4 SOT-89 pad1–pad2), not placement shorts. Unconnected nets expected (routing ripped).
 
 ---
 
 ## Routing
 
-RF_50 **option (b)** confirmed. Phase 2 routing via `PCB/sdr-repeater/scripts/route_layout_v1.py` + KiCad Routing Tools (`route.py`), not FreeRouting.
+RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reassignment (all tracks/vias except can-wall and board-edge **GND stitch**; zones kept and refilled). Re-route from this placement; script `reassign_cans_v1.py` documents the reset.
 
-### Phase 2 status (option b)
+### Phase 2 status (option b) — superseded by routing reset
 
 | Metric | Result |
 |--------|--------|
-| Tool | `route_layout_v1.py`: GND zones → RF_50 → PA_TEMP → rest → In1 cut-outs + stitch vias |
-| RF_50 | Nets routed on F.Cu; many runs still **0.0889 mm** (see neckdowns) |
-| PA_TEMP | On **F.Cu + In3.Cu** per can plan |
-| In1 cut-outs | Keepouts under RF_50 runs (width **2.90 mm**) |
+| Copper | **0** segments; stitch GND vias retained around cans / board edge |
+| Zones | Kept; refilled via `kicad-cli pcb drc --refill-zones --save-board` |
 | Courtyard DRC | **0** overlaps |
-| Zones | Refilled headless via `kicad-cli pcb drc --refill-zones --save-board` |
+| Shorts | **2** footprint-local (U3/U4); **0** placement/routing shorts |
+| Unconnected | Expected until re-route |
 
 ### DRC clean-up pass (post-2b3a3fe)
 
@@ -308,7 +329,7 @@ Zones refilled with `kicad-cli pcb drc --refill-zones --save-board` (KiCad 10.0.
 | Item | Plan |
 |------|------|
 | Nets | `PA_TEMP_UHF` (AIN1), `PA_TEMP_VHF` (AIN2) |
-| Inside SH3 / SH4 | Short F.Cu stubs only from TH*/C10n to a can-wall via; no RF_50 / PA_MATCH adjacency |
+| Inside SH2 / SH4 | Short F.Cu stubs only from TH*/C10n to a can-wall via; no RF_50 / PA_MATCH adjacency |
 | Can transit | Drop to **In3** between In2/In4 GND planes; exit at the can wall |
 | Outside cans | Keep off RF_50 / PA_MATCH corridors; fan-out to U9 area |
 | Filtering | 10 nF already at NTC (inside can); 1 kΩ + 100 nF at ADC (R38/C59, R40/C61) |
@@ -317,7 +338,7 @@ Zones refilled with `kicad-cli pcb drc --refill-zones --save-board` (KiCad 10.0.
 
 | Ref | Role | Location |
 |-----|------|----------|
-| TH1, C58 | UHF NTC + 10 nF | F.Cu inside **SH3**, next to U1 GND pour (~94.5–96.5, 100.5) |
+| TH1, C58 | UHF NTC + 10 nF | F.Cu inside **SH2**, next to U1 GND pour (~101.8–103.8, 47.7) |
 | TH2, C60 | VHF NTC + 10 nF | F.Cu inside **SH4**, next to U2 GND pour (~134.7–136.7, 100.5) |
 | R37, R38, C59 | UHF 10 k / 1 k / 100 n | Outside PA cans, left of U9 (~112–114, 34.5–36.5) |
 | R39, R40, C61 | VHF 10 k / 1 k / 100 n | Outside PA cans, left of U9 (~112–114, 38.5–40.5) |
