@@ -62,7 +62,7 @@ Fab notes (unchanged intent): **ENIG**; **filled/capped** thermal vias; controll
 
 | Check | Result |
 |-------|--------|
-| Netlist refs vs PCB refs | **149 / 149** match; **0** missing; **0** orphans |
+| Netlist refs vs PCB refs | **159 / 159** match; **0** missing; **0** orphans (incl. PA temp TH1/TH2 + R37–R40, C58–C61) |
 | Design C actives present | U1/U2 GRF5604; U5 IN_sel; U6 T/R; U7 band; U8 OUT_comb; U4 GALI-6+; U10/U11 PE4312; U12 Heimdall; U3 coupler; FL1; Y1 |
 
 **Note on reference designators:** the live schematic uses **U5–U8** for the four PE42820s, **U4** for GALI-6+, **U12** for Heimdall (not the U4/U11/U13 numbering in older Design C prose). Placement and this note use the **netlist** refs.
@@ -200,7 +200,28 @@ Placed in **SH2** next to U12 with short path (harmonics 5×32=160 MHz, 14×32=4
 
 ## Routing
 
-*Not started — waiting for RF_50 option (a)/(b) confirmation.*
+RF_50 **option (b)** confirmed. Phase 2 RF routing not started.
+
+### PA temperature sense lines (Phase 2 plan)
+
+| Item | Plan |
+|------|------|
+| Nets | `PA_TEMP_UHF` (AIN1), `PA_TEMP_VHF` (AIN2) |
+| Inside SH3 / SH4 | Short F.Cu stubs only from TH*/C10n to a can-wall via; no RF_50 / PA_MATCH adjacency |
+| Can transit | Drop to **In3** between In2/In4 GND planes; exit at the can wall |
+| Outside cans | Keep off RF_50 / PA_MATCH corridors; fan-out to U9 area |
+| Filtering | 10 nF already at NTC (inside can); 1 kΩ + 100 nF at ADC (R38/C59, R40/C61) |
+
+### PA temp placement (Part B)
+
+| Ref | Role | Location |
+|-----|------|----------|
+| TH1, C58 | UHF NTC + 10 nF | F.Cu inside **SH3**, next to U1 GND pour (~94.5–96.5, 100.5) |
+| TH2, C60 | VHF NTC + 10 nF | F.Cu inside **SH4**, next to U2 GND pour (~134.7–136.7, 100.5) |
+| R37, R38, C59 | UHF 10 k / 1 k / 100 n | Outside PA cans, left of U9 (~112–114, 34.5–36.5) |
+| R39, R40, C61 | VHF 10 k / 1 k / 100 n | Outside PA cans, left of U9 (~112–114, 38.5–40.5) |
+
+Not on B.Cu; not in U1/U2 heatsink openings. Courtyard overlaps after placement: **0**.
 
 ---
 

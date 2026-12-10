@@ -1,7 +1,8 @@
 (version 1)
 
-# layout-v1 custom rules — see docs/layout-notes.md
-# Classes: PA_MATCH (low-Z PA pin nodes), RF_50 (50 Ohm runs), high-power (DC).
+# layout-v1 — RF_50 option (b): In1 cleared under RF_50; reference In2 under cans.
+# h_eff ≈ 0.635 mm (0.1 mm prepreg + 0.535 mm core), εr=4.5 → W50 ≈ 1.20 mm.
+# Coplanar gap 0.6 mm. Keepout on In1 = W + 2*gap + 2*0.25 = 2.90 mm wide.
 
 (rule "PA_MATCH_clearance"
 	(constraint clearance (min 0.6mm))
@@ -19,10 +20,9 @@
 	(condition "A.NetClass == 'RF_50'")
 )
 
-# Width pending confirmation of stackup option (a) or (b) — provisional min = current rule 0.21 mm
-(rule "RF_50_width_provisional"
+(rule "RF_50_width_option_b"
 	(layer "F.Cu")
-	(constraint track_width (min 0.21mm) (opt 0.5mm))
+	(constraint track_width (min 1.20mm) (opt 1.20mm))
 	(condition "A.NetClass == 'RF_50'")
 )
 
