@@ -272,17 +272,27 @@ After can reassignment + zone refill: **`courtyards_overlap` = 0**. Residual **`
 
 ## Routing
 
-RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reassignment (all tracks/vias except can-wall and board-edge **GND stitch**; zones kept and refilled). Re-route from this placement; script `reassign_cans_v1.py` documents the reset.
+RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reassignment (all tracks/vias except can-wall and board-edge **GND stitch**; zones kept and refilled). Re-route with gated script `scripts/route_gated_v1.py` (per-net width/via/length/DRC gates).
+
+### Stage 1 — PA_MATCH (done)
+
+| Item | Result |
+|------|--------|
+| Nets | `Net-(C3-Pad2)`, `Net-(C1-Pad2)`, `Net-(C6-Pad2)`, `Net-(C10-Pad2)`, `Net-(C17-Pad2)`, `Net-(C15-Pad2)` — **6/6 gates passed** |
+| Width | **0.72 mm** trunk; ≤2 mm pad tapers; **0 vias** |
+| Placement | UHF out match (C6/C7/L3/L4/C10/C13/TH1) nudged for courtyard-clean escape; L4 @270°, C6/C7 @90° (KiCad Y-down pad math) |
+| Courtyard | **0** overlaps after placement |
+| Note | VHF out match nets `Net-(C20/C24/C26-Pad2)` are not yet in the PA_MATCH netclass list — add + route before treating Stage 1 as board-complete |
 
 ### Phase 2 status (option b) — superseded by routing reset
 
 | Metric | Result |
 |--------|--------|
-| Copper | **0** segments; stitch GND vias retained around cans / board edge |
+| Copper | Stage 1 PA_MATCH segments present; stitch GND vias retained |
 | Zones | Kept; refilled via `kicad-cli pcb drc --refill-zones --save-board` |
 | Courtyard DRC | **0** overlaps |
-| Shorts | **2** footprint-local (U3/U4); **0** placement/routing shorts |
-| Unconnected | Expected until re-route |
+| Shorts | Footprint-local (U3/U4) only; **0** PA_MATCH routing shorts |
+| Unconnected | Expected until RF_50 / power / control stages |
 
 ### DRC clean-up pass (post-2b3a3fe)
 
