@@ -2867,7 +2867,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+			(property "Footprint" "SDR-lib:GALI-6+_DF782_PL019"
 				(at 1.27 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8932,7 +8932,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
+		(property "Footprint" "SDR-lib:GALI-6+_DF782_PL019"
 			(at 29.21 83.82 0)
 			(hide yes)
 			(show_name no)

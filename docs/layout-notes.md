@@ -262,8 +262,8 @@ Audited pad size / orientation / pitch vs land pattern for **U1–U12, FL1, Y1, 
 | L3 `0908SQ-23N` | Already fixed earlier: pad **270°** removed; **0.64×2.8** at ±0.95 |
 | U1 GRF5604 QFN-16 | Land matches library: LR **0.825×0.25**, TB **0.25×0.825**, no per-pad rotation |
 | U2 GRF5604 QFN-16 | Board instance keeps equivalent land (pad `@90` with swapped size); same as prior DRC-clean fix — **not** long-axis-on-pitch at rot 0° |
-| U4 GALI-6+ SOT-89 | Pad 2 tab long axis toward pad 1 — **intentional** tab, not a pitch bug |
-| U3 RDC-20-52 | Pad 2 thermal/GND structures per Mini-Circuits land — OK |
+| U4 GALI-6+ | Replaced KiCad `SOT-89-3` (tab shorted RF pads) with **`SDR-lib:GALI-6+_DF782_PL019`** per Mini-Circuits DF782 / PL-019 (RF pads cleared from GND tab/EP). DNP kept. |
+| U3 RDC-20-52 | Pad 5 is **ISOLATE (DO NOT USE)** — not grounded. Footprint: shortened pad 5 / pulled center PTH / trimmed vertical GND pour so NC clears GND copper. |
 | U5–U12, FL1, Y1, L1–L2, L4–L16, J1 | No pad-on-pitch defects found |
 
 After can reassignment + zone refill: **`courtyards_overlap` = 0**. Residual **`shorting_items` = 2** are the same footprint-local pairs as on `c781f16` (U3 NC–GND, U4 SOT-89 pad1–pad2), not placement shorts. Unconnected nets expected (routing ripped).
