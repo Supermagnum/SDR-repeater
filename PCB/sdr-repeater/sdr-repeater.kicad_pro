@@ -582,7 +582,16 @@
       "Net-(C3-Pad2)": [
         "RF"
       ],
+      "Net-(C36-Pad2)": [
+        "RF"
+      ],
       "Net-(C6-Pad2)": [
+        "RF"
+      ],
+      "Net-(L14-Pad2)": [
+        "RF"
+      ],
+      "Net-(R11-Pad2)": [
         "RF"
       ],
       "PA_UHF_IN": [
@@ -818,7 +827,7 @@
         "uuid": "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
       }
     ],
-    "used_designators": "#FLG1-10,#PWR1-126,#PWR145-148,#PWR213,C1-70,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-7,R1-35,R55-56,R58-59,R62,SH1-5,U1-12,Y1-2",
+    "used_designators": "#FLG1-10,#PWR1-126,#PWR145-148,#PWR213,C1-70,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-7,R1-36,R55-56,R58-59,R62,SH1-5,U1-13,Y1-2",
     "variants": []
   },
   "sheets": [
