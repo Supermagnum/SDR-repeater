@@ -3537,7 +3537,7 @@
 		)
 		(uuid "34bdff90-f25f-4638-965d-befb1cb1ed6d")
 		(property "Netclass" "RF"
-			(at 209.55 114.3 0)
+			(at 206.756 114.046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4827,7 +4827,7 @@
 		(dnp no)
 		(uuid "48539aad-2e19-41ee-a4e5-78a889e4d017")
 		(property "Reference" "SH2"
-			(at 154.94 138.43 0)
+			(at 154.94 136.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -4763,7 +4763,7 @@
 		(dnp no)
 		(uuid "19eb5f27-53b6-4df9-b62c-3e83ec841063")
 		(property "Reference" "SH1"
-			(at 137.16 133.35 0)
+			(at 137.16 131.064 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

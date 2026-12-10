@@ -2132,7 +2132,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "24e28e25-5f72-4df3-b8f2-ca96b59c78f1")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR068"
 			(at 95.25 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -2192,7 +2192,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR063")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -2209,7 +2209,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2c5f9afe-8ab5-4ba4-8289-234c9c19e575")
-		(property "Reference" "R18"
+		(property "Reference" "R25"
 			(at 133.858 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2339,7 +2339,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R18")
+					(reference "R25")
 					(unit 1)
 				)
 			)
@@ -2358,7 +2358,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "2e415b91-34f2-449d-b046-5adf28a7c496")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR071"
 			(at 142.24 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -2418,7 +2418,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR066")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -2435,7 +2435,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "393f304f-e686-44a4-9677-82f72e1c2fd7")
-		(property "Reference" "R19"
+		(property "Reference" "R26"
 			(at 133.858 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2565,7 +2565,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R19")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -2583,7 +2583,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "46c73366-ffc4-4f29-aff5-95205a59ae5a")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR072"
 			(at 163.83 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2643,7 +2643,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR067")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -2660,7 +2660,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4787bc83-e3a9-4dc9-9359-ebd6622c0b42")
-		(property "Reference" "R17"
+		(property "Reference" "R24"
 			(at 134.366 68.834 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2790,7 +2790,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R17")
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -2808,7 +2808,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b81f0e8-dbc7-45f1-9bb0-c9fc6c1bc255")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR067"
 			(at 95.25 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2868,7 +2868,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR062")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -2886,7 +2886,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5710a6a1-4868-4bd8-bc45-b455ae48fca2")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR069"
 			(at 140.97 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2946,7 +2946,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR064")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -2964,7 +2964,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "618213f0-1e1b-47e1-8422-964dcae3b811")
-		(property "Reference" "U9"
+		(property "Reference" "U10"
 			(at 112.395 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3138,7 +3138,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "U9")
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -3157,7 +3157,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "691f81b2-fd3f-4ca2-a8a0-d0fb94036d7f")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR073"
 			(at 163.83 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -3217,7 +3217,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR068")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -3236,7 +3236,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a7cf31a-0264-4b60-99e0-e0bed6912444")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR076"
 			(at 210.82 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -3296,7 +3296,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR071")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -3314,7 +3314,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7bedb750-10ff-48cf-8502-29f4b54f9e66")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR075"
 			(at 210.82 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -3374,7 +3374,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR070")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -3391,7 +3391,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7fff1c0e-cbf1-4b8e-b228-fe7fb9df0b7a")
-		(property "Reference" "R22"
+		(property "Reference" "R29"
 			(at 202.438 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3521,7 +3521,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R22")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -3538,7 +3538,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9628d055-90fa-4392-be12-ce27bac8c0ed")
-		(property "Reference" "R21"
+		(property "Reference" "R28"
 			(at 202.438 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3668,7 +3668,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R21")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -3686,7 +3686,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "98115661-6dea-40da-8091-7015f403dfb3")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR074"
 			(at 209.55 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3746,7 +3746,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR069")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -3764,7 +3764,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b52b8794-f456-4e9c-ba8b-79c195fc7b6a")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR070"
 			(at 142.24 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -3824,7 +3824,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "#PWR065")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -3842,7 +3842,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "db2e4147-21a8-4341-b05f-17906d468587")
-		(property "Reference" "U10"
+		(property "Reference" "U11"
 			(at 180.975 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4016,7 +4016,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "U10")
+					(reference "U11")
 					(unit 1)
 				)
 			)
@@ -4033,7 +4033,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e78770e0-f0eb-46ce-9413-9f7fe16f6f1a")
-		(property "Reference" "R20"
+		(property "Reference" "R27"
 			(at 202.946 68.834 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4163,7 +4163,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/fff954e2-19aa-4faa-940d-bc6a7d279994"
-					(reference "R20")
+					(reference "R27")
 					(unit 1)
 				)
 			)
