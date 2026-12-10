@@ -11,4 +11,5 @@
 	(lib (name "Parts")(type "KiCad")(uri "${KIPRJMOD}/../SDR-lib/SDR-lib.pretty")(options "")(descr "SDR-lib consolidated footprints"))
 	(lib (name "SDR")(type "KiCad")(uri "${KIPRJMOD}/../SDR-lib/SDR-lib.pretty")(options "")(descr "SDR-lib consolidated footprints"))
 	(lib (name "parts")(type "KiCad")(uri "${KIPRJMOD}/../SDR-lib/SDR-lib.pretty")(options "")(descr "SDR-lib consolidated footprints"))
+	(lib (name "ADS1118IDGSR")(type "KiCad")(uri "${KIPRJMOD}/../SDR-lib/SDR-lib.pretty")(options "")(descr "SDR-lib consolidated footprints"))
 )
