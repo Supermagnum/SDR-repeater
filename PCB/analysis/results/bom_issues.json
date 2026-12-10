@@ -1,0 +1,218 @@
+{
+  "count": 35,
+  "issues": [
+    {
+      "ref": "C1",
+      "severity": "high",
+      "issue": "MP 'GJM1555C1H100FB01D' != MPN 'GJM1555C1H330FB01D' (Value=33p)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C1",
+      "severity": "high",
+      "issue": "Value 33p but MP is GJM...100 (10pF)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C10",
+      "severity": "high",
+      "issue": "MP 'GJM1555C1H270FB01D' != MPN 'CC0402JRNPO9BN270' (Value=27p)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C12",
+      "severity": "high",
+      "issue": "MP 'GJM1555C1H3R0BB01D' != MPN 'GJM1555C1H3R0BB01D ' (Value=3p)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C15",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C16",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C17",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C18",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C19",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C2",
+      "severity": "high",
+      "issue": "MP 'GRM1555C1H102FA01D' != MPN 'CC0402JRNPO9BN102' (Value=1n)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C20",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C21",
+      "severity": "medium",
+      "issue": "VHF filter capacitor has no MPN",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "C39",
+      "severity": "medium",
+      "issue": "Capacitor with resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "C4",
+      "severity": "high",
+      "issue": "MP 'GRM1555C1H102FA01D' != MPN 'CC0402JRNPO9BN102' (Value=1n)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C5",
+      "severity": "high",
+      "issue": "MP 'GRM155C71H104KE19D' != MPN 'CL05B104KO5NNNC' (Value=100n)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C7",
+      "severity": "high",
+      "issue": "MP 'GJM1555C1H6R8BB01D' != MPN 'GJM1555C1H6R8BB01D ' (Value=6p8)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C8",
+      "severity": "high",
+      "issue": "MP 'GRM1555C1H102FA01D' != MPN 'CC0402JRNPO9BN102' (Value=1n)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C9",
+      "severity": "high",
+      "issue": "MP 'GRM155C80J106ME11D' != MPN 'CL05A106MQ5NUNC' (Value=10u)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "C9",
+      "severity": "high",
+      "issue": "10uF in 0402 on +5V \u2014 severe DC-bias derating (often <3uF effective)",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "D1",
+      "severity": "low",
+      "issue": "MPN field empty (Value may still identify part)",
+      "sheet": "swr-volts.kicad_sch",
+      "value": "BAT1503WE6327HTSA1"
+    },
+    {
+      "ref": "D2",
+      "severity": "low",
+      "issue": "MPN field empty (Value may still identify part)",
+      "sheet": "swr-volts.kicad_sch",
+      "value": "BAT1503WE6327HTSA1"
+    },
+    {
+      "ref": "FB1",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "swr-volts.kicad_sch"
+    },
+    {
+      "ref": "FB2",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "swr-volts.kicad_sch"
+    },
+    {
+      "ref": "FB3",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "rfic.kicad_sch"
+    },
+    {
+      "ref": "FB4",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "FB5",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "FB6",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "FB7",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "FB8",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "FB9",
+      "severity": "low",
+      "issue": "Ferrite bead using resistor footprint Resistor_SMD:R_0805_2012Metric",
+      "sheet": "buspower.kicad_sch"
+    },
+    {
+      "ref": "L5",
+      "severity": "medium",
+      "issue": "VHF filter inductor has no MPN/MP",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "L6",
+      "severity": "medium",
+      "issue": "VHF filter inductor has no MPN/MP",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "L7",
+      "severity": "medium",
+      "issue": "VHF filter inductor has no MPN/MP",
+      "sheet": "swrfilters.kicad_sch"
+    },
+    {
+      "ref": "Q3",
+      "severity": "high",
+      "issue": "Symbol/lib vs Value vs MPN inconsistency: lib=Transistor_FET:Si2319CDS Value=SI23333 MPN=SI2333",
+      "sheet": "RF-power.kicad_sch"
+    },
+    {
+      "ref": "U5",
+      "severity": "low",
+      "issue": "MPN field empty (Value may still identify part)",
+      "sheet": "swr-volts.kicad_sch",
+      "value": "ADS1118IDGS"
+    }
+  ]
+}

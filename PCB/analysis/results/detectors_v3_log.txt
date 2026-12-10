@@ -1,0 +1,58 @@
+ngspice-41 : Circuit level simulation program
+Validation PASSED (cached) 0.7298606 1.975931
+Running 34 detector points in parallel...
+  as_drawn 150 MHz  -4.0 dBm -> 0.0016 V ripple=0.01 mV
+  as_drawn 150 MHz  +0.0 dBm -> 0.0062 V ripple=0.01 mV
+  as_drawn 150 MHz -10.0 dBm -> 0.0003 V ripple=0.00 mV
+  as_drawn 150 MHz  +4.0 dBm -> 0.0251 V ripple=0.01 mV
+  as_drawn 150 MHz  +8.0 dBm -> 0.0836 V ripple=0.02 mV
+  as_drawn 150 MHz +12.0 dBm -> 0.2071 V ripple=0.14 mV
+  as_drawn 150 MHz +16.0 dBm -> 0.4245 V ripple=0.22 mV
+  as_drawn 150 MHz +18.0 dBm -> 0.5796 V ripple=0.40 mV
+  as_drawn 150 MHz +20.0 dBm -> 0.7810 V ripple=0.34 mV
+  full_term 150 MHz  +0.0 dBm -> 0.1072 V ripple=0.13 mV
+  as_drawn 150 MHz +22.0 dBm -> 1.0389 V ripple=0.78 mV
+  full_term 150 MHz  +8.0 dBm -> 0.4980 V ripple=0.24 mV
+  full_term 150 MHz +12.0 dBm -> 0.9008 V ripple=0.55 mV
+  full_term 150 MHz +16.0 dBm -> 1.5517 V ripple=0.70 mV
+  as_drawn 440 MHz -10.0 dBm -> 0.0003 V ripple=0.00 mV
+  as_drawn 440 MHz  -4.0 dBm -> 0.0016 V ripple=0.01 mV
+  full_term 150 MHz +18.0 dBm -> 1.9719 V ripple=1.82 mV
+  full_term 150 MHz +20.0 dBm -> 1.9839 V ripple=5.72 mV
+  full_term 150 MHz +22.0 dBm -> 1.9862 V ripple=11.77 mV
+  as_drawn 440 MHz  +0.0 dBm -> 0.0062 V ripple=0.01 mV
+  as_drawn 440 MHz  +4.0 dBm -> 0.0261 V ripple=0.01 mV
+  as_drawn 440 MHz  +8.0 dBm -> 0.0860 V ripple=0.02 mV
+  as_drawn 440 MHz +12.0 dBm -> 0.2128 V ripple=0.36 mV
+  as_drawn 440 MHz +16.0 dBm -> 0.4314 V ripple=0.16 mV
+  as_drawn 440 MHz +18.0 dBm -> 0.5926 V ripple=2.01 mV
+  as_drawn 440 MHz +20.0 dBm -> 0.7920 V ripple=0.58 mV
+  full_term 440 MHz  +0.0 dBm -> 0.1101 V ripple=0.04 mV
+  as_drawn 440 MHz +22.0 dBm -> 1.0646 V ripple=6.77 mV
+  full_term 440 MHz  +8.0 dBm -> 0.5060 V ripple=0.46 mV
+  full_term 440 MHz +12.0 dBm -> 0.9187 V ripple=0.21 mV
+  full_term 440 MHz +16.0 dBm -> 1.5818 V ripple=0.10 mV
+  full_term 440 MHz +18.0 dBm -> 1.9740 V ripple=0.72 mV
+  full_term 440 MHz +22.0 dBm -> 1.9889 V ripple=4.88 mV
+  full_term 440 MHz +20.0 dBm -> 1.9856 V ripple=1.71 mV
+VHF 5.0 Normal Vf=0.563-0.565 Vr=0.001-0.005
+VHF 5.0 Warning Vf=0.560-0.568 Vr=0.074-0.108
+VHF 5.0 Halt Vf=0.558-0.570 Vr=0.181-0.212
+VHF 5.0 Open Vf=0.552-0.576 Vr=0.534-0.570
+VHF 5.0 Short Vf=0.552-0.576 Vr=0.534-0.570
+VHF 6.0 Normal Vf=0.637-0.640 Vr=0.001-0.006
+VHF 6.0 Warning Vf=0.634-0.644 Vr=0.089-0.132
+VHF 6.0 Halt Vf=0.631-0.647 Vr=0.205-0.255
+VHF 6.0 Open Vf=0.623-0.654 Vr=0.601-0.647
+VHF 6.0 Short Vf=0.623-0.654 Vr=0.601-0.647
+UHF 5.0 Normal Vf=0.611-0.624 Vr=0.000-0.025
+UHF 5.0 Warning Vf=0.594-0.641 Vr=0.041-0.172
+UHF 5.0 Halt Vf=0.584-0.652 Vr=0.143-0.296
+UHF 5.0 Open Vf=0.553-0.686 Vr=0.504-0.668
+UHF 5.0 Short Vf=0.553-0.686 Vr=0.504-0.668
+UHF 6.0 Normal Vf=0.690-0.703 Vr=0.000-0.035
+UHF 6.0 Warning Vf=0.673-0.720 Vr=0.053-0.198
+UHF 6.0 Halt Vf=0.660-0.731 Vr=0.168-0.340
+UHF 6.0 Open Vf=0.623-0.765 Vr=0.568-0.747
+UHF 6.0 Short Vf=0.623-0.765 Vr=0.568-0.747
+Wrote /mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/results/swr_thresholds_v3.h worst 0.7647548876842485 fsr 1.024

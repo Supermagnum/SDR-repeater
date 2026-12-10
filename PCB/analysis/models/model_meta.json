@@ -1,0 +1,11 @@
+{
+  "note": "Official Mini-Circuits .s2p ZIP returned HTTP 403 from this host; models rebuilt from datasheet tables.",
+  "lfcn_points": 12,
+  "files": [
+    "LFCN-490+_datasheet_approx.s2p",
+    "RDC-20-52-10W+_mainline_approx.s2p",
+    "PE42820_RF1_approx.s3p",
+    "PE42820_RF2_approx.s3p"
+  ],
+  "phase": "zero-phase assumption for LFCN/RDC table models"
+}

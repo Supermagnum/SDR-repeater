@@ -1,0 +1,44 @@
+******
+Transfer VHF
+  150 MHz -10.0 dBm -> 0.0001 V
+  150 MHz  -4.0 dBm -> 0.0003 V
+  150 MHz  +0.0 dBm -> 0.0009 V
+  150 MHz  +4.0 dBm -> 0.0031 V
+  150 MHz  +8.0 dBm -> 0.0130 V
+  150 MHz +12.0 dBm -> 0.0514 V
+  150 MHz +16.0 dBm -> 0.1460 V
+  150 MHz +18.0 dBm -> 0.2221 V
+  150 MHz +20.0 dBm -> 0.3226 V
+  150 MHz +22.0 dBm -> 0.4534 V
+Transfer UHF
+  440 MHz -10.0 dBm -> 0.0001 V
+  440 MHz  -4.0 dBm -> 0.0003 V
+  440 MHz  +0.0 dBm -> 0.0009 V
+  440 MHz  +4.0 dBm -> 0.0031 V
+  440 MHz  +8.0 dBm -> 0.0131 V
+  440 MHz +12.0 dBm -> 0.0521 V
+  440 MHz +16.0 dBm -> 0.1478 V
+  440 MHz +18.0 dBm -> 0.2245 V
+  440 MHz +20.0 dBm -> 0.3249 V
+  440 MHz +22.0 dBm -> 0.4553 V
+VHF 5.0 Normal Vf=0.214-0.215 Vr=0.000-0.001
+VHF 5.0 Warning Vf=0.212-0.216 Vr=0.011-0.020
+VHF 5.0 Halt Vf=0.211-0.217 Vr=0.043-0.053
+VHF 5.0 Open Vf=0.209-0.220 Vr=0.200-0.218
+VHF 5.0 Short Vf=0.209-0.220 Vr=0.200-0.218
+VHF 6.0 Normal Vf=0.251-0.252 Vr=0.000-0.001
+VHF 6.0 Warning Vf=0.249-0.254 Vr=0.015-0.028
+VHF 6.0 Halt Vf=0.248-0.256 Vr=0.051-0.072
+VHF 6.0 Open Vf=0.244-0.259 Vr=0.233-0.256
+VHF 6.0 Short Vf=0.244-0.259 Vr=0.233-0.256
+UHF 5.0 Normal Vf=0.234-0.240 Vr=0.000-0.003
+UHF 5.0 Warning Vf=0.225-0.249 Vr=0.006-0.040
+UHF 5.0 Halt Vf=0.220-0.255 Vr=0.031-0.089
+UHF 5.0 Open Vf=0.206-0.271 Vr=0.182-0.262
+UHF 5.0 Short Vf=0.206-0.271 Vr=0.182-0.262
+UHF 6.0 Normal Vf=0.274-0.280 Vr=0.000-0.005
+UHF 6.0 Warning Vf=0.265-0.289 Vr=0.008-0.047
+UHF 6.0 Halt Vf=0.259-0.294 Vr=0.038-0.108
+UHF 6.0 Open Vf=0.240-0.311 Vr=0.213-0.302
+UHF 6.0 Short Vf=0.240-0.311 Vr=0.213-0.302
+Wrote /mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/results/swr_thresholds_v2.h

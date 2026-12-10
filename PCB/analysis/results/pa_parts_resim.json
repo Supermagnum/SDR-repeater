@@ -1,0 +1,173 @@
+{
+  "method": "Q/ESR + n_parallel lumped models (vendor S2P not auto-downloaded)",
+  "VHF_match": {
+    "flatness_pp_dB": 0.09950937134238906,
+    "RL_min_dB": 14.31124878812652,
+    "ML_max_dB": 0.16399606710731984,
+    "meets_flat_pm1": true,
+    "meets_RL_12": true
+  },
+  "UHF_match": {
+    "flatness_pp_dB": 0.04774928785065967,
+    "RL_min_dB": 18.59511919477424,
+    "ML_max_dB": 0.060435295848266776,
+    "meets_flat_pm1": true,
+    "meets_RL_12": true
+  },
+  "VHF_filter": {
+    "IL_max_dB": 1.3670175578012886,
+    "IL_min_dB": 0.5377457901220798,
+    "IL_mean_dB": 0.8191552303036282
+  },
+  "parts_used": {
+    "MVHF_Lfeed": {
+      "Q": 34.0,
+      "n": 1,
+      "mpn": "0603CS-R10XGRW",
+      "irms": 0.4,
+      "L_nH": 100.00000000000001
+    },
+    "MVHF_C1": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM2195C2A181JB12D",
+      "C_pF": 180.0
+    },
+    "MVHF_L1": {
+      "Q": 67.0,
+      "n": 1,
+      "mpn": "0402DC-4N7XGRW",
+      "irms": 1.85,
+      "L_nH": 4.700000000000001
+    },
+    "MVHF_C2": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM2195C2A181JB12D",
+      "C_pF": 180.0
+    },
+    "MVHF_L2": {
+      "Q": 74.0,
+      "n": 1,
+      "mpn": "0603DC-33NXGRW",
+      "irms": 1.55,
+      "L_nH": 33.00000000000001
+    },
+    "MVHF_C3": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E200JB12D",
+      "C_pF": 20.0
+    },
+    "MVHF_Cblk": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E300GB12D",
+      "C_pF": 30.0
+    },
+    "MUHF_Lfeed": {
+      "Q": 34.0,
+      "n": 1,
+      "mpn": "0603CS-R10XGRW",
+      "irms": 0.4,
+      "L_nH": 100.00000000000001
+    },
+    "MUHF_C1": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "100B101JW500XT",
+      "C_pF": 100.0
+    },
+    "MUHF_L1": {
+      "Q": 88.0,
+      "n": 1,
+      "mpn": "0603DC-7N5XGRW",
+      "irms": 2.45,
+      "L_nH": 7.500000000000001
+    },
+    "MUHF_C2": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E150JB12D",
+      "C_pF": 15.0
+    },
+    "MUHF_Cblk": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E560GB12D",
+      "C_pF": 56.0
+    },
+    "C15": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E330JB12D",
+      "C_pF": 33.0
+    },
+    "L5": {
+      "Q": 79.0,
+      "n": 1,
+      "mpn": "0603DC-36NXGRW",
+      "irms": 1.49,
+      "L_nH": 36.00000000000001
+    },
+    "C16": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E2R7BB12D",
+      "C_pF": 2.7
+    },
+    "C17": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E750FB12D",
+      "C_pF": 75.0
+    },
+    "L6": {
+      "Q": 88.0,
+      "n": 1,
+      "mpn": "0603DC-22NXGRW",
+      "irms": 1.75,
+      "L_nH": 22.000000000000004
+    },
+    "C18": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E120JB12D",
+      "C_pF": 12.0
+    },
+    "C19": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E680JB12D",
+      "C_pF": 68.0
+    },
+    "L7": {
+      "Q": 36.0,
+      "n": 1,
+      "mpn": "0603CS-24NXGRW",
+      "irms": 0.7000000000000001,
+      "L_nH": 24.000000000000004
+    },
+    "C20": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "GQM1875C2E150JB12D",
+      "C_pF": 15.0
+    },
+    "C21": {
+      "Q": 500.0,
+      "n": 1,
+      "mpn": "600S270JT250XT4K",
+      "C_pF": 27.0
+    }
+  },
+  "oos_flags": [],
+  "optimistic_single_L": {
+    "note": "n=1 on inductors (requires adequate Irms single part); caps keep parallel",
+    "VHF_match_flatness_pp_dB": 0.09950937134238906,
+    "VHF_RL_min_dB": 14.31124878812652,
+    "UHF_match_flatness_pp_dB": 0.04774928785065967,
+    "UHF_RL_min_dB": 18.59511919477424,
+    "VHF_filter_IL_max_dB": 1.3670175578012886
+  }
+}

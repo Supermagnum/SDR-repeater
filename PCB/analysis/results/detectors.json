@@ -1,0 +1,827 @@
+{
+  "table": {
+    "VHF": {
+      "5W": {
+        "Normal": {
+          "band": "VHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 0.041405,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.0011507207726504588,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 0.609699529878462,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.0003314121870775237,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 42,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0007411947615936252
+        },
+        "Warning": {
+          "band": "VHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 0.5544450000000001,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.007609511705319256,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 8.81356789426394,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.0099849249157675,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 1278,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.022331025626228268
+        },
+        "Halt": {
+          "band": "VHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 1.25,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.01636603035332418,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 12.13943352306837,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.11864604653815858,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 15186,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.2653488061297691
+        },
+        "Open": {
+          "band": "VHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 5.0,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.06357573329560547,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 18.032913781186615,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.44936249310391885,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 28758,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.0049875621120892
+        },
+        "Short": {
+          "band": "VHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 5.0,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.06357573329560547,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 18.032913781186615,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.44936249310391885,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 28758,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.0049875621120892
+        }
+      },
+      "6W": {
+        "Normal": {
+          "band": "VHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 0.049686,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.0013808649271805505,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 1.401511990354706,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.0004218738312844698,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 54,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0008613027434348115
+        },
+        "Warning": {
+          "band": "VHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 0.6653340000000001,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.009131414046383108,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 9.605380354740191,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.01651783773742307,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 2114,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0337230183620002
+        },
+        "Halt": {
+          "band": "VHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 1.5,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.01963923642398901,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 12.931245983544617,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.24975456242192648,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 15984,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.5099019513592784
+        },
+        "Open": {
+          "band": "VHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 6.0,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.07629087995472654,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 18.824726241662862,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.49225194793955185,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 1.024,
+            "code": 15752,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.004987562112089
+        },
+        "Short": {
+          "band": "VHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 6.0,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.07629087995472654,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 18.824726241662862,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.49225194793955185,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 1.024,
+            "code": 15752,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.004987562112089
+        }
+      }
+    },
+    "UHF": {
+      "5W": {
+        "Normal": {
+          "band": "UHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 0.041405,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.0011507207726504588,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 0.609699529878462,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.0003314121870775237,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 42,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0007411947615936252
+        },
+        "Warning": {
+          "band": "UHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 0.5544450000000001,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.007609511705319256,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 8.81356789426394,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.0099849249157675,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 1278,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.022331025626228268
+        },
+        "Halt": {
+          "band": "UHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 1.25,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.01636603035332418,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 12.13943352306837,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.11864604653815858,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 15186,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.2653488061297691
+        },
+        "Open": {
+          "band": "UHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 5.0,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.06357573329560547,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 18.032913781186615,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.44936249310391885,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 28758,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.0049875621120892
+        },
+        "Short": {
+          "band": "UHF",
+          "P_fwd_W": 5.0,
+          "P_rev_W": 5.0,
+          "P_fwd_det_W": 0.06294627058970838,
+          "P_rev_det_W": 0.06357573329560547,
+          "P_fwd_det_dBm": 17.989700043360187,
+          "P_rev_det_dBm": 18.032913781186615,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.447132392523879,
+          "V_rev_dc": 0.44936249310391885,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 28616,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 28758,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.0049875621120892
+        }
+      },
+      "6W": {
+        "Normal": {
+          "band": "UHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 0.049686,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.0013808649271805505,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 1.401511990354706,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.0004218738312844698,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 54,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0008613027434348115
+        },
+        "Warning": {
+          "band": "UHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 0.6653340000000001,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.009131414046383108,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 9.605380354740191,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.01651783773742307,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 2114,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.0337230183620002
+        },
+        "Halt": {
+          "band": "UHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 1.5,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.01963923642398901,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 12.931245983544617,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.24975456242192648,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 15984,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 0.5099019513592784
+        },
+        "Open": {
+          "band": "UHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 6.0,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.07629087995472654,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 18.824726241662862,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.49225194793955185,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 1.024,
+            "code": 15752,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.004987562112089
+        },
+        "Short": {
+          "band": "UHF",
+          "P_fwd_W": 6.0,
+          "P_rev_W": 6.0,
+          "P_fwd_det_W": 0.07553552470765004,
+          "P_rev_det_W": 0.07629087995472654,
+          "P_fwd_det_dBm": 18.78151250383644,
+          "P_rev_det_dBm": 18.824726241662862,
+          "coupling_db": 19.0,
+          "directivity_db": 20.0,
+          "source": "Mini-Circuits RDC-20-52-10W+ datasheet REV.A ECO-021586, 240430",
+          "V_fwd_dc": 0.48980899515316556,
+          "V_rev_dc": 0.49225194793955185,
+          "pga_fwd": {
+            "fsr_v": 1.024,
+            "code": 15673,
+            "ok": true
+          },
+          "pga_rev": {
+            "fsr_v": 1.024,
+            "code": 15752,
+            "ok": true
+          },
+          "abs_max_ok": true,
+          "ratio_rev_fwd": 1.004987562112089
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "method": "Compare reverse/forward DC ratio (or codes) after per-band calibration",
+    "normal_max_vswr": 1.2,
+    "warning_vswr": 2.0,
+    "halt_vswr": 3.0,
+    "hysteresis_vswr": 0.1,
+    "expected_ratios_5W_VHF": {
+      "Normal": {
+        "Vf": 0.447132392523879,
+        "Vr": 0.0003314121870775237,
+        "codes": [
+          28616,
+          42
+        ]
+      },
+      "Warning": {
+        "Vf": 0.447132392523879,
+        "Vr": 0.0099849249157675,
+        "codes": [
+          28616,
+          1278
+        ]
+      },
+      "Halt": {
+        "Vf": 0.447132392523879,
+        "Vr": 0.11864604653815858,
+        "codes": [
+          28616,
+          15186
+        ]
+      },
+      "Open": {
+        "Vf": 0.447132392523879,
+        "Vr": 0.44936249310391885,
+        "codes": [
+          28616,
+          28758
+        ]
+      },
+      "Short": {
+        "Vf": 0.447132392523879,
+        "Vr": 0.44936249310391885,
+        "codes": [
+          28616,
+          28758
+        ]
+      }
+    },
+    "no_forward_while_TX_code": 1638,
+    "swr_valid_min_fwd_dBm_at_coupler": 0.0,
+    "tau_s": 0.0001,
+    "fastest_ads1118_sps": 860,
+    "min_trip_time_s": 0.0011627906976744186,
+    "open_short_indistinguishable": true,
+    "directivity_uncertainty_typ": {
+      "directivity_db": 20.0,
+      "eps_linear": 0.1,
+      "true_gamma": 0.091,
+      "measured_gamma_range": [
+        0.0,
+        0.191
+      ],
+      "measured_vswr_range": [
+        1.0,
+        1.4721878862793574
+      ],
+      "note": "Scalar detectors cannot separate open vs short; only |Gamma|."
+    },
+    "directivity_uncertainty_min": {
+      "directivity_db": 14.0,
+      "eps_linear": 0.19952623149688797,
+      "true_gamma": 0.091,
+      "measured_gamma_range": [
+        0.0,
+        0.29052623149688794
+      ],
+      "measured_vswr_range": [
+        1.0,
+        1.8189907629984874
+      ],
+      "note": "Scalar detectors cannot separate open vs short; only |Gamma|."
+    },
+    "temp_drift_note": "Schottky Is doubles ~every 10 C; require temperature compensation or periodic calibration",
+    "spice_deck": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/spice/bat15_detector.cir",
+    "ngspice_status": "NOT RUN \u2014 ngspice not installed (no root). Deck ready.",
+    "vdd_source": "netlist: U5 pin 8 on +3V3",
+    "absmax_source": "TI ADS1118 datasheet Absolute Maximum Ratings (docs/ads1118.pdf)",
+    "absmax_fix": null
+  },
+  "header_rows": [
+    {
+      "band": "VHF",
+      "case": "Normal",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 42,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.0003314121870775237
+    },
+    {
+      "band": "VHF",
+      "case": "Warning",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 1278,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.0099849249157675
+    },
+    {
+      "band": "VHF",
+      "case": "Halt",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 15186,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.11864604653815858
+    },
+    {
+      "band": "VHF",
+      "case": "Open",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 28758,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.44936249310391885
+    },
+    {
+      "band": "VHF",
+      "case": "Short",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 28758,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.44936249310391885
+    },
+    {
+      "band": "VHF",
+      "case": "Normal",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 54,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.0004218738312844698
+    },
+    {
+      "band": "VHF",
+      "case": "Warning",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 2114,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.01651783773742307
+    },
+    {
+      "band": "VHF",
+      "case": "Halt",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15984,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.24975456242192648
+    },
+    {
+      "band": "VHF",
+      "case": "Open",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15752,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.49225194793955185
+    },
+    {
+      "band": "VHF",
+      "case": "Short",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15752,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.49225194793955185
+    },
+    {
+      "band": "UHF",
+      "case": "Normal",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 42,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.0003314121870775237
+    },
+    {
+      "band": "UHF",
+      "case": "Warning",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 1278,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.0099849249157675
+    },
+    {
+      "band": "UHF",
+      "case": "Halt",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 15186,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.11864604653815858
+    },
+    {
+      "band": "UHF",
+      "case": "Open",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 28758,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.44936249310391885
+    },
+    {
+      "band": "UHF",
+      "case": "Short",
+      "p_w": 5.0,
+      "code_fwd": 28616,
+      "code_rev": 28758,
+      "fsr": 0.512,
+      "V_fwd": 0.447132392523879,
+      "V_rev": 0.44936249310391885
+    },
+    {
+      "band": "UHF",
+      "case": "Normal",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 54,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.0004218738312844698
+    },
+    {
+      "band": "UHF",
+      "case": "Warning",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 2114,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.01651783773742307
+    },
+    {
+      "band": "UHF",
+      "case": "Halt",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15984,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.24975456242192648
+    },
+    {
+      "band": "UHF",
+      "case": "Open",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15752,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.49225194793955185
+    },
+    {
+      "band": "UHF",
+      "case": "Short",
+      "p_w": 6.0,
+      "code_fwd": 15673,
+      "code_rev": 15752,
+      "fsr": 1.024,
+      "V_fwd": 0.48980899515316556,
+      "V_rev": 0.49225194793955185
+    }
+  ]
+}

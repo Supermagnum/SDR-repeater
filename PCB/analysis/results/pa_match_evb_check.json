@@ -1,0 +1,308 @@
+{
+  "source": "docs/GRF5604DS.pdf \u2014 450 to 470 MHz EVB BOM/schematic; ZRF_OUT=50\u03a9 with 5-element match; OP1dB typ 38 dBm @ VCC=5V",
+  "method": "Ideal L/C ABCD. RF_OUT terminated in 50\u03a9; report Z at PA pin and P_achievable\u2248Vcc^2/(2 Re(Z_pin)). RL at RF_OUT with pin=R_opt=Vcc^2/(2*6.31W).",
+  "R_opt_ohm": 1.9811164905763916,
+  "evb_topology": "M14=23nH choke; M12||M12A=35pF shunt; M18=2.2nH series; M19=27pF shunt; M23=100pF series; M20=1.8pF shunt",
+  "asdrawn_topology": "L3=23nH choke; C6=33pF||C7=6.8pF shunt; L4=2.4nH series; C10=27pF||C12=3pF shunt (netlist)",
+  "evb_450_470_MHz": {
+    "stats": {
+      "Z_pin_re_min": 1.2203706817748434,
+      "Z_pin_re_max": 1.2568359672777647,
+      "Z_pin_mag_min": 3.643160706075794,
+      "Z_pin_mag_max": 4.046422452782509,
+      "RL_min_dB": 2.175310499083201,
+      "RL_max_dB": 2.509799120801028,
+      "P_dBm_min": 39.97631412453898,
+      "P_dBm_max": 40.104182474171935,
+      "at_mid": {
+        "f_MHz": 460.0,
+        "Z_pin_real": 1.2367981910330772,
+        "Z_pin_imag": -3.637617503158628,
+        "Z_pin_mag": 3.842125826235875,
+        "P_achievable_W": 10.10674181982669,
+        "P_achievable_dBm": 40.046111716415425,
+        "RL_at_RF_OUT_dB": 2.332302463874268,
+        "Z_RF_OUT_real": 6.773901641996661,
+        "Z_RF_OUT_imag": -6.09677532584903,
+        "RL_loadline_vs_Ropt_dB": 2.332219049215877
+      }
+    },
+    "points": [
+      {
+        "f_MHz": 450.0,
+        "Z_pin_real": 1.2568359672777647,
+        "Z_pin_imag": -3.8462836631922226,
+        "Z_pin_mag": 4.046422452782509,
+        "P_achievable_W": 9.94560970997217,
+        "P_achievable_dBm": 39.97631412453898,
+        "RL_at_RF_OUT_dB": 2.175310499083201,
+        "Z_RF_OUT_real": 6.307159505244408,
+        "Z_RF_OUT_imag": -5.573682808716302,
+        "RL_loadline_vs_Ropt_dB": 2.175228729340716
+      },
+      {
+        "f_MHz": 455.0,
+        "Z_pin_real": 1.2463545188397473,
+        "Z_pin_imag": -3.741434829390361,
+        "Z_pin_mag": 3.9435687098372636,
+        "P_achievable_W": 10.02924915106535,
+        "P_achievable_dBm": 40.01268420382806,
+        "RL_at_RF_OUT_dB": 2.251440856347648,
+        "Z_RF_OUT_real": 6.533324901806637,
+        "Z_RF_OUT_imag": -5.8327921586806415,
+        "RL_loadline_vs_Ropt_dB": 2.2513582348658465
+      },
+      {
+        "f_MHz": 460.0,
+        "Z_pin_real": 1.2367981910330772,
+        "Z_pin_imag": -3.637617503158628,
+        "Z_pin_mag": 3.842125826235875,
+        "P_achievable_W": 10.10674181982669,
+        "P_achievable_dBm": 40.046111716415425,
+        "RL_at_RF_OUT_dB": 2.332302463874268,
+        "Z_RF_OUT_real": 6.773901641996661,
+        "Z_RF_OUT_imag": -6.09677532584903,
+        "RL_loadline_vs_Ropt_dB": 2.332219049215877
+      },
+      {
+        "f_MHz": 465.0,
+        "Z_pin_real": 1.228143695698188,
+        "Z_pin_imag": -3.5347326327870885,
+        "Z_pin_mag": 3.742014393688665,
+        "P_achievable_W": 10.17796210963235,
+        "P_achievable_dBm": 40.07660829755176,
+        "RL_at_RF_OUT_dB": 2.4182805775957066,
+        "Z_RF_OUT_real": 7.030074549929669,
+        "Z_RF_OUT_imag": -6.365673275180109,
+        "RL_loadline_vs_Ropt_dB": 2.41819644368727
+      },
+      {
+        "f_MHz": 470.0,
+        "Z_pin_real": 1.2203706817748434,
+        "Z_pin_imag": -3.4326834006880214,
+        "Z_pin_mag": 3.643160706075794,
+        "P_achievable_W": 10.24278949558232,
+        "P_achievable_dBm": 40.104182474171935,
+        "RL_at_RF_OUT_dB": 2.509799120801028,
+        "Z_RF_OUT_real": 7.303143906723532,
+        "Z_RF_OUT_imag": -6.6394811534033655,
+        "RL_loadline_vs_Ropt_dB": 2.5097143597234934
+      }
+    ]
+  },
+  "evb_validates_50ohm_port_loadline": true,
+  "bands": {
+    "evb_130_175": {
+      "Z_pin_re_min": 12.402032356688585,
+      "Z_pin_re_max": 47.62971316218006,
+      "Z_pin_mag_min": 23.601665181165856,
+      "Z_pin_mag_max": 48.56410581113818,
+      "RL_min_dB": 0.6953536848284259,
+      "RL_max_dB": 0.7628290164857143,
+      "P_dBm_min": 24.190320469165272,
+      "P_dBm_max": 30.03417152928831,
+      "at_mid": {
+        "f_MHz": 152.5,
+        "Z_pin_real": 23.968963734751345,
+        "Z_pin_imag": -23.583611115359307,
+        "Z_pin_mag": 33.625852193785725,
+        "P_achievable_W": 0.5215077355170306,
+        "P_achievable_dBm": 27.17260754694372,
+        "RL_at_RF_OUT_dB": 0.7287346351159036,
+        "Z_RF_OUT_real": 2.152259875013925,
+        "Z_RF_OUT_imag": 8.166550188672264,
+        "RL_loadline_vs_Ropt_dB": 0.7286918816477634
+      }
+    },
+    "evb_400_480": {
+      "Z_pin_re_min": 1.207401659514406,
+      "Z_pin_re_max": 1.4201251471086842,
+      "Z_pin_mag_min": 3.448960764204527,
+      "Z_pin_mag_max": 5.174337160011947,
+      "RL_min_dB": 1.6102690978809495,
+      "RL_max_dB": 2.7113745872041357,
+      "P_dBm_min": 39.4458339517158,
+      "P_dBm_max": 40.150582445737115,
+      "at_mid": {
+        "f_MHz": 440.0,
+        "Z_pin_real": 1.2806829590374231,
+        "Z_pin_imag": -4.059485307651205,
+        "Z_pin_mag": 4.256708799601501,
+        "P_achievable_W": 9.760417214729829,
+        "P_achievable_dBm": 39.894683822345456,
+        "RL_at_RF_OUT_dB": 2.035872120450584,
+        "Z_RF_OUT_real": 5.893836017793326,
+        "Z_RF_OUT_imag": -5.069746624950322,
+        "RL_loadline_vs_Ropt_dB": 2.035792179871353
+      }
+    },
+    "asdrawn_130_175": {
+      "Z_pin_re_min": 11.439481046693125,
+      "Z_pin_re_max": 43.85947994100949,
+      "Z_pin_mag_min": 21.8705510094409,
+      "Z_pin_mag_max": 44.617443142724824,
+      "RL_min_dB": 0.7586745684772973,
+      "RL_max_dB": 0.8187964156827986,
+      "P_dBm_min": 24.548465352353823,
+      "P_dBm_max": 30.385036899207734,
+      "at_mid": {
+        "f_MHz": 152.5,
+        "Z_pin_real": 22.30297243603836,
+        "Z_pin_imag": -21.852345043758596,
+        "Z_pin_mag": 31.22415032301388,
+        "P_achievable_W": 0.5604634106887841,
+        "P_achievable_dBm": 27.485472653615975,
+        "RL_at_RF_OUT_dB": 0.7862759563376769,
+        "Z_RF_OUT_real": 2.2665746562233244,
+        "Z_RF_OUT_imag": -2.3567184764533025,
+        "RL_loadline_vs_Ropt_dB": 0.7862298427238559
+      }
+    },
+    "asdrawn_400_480": {
+      "Z_pin_re_min": 1.2396902978217565,
+      "Z_pin_re_max": 1.3678673813967581,
+      "Z_pin_mag_min": 2.946400258281383,
+      "Z_pin_mag_max": 4.617948389248736,
+      "RL_min_dB": 1.8938209431514295,
+      "RL_max_dB": 3.5733720672145814,
+      "P_dBm_min": 39.60866019658695,
+      "P_dBm_max": 40.03596810705848,
+      "at_mid": {
+        "f_MHz": 440.0,
+        "Z_pin_real": 1.268400194197637,
+        "Z_pin_imag": -3.511912658501432,
+        "Z_pin_mag": 3.733948255343558,
+        "P_achievable_W": 9.854933842790235,
+        "P_achievable_dBm": 39.93653713160609,
+        "RL_at_RF_OUT_dB": 2.5108501806638155,
+        "Z_RF_OUT_real": 7.507114239932392,
+        "Z_RF_OUT_imag": -10.608848778851224,
+        "RL_loadline_vs_Ropt_dB": 2.5107627111756132
+      }
+    }
+  },
+  "asdrawn_130_175_points": [
+    {
+      "f_MHz": 130.0,
+      "Z_pin_real": 43.85947994100949,
+      "Z_pin_imag": -8.189154528916179,
+      "Z_pin_mag": 44.617443142724824,
+      "P_achievable_W": 0.2850010993475609,
+      "P_achievable_dBm": 24.548465352353823,
+      "RL_at_RF_OUT_dB": 0.7586745684772973,
+      "Z_RF_OUT_real": 2.185884512152141,
+      "Z_RF_OUT_imag": -2.0375322395420894,
+      "RL_loadline_vs_Ropt_dB": 0.7586299072721236
+    },
+    {
+      "f_MHz": 140.0,
+      "Z_pin_real": 34.017480328209864,
+      "Z_pin_imag": -19.03886950283013,
+      "Z_pin_mag": 38.982913177774954,
+      "P_achievable_W": 0.3674581385627805,
+      "P_achievable_dBm": 25.652078706944767,
+      "RL_at_RF_OUT_dB": 0.7704145654896895,
+      "Z_RF_OUT_real": 2.2201848461337566,
+      "Z_RF_OUT_imag": -2.176198205315789,
+      "RL_loadline_vs_Ropt_dB": 0.7703692614039301
+    },
+    {
+      "f_MHz": 150.0,
+      "Z_pin_real": 24.272646922981643,
+      "Z_pin_imag": -21.83307087861852,
+      "Z_pin_mag": 32.64727205508157,
+      "P_achievable_W": 0.5149829781508025,
+      "P_achievable_dBm": 27.11792874444395,
+      "RL_at_RF_OUT_dB": 0.7829887371461504,
+      "Z_RF_OUT_real": 2.2569563597673836,
+      "Z_RF_OUT_imag": -2.3199811414525477,
+      "RL_loadline_vs_Ropt_dB": 0.7829427868722814
+    },
+    {
+      "f_MHz": 160.0,
+      "Z_pin_real": 17.485485295294616,
+      "Z_pin_imag": -21.16509259356478,
+      "Z_pin_mag": 27.4536580532747,
+      "P_achievable_W": 0.7148786429944715,
+      "P_achievable_dBm": 28.542323227085884,
+      "RL_at_RF_OUT_dB": 0.7965093253239997,
+      "Z_RF_OUT_real": 2.2965301447619817,
+      "Z_RF_OUT_imag": -2.468833248308573,
+      "RL_loadline_vs_Ropt_dB": 0.7964627151532372
+    },
+    {
+      "f_MHz": 170.0,
+      "Z_pin_real": 13.05305507331267,
+      "Z_pin_imag": -19.52341555730145,
+      "Z_pin_mag": 23.485016537571653,
+      "P_achievable_W": 0.9576302198828988,
+      "P_achievable_dBm": 29.811978426211013,
+      "RL_at_RF_OUT_dB": 0.8110823978126153,
+      "Z_RF_OUT_real": 2.3392209820905845,
+      "Z_RF_OUT_imag": -2.6228045608472015,
+      "RL_loadline_vs_Ropt_dB": 0.8110351059143863
+    }
+  ],
+  "asdrawn_400_480_points": [
+    {
+      "f_MHz": 400.0,
+      "Z_pin_real": 1.3678673813967581,
+      "Z_pin_imag": -4.410712658139926,
+      "Z_pin_mag": 4.617948389248736,
+      "P_achievable_W": 9.138312799911924,
+      "P_achievable_dBm": 39.60866019658695,
+      "RL_at_RF_OUT_dB": 1.8938209431514295,
+      "Z_RF_OUT_real": 5.592512919043709,
+      "Z_RF_OUT_imag": -8.61460648106904,
+      "RL_loadline_vs_Ropt_dB": 1.8937417460873454
+    },
+    {
+      "f_MHz": 420.0,
+      "Z_pin_real": 1.3084644712012312,
+      "Z_pin_imag": -3.9498724208502343,
+      "Z_pin_mag": 4.160957992264427,
+      "P_achievable_W": 9.553182585480842,
+      "P_achievable_dBm": 39.80148078291031,
+      "RL_at_RF_OUT_dB": 2.163974295718515,
+      "Z_RF_OUT_real": 6.426291559686115,
+      "Z_RF_OUT_imag": -9.553750638542327,
+      "RL_loadline_vs_Ropt_dB": 2.163890717803383
+    },
+    {
+      "f_MHz": 440.0,
+      "Z_pin_real": 1.268400194197637,
+      "Z_pin_imag": -3.511912658501432,
+      "Z_pin_mag": 3.733948255343558,
+      "P_achievable_W": 9.854933842790235,
+      "P_achievable_dBm": 39.93653713160609,
+      "RL_at_RF_OUT_dB": 2.5108501806638155,
+      "Z_RF_OUT_real": 7.507114239932392,
+      "Z_RF_OUT_imag": -10.608848778851224,
+      "RL_loadline_vs_Ropt_dB": 2.5107627111756132
+    },
+    {
+      "f_MHz": 460.0,
+      "Z_pin_real": 1.2457651903307287,
+      "Z_pin_imag": -3.08874403578616,
+      "Z_pin_mag": 3.3305060618537135,
+      "P_achievable_W": 10.033993642639405,
+      "P_achievable_dBm": 40.01473821530531,
+      "RL_at_RF_OUT_dB": 2.9650337500253587,
+      "Z_RF_OUT_real": 8.936180972535135,
+      "Z_RF_OUT_imag": -11.783328049180385,
+      "RL_loadline_vs_Ropt_dB": 2.964943915331168
+    },
+    {
+      "f_MHz": 480.0,
+      "Z_pin_real": 1.2397296523414418,
+      "Z_pin_imag": -2.67289073310264,
+      "Z_pin_mag": 2.946400258281383,
+      "P_achievable_W": 10.0828434460623,
+      "P_achievable_dBm": 40.035830240532576,
+      "RL_at_RF_OUT_dB": 3.5733720672145814,
+      "Z_RF_OUT_real": 10.865874849438766,
+      "Z_RF_OUT_imag": -13.056882858528608,
+      "RL_loadline_vs_Ropt_dB": 3.5732835273298686
+    }
+  ]
+}

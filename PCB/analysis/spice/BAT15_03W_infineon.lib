@@ -1,0 +1,17 @@
+* Infineon Technologies — BAT15 series chip SPICE (official pack BAT15_03w_spice_spar.zip)
+* Source file: bat15_03w/SPICE/D315_v7.TXT (Version 7.0, Feb 2003, A. Boehme)
+* Package parasitics from bat15_03w/SPICE/SOD323.txt (SOD323 / SOD123 RF package, Jun 2001)
+* Combined into ngspice-compatible subcircuit BAT15_03W: ports ANODE CATHODE (packaged)
+
+.SUBCKT BAT15_03W 100 200
+* Chip between (1)-(2)
+D1 1 2 D315CHIP
+Rleak 1 2 15e6
+* Package (SOD323.txt) — node 20 tied to chip cathode 2 per Infineon diagram intent
+Lai 1 10 0.76n
+Cac 10 2 120f
+Lao 10 100 0.65n
+Lco 2 200 0.60n
+.MODEL D315CHIP D(IS=74.0n N=1.07 RS=5.0 XTI=1.5 EG=0.59
++ CJO=138.5f M=0.138 VJ=0.224 FC=0.5 TT=3.0p BV=4.2 IBV=100.0u)
+.ENDS BAT15_03W

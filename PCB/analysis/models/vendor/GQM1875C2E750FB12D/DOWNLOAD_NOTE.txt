@@ -1,0 +1,2 @@
+Murata GQM1875C2E750FB12D: export Touchstone from SimSurfing (no unattended public URL).
+Datasheet: //mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8944/Chip%20Monolothic%20Ceramic%20Capacitors.pdf

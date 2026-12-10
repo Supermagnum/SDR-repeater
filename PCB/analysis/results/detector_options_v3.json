@@ -1,0 +1,224 @@
+{
+  "options": {
+    "a_as_drawn": {
+      "name": "as-drawn R6/R8 tap",
+      "reverse_at_5W": {
+        "VHF": {
+          "Normal": {
+            "P_rev_dBm_min": -6.195768393038328,
+            "P_rev_dBm_max": -0.9243939067396987,
+            "V_rev_min": 0.001137132277464333,
+            "V_rev_max": 0.0051153446709466905
+          },
+          "Warning": {
+            "P_rev_dBm_min": 7.372374481405103,
+            "P_rev_dBm_max": 8.773515575371963,
+            "V_rev_min": 0.074441797003694,
+            "V_rev_max": 0.10750160492295273
+          },
+          "Halt": {
+            "P_rev_dBm_min": 11.153137044108405,
+            "P_rev_dBm_max": 12.085178299448991,
+            "V_rev_min": 0.1809375979590491,
+            "V_rev_max": 0.2117021666355536
+          }
+        },
+        "UHF": {
+          "Normal": {
+            "P_rev_dBm_min": -17.55026405304548,
+            "P_rev_dBm_max": 3.772513527181257,
+            "V_rev_min": 0.0002590698,
+            "V_rev_max": 0.024976071247793823
+          },
+          "Warning": {
+            "P_rev_dBm_min": 5.003166990796991,
+            "P_rev_dBm_max": 10.72728624417018,
+            "V_rev_min": 0.041125256437875644,
+            "V_rev_max": 0.17241653065581708
+          },
+          "Halt": {
+            "P_rev_dBm_min": 9.788853668465237,
+            "P_rev_dBm_max": 13.526861832055655,
+            "V_rev_min": 0.1426753383631385,
+            "V_rev_max": 0.2962218100616315
+          }
+        }
+      },
+      "dynamic_range_V": {
+        "v_min": 0.0002590698,
+        "v_max": 1.064553,
+        "from_transfer_dBm": "see curves"
+      },
+      "temperature": {
+        "mechanism": "Schottky Is ~2\u00d7/10 \u00b0C; peak DC shifts several tens of mV over \u221220\u2026+60 \u00b0C",
+        "estimate_mV_span": "\u00b130\u201380 mV order (calibrate; ngspice temp sweep not run in rev3)",
+        "range_C": [
+          -20,
+          60
+        ]
+      },
+      "ads1118": {
+        "fsr_v": 1.024,
+        "code": 24471
+      },
+      "abs_max_at_6W_open_V": 0.7647548876842485,
+      "abs_max_margin_V": 2.835245112315752
+    },
+    "b_full_51ohm": {
+      "name": "diode across 51 \u03a9",
+      "reverse_at_5W": {
+        "VHF": {
+          "Normal": {
+            "P_rev_dBm_min": -6.195768393038328,
+            "P_rev_dBm_max": -0.9243939067396987,
+            "V_rev_min": 0.1071777,
+            "V_rev_max": 0.1071777
+          },
+          "Warning": {
+            "P_rev_dBm_min": 7.372374481405103,
+            "P_rev_dBm_max": 8.773515575371963,
+            "V_rev_min": 0.4673345969498604,
+            "V_rev_max": 0.5758978393026399
+          },
+          "Halt": {
+            "P_rev_dBm_min": 11.153137044108405,
+            "P_rev_dBm_max": 12.085178299448991,
+            "V_rev_min": 0.815554395643098,
+            "V_rev_max": 0.9147026416002205
+          }
+        },
+        "UHF": {
+          "Normal": {
+            "P_rev_dBm_min": -17.55026405304548,
+            "P_rev_dBm_max": 3.772513527181257,
+            "V_rev_min": 0.1101008,
+            "V_rev_max": 0.29679013947839883
+          },
+          "Warning": {
+            "P_rev_dBm_min": 5.003166990796991,
+            "P_rev_dBm_max": 10.72728624417018,
+            "V_rev_min": 0.3576911490026482,
+            "V_rev_max": 0.787363812695798
+          },
+          "Halt": {
+            "P_rev_dBm_min": 9.788853668465237,
+            "P_rev_dBm_max": 13.526861832055655,
+            "V_rev_min": 0.6905474130389552,
+            "V_rev_max": 1.1718068155966979
+          }
+        }
+      },
+      "dynamic_range_V": {
+        "v_min": 0.1071777,
+        "v_max": 1.98885,
+        "from_transfer_dBm": "see curves"
+      },
+      "temperature": {
+        "mechanism": "Schottky Is ~2\u00d7/10 \u00b0C; peak DC shifts several tens of mV over \u221220\u2026+60 \u00b0C",
+        "estimate_mV_span": "\u00b130\u201380 mV order (calibrate; ngspice temp sweep not run in rev3)",
+        "range_C": [
+          -20,
+          60
+        ]
+      },
+      "ads1118": {
+        "fsr_v": 4.096,
+        "code": 15871
+      },
+      "abs_max_at_6W_open_V": 1.983993322385469,
+      "abs_max_margin_V": 1.616006677614531
+    },
+    "c_AD8307": {
+      "name": "AD8307 log detector on 3.3 V",
+      "part": {
+        "mpn": "AD8307ARZ",
+        "vendor": "Analog Devices",
+        "freq_mhz": [
+          0.001,
+          500
+        ],
+        "vs_v": [
+          2.7,
+          5.5
+        ],
+        "slope_v_per_db": 0.025,
+        "intercept_dbm": -84.0,
+        "pin_range_dbm": [
+          -75,
+          17
+        ],
+        "tempco_note": "Log conformance / intercept drift: see AD8307 Fig. intercept vs temp; ~\u00b11\u20132 dB class over \u221240\u2026+85 \u00b0C (datasheet plots)",
+        "source": "Analog Devices AD8307 datasheet (cite; not in repo docs/ \u2014 required download if adopting)"
+      },
+      "reverse_at_5W": {
+        "VHF": {
+          "Normal": {
+            "P_rev_dBm_min": -6.195768393038328,
+            "P_rev_dBm_max": -0.9243939067396987,
+            "V_rev_min": 1.945105790174042,
+            "V_rev_max": 2.0768901523315075
+          },
+          "Warning": {
+            "P_rev_dBm_min": 7.372374481405103,
+            "P_rev_dBm_max": 8.773515575371963,
+            "V_rev_min": 2.2843093620351276,
+            "V_rev_max": 2.319337889384299
+          },
+          "Halt": {
+            "P_rev_dBm_min": 11.153137044108405,
+            "P_rev_dBm_max": 12.085178299448991,
+            "V_rev_min": 2.3788284261027104,
+            "V_rev_max": 2.402129457486225
+          }
+        },
+        "UHF": {
+          "Normal": {
+            "P_rev_dBm_min": -17.55026405304548,
+            "P_rev_dBm_max": 3.772513527181257,
+            "V_rev_min": 1.661243398673863,
+            "V_rev_max": 2.1943128381795316
+          },
+          "Warning": {
+            "P_rev_dBm_min": 5.003166990796991,
+            "P_rev_dBm_max": 10.72728624417018,
+            "V_rev_min": 2.225079174769925,
+            "V_rev_max": 2.368182156104255
+          },
+          "Halt": {
+            "P_rev_dBm_min": 9.788853668465237,
+            "P_rev_dBm_max": 13.526861832055655,
+            "V_rev_min": 2.344721341711631,
+            "V_rev_max": 2.4381715458013917
+          }
+        }
+      },
+      "dynamic_range_V": {
+        "v_at_-10dBm": 1.85,
+        "v_at_18dBm": 2.5500000000000003,
+        "span_V": 0.7000000000000002
+      },
+      "temperature": {
+        "range_C": [
+          -20,
+          60
+        ],
+        "note": "Log conformance / intercept drift: see AD8307 Fig. intercept vs temp; ~\u00b11\u20132 dB class over \u221240\u2026+85 \u00b0C (datasheet plots)",
+        "advantage": "Log intercept/slope much more stable than bare Schottky for SWR ratios"
+      },
+      "ads1118": {
+        "fsr_v": 4.096,
+        "code": 21199
+      },
+      "abs_max_at_6W_open_V": 2.6500000000000004,
+      "abs_max_margin_V": 0.9499999999999997,
+      "critical": "AD8307 absolute max RF input \u2248 +17 to +20 dBm class \u2014 coupled 18 dBm needs \u22653\u20136 dB pad before IC",
+      "required_pad_db": 6,
+      "vout_with_6dB_pad_at_18dBm_coupled": 2.4000000000000004
+    }
+  },
+  "recommendation": {
+    "choice": "c_AD8307_with_6dB_pad",
+    "why": "As-drawn tap compresses reverse codes at 1.2:1 into noise; full 51 \u03a9 improves level but still square-law temperature drift. AD8307 on 3.3 V gives linear-in-dB SWR over 130\u2013480 MHz with stable slope; add 6 dB pad so coupler port stays within IC input rating at 6 W open.",
+    "runner_up": "b_full_51ohm if staying discrete \u2014 roughly recovers the validation-scale volts"
+  }
+}

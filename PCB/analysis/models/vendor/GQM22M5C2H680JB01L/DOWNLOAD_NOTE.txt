@@ -1,0 +1,2 @@
+Murata GQM22M5C2H680JB01L: export Touchstone from SimSurfing (no unattended public URL).
+Datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GQM22M5C2H680JB01-01A-EN_PDF_CERAMICCAPACITORSMD

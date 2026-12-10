@@ -1,0 +1,21 @@
+{
+  "architecture": "U3=T/R (RF1 TX / RF2 RX \u2194 RFC); U4=VHF/UHF band; one band TX or RX at a time",
+  "U3_off_port_isolation_db": 34.0,
+  "source": "pSemi PE42820 datasheet (docs/pe42820ds.pdf)",
+  "TX_to_RF_IN_dbm_at_5W": 2.9897000433601875,
+  "target_isolation_db": 50.0,
+  "verdict_TX_RX_on_board": "BELOW TARGET",
+  "shortfall_db": 16.0,
+  "consequence": "On-board TX\u2192RX isolation is 34.0 dB vs 50.0 dB target (shortfall 16.0 dB). Receiver protection relies on PE4312 default attenuation and must not assume 50 dB switch isolation. Leakage at RF_IN \u2248 3.0 dBm during 5 W TX.",
+  "power_at_PE4312_input_dbm": 2.9897000433601875,
+  "PE4312_abs_max_dbm": 30.0,
+  "PE4312_vs_abs_max": "OK",
+  "power_at_RFIC_default_att_dbm": -62.61029995663981,
+  "power_at_RFIC_0dB_att_dbm": 0.3897000433601874,
+  "RFIC_abs_max": "TBD from Heimdall X1 chip design (do not assume +10 dBm)",
+  "U4_VHF_UHF_isolation_db": 34.0,
+  "U4_note": "With U4 selecting VHF, UHF port isolation \u226534 dB (datasheet RFx\u2013RFx min). VHF 3rd harmonic (390\u2013525 MHz) still reaches the idle UHF filter input attenuated by U4 ISO.",
+  "board_to_board_layout": "PENDING LAYOUT (\u226550 dB)",
+  "vendor_sparams": "PE42820/PE4312 Touchstone not in docs/; numbers from datasheet tables",
+  "rev1_change": "Rev1 marked TX\u2192RX PASS on PE4312 abs max; rev2 separates BELOW TARGET vs abs-max OK"
+}

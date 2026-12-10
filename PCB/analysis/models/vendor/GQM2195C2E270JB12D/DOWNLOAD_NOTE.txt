@@ -1,0 +1,2 @@
+Murata GQM2195C2E270JB12D: use SimSurfing to export S2P (no unattended public URL).
+Datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GQM2195C2E270JB12-01A-EN_PDF_CERAMICCAPACITORSMD

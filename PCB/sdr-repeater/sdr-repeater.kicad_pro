@@ -144,7 +144,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -152,8 +152,8 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.300387,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.1,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -500,7 +500,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -518,6 +518,7 @@
         "wire_width": 6
       },
       {
+        "bus_width": 12,
         "clearance": 0.1,
         "name": "Power-high",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
@@ -530,6 +531,7 @@
         "wire_width": 12
       },
       {
+        "bus_width": 12,
         "clearance": 0.25,
         "name": "RF",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
@@ -627,6 +629,14 @@
       {
         "netclass": "RF",
         "pattern": "/RFIC/rf"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "RF-antenna"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "slash"
       }
     ]
   },
@@ -770,7 +780,7 @@
         "uuid": "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
       }
     ],
-    "used_designators": "#FLG1,#FLG4-5,#PWR1-100,#PWR111-126,#PWR145-148,C1-42,C47-70,D1-3,FB1-15,FL1-2,IC1,J1-6,JP1-2,L1-18,Q1-4,Q6-7,R1-24,R28-35,R55-56,R58-59,R62,SH1-2,U1-12,Y1-2",
+    "used_designators": "#FLG1,#FLG4-5,#PWR1-126,#PWR145-148,C1-70,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-4,Q6-7,R1-26,R28-35,R55-56,R58-59,R62,SH1-2,U1-12,Y1-2",
     "variants": []
   },
   "sheets": [

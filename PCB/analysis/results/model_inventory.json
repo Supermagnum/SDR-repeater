@@ -1,0 +1,501 @@
+{
+  "vendor_root": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/vendor",
+  "docs_zip": [
+    "docs/LFCN-490+_S2P.zip",
+    "docs/pe42820_s-parameters.zip"
+  ],
+  "fetched_extra": [
+    "RDC-20-52-10W+_S4P.zip (Mini-Circuits, not previously in docs/)",
+    "BAT15_03w_spice_spar.zip (Infineon)"
+  ],
+  "touchstone": [
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TO1V00U0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TO1V00U0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TO2V00U0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TO2V00U0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TO3V00U0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TO3V00U0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TO4V00U0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TO4V00U0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV000U0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV000U0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0010M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0010M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0010U.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0010U"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0012M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0012M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0015M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0015M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV001M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV001M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV001M2.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV001M2"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV001M5.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV001M5"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0020M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0020M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0020U.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0020U"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0025M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0025M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV002M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV002M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV002M5.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV002M5"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0030M.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0030M"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV003M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV003M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV004M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV004M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0050U.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0050U"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV005M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV005M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV006M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV006M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV0080U.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV0080U"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV008M0.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV008M0"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV00M10.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV00M10"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV00M20.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV00M20"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV00M30.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV00M30"
+    },
+    {
+      "file": "vendor/BAT15-03W/bat15_03w/SPAR/TOV00M50.S1P",
+      "nports": 1,
+      "f_min_Hz": 50000000.0,
+      "f_max_Hz": 15000000000.0,
+      "npoints": 31,
+      "z0": [
+        50.0
+      ],
+      "name": "TOV00M50"
+    },
+    {
+      "file": "vendor/LFCN-490+/LFCN-490+_Unit1.s2p",
+      "nports": 2,
+      "f_min_Hz": 10000000.0,
+      "f_max_Hz": 7000000000.0,
+      "npoints": 700,
+      "z0": [
+        50.0,
+        50.0
+      ],
+      "name": "LFCN-490+_Unit1"
+    },
+    {
+      "file": "vendor/LFCN-490+/LFCN-490+_Unit2.s2p",
+      "nports": 2,
+      "f_min_Hz": 10000000.0,
+      "f_max_Hz": 7000000000.0,
+      "npoints": 700,
+      "z0": [
+        50.0,
+        50.0
+      ],
+      "name": "LFCN-490+_Unit2"
+    },
+    {
+      "file": "vendor/PE42820/S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF1__SN4_A.s3p",
+      "nports": 3,
+      "f_min_Hz": 10000000.0,
+      "f_max_Hz": 6010000000.0,
+      "npoints": 401,
+      "z0": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "name": "S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF1__SN4_A"
+    },
+    {
+      "file": "vendor/PE42820/S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF2__SN4_A.s3p",
+      "nports": 3,
+      "f_min_Hz": 10000000.0,
+      "f_max_Hz": 6010000000.0,
+      "npoints": 401,
+      "z0": [
+        50.0,
+        50.0,
+        50.0
+      ],
+      "name": "S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF2__SN4_A"
+    },
+    {
+      "file": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/vendor/RDC-20-52-10W+/RDC-20-52-10W+.s4p",
+      "error": "cannot reshape array of size 3423 into shape (108,newaxis)"
+    },
+    {
+      "file": "vendor/RDC-20-52-10W+/RDC-20-52-10W+_flat.s4p",
+      "nports": 4,
+      "f_min_Hz": 5000000.0,
+      "f_max_Hz": 2000000000.0,
+      "npoints": 107,
+      "z0": [
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "name": "RDC-20-52-10W+_flat"
+    }
+  ],
+  "file_to_ref": {
+    "LFCN-490+_Unit1.s2p": {
+      "refs": [
+        "FL1"
+      ],
+      "role": "UHF low-pass filter"
+    },
+    "LFCN-490+_Unit2.s2p": {
+      "refs": [
+        "FL1"
+      ],
+      "role": "UHF LPF alternate unit"
+    },
+    "RDC-20-52-10W+.s4p": {
+      "refs": [
+        "U2"
+      ],
+      "role": "Directional coupler P1=IN P2=OUT P3=CPL_FWD P4=CPL_REV"
+    },
+    "S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF1__SN4_A.s3p": {
+      "refs": [
+        "U3",
+        "U4"
+      ],
+      "role": "PE42820 RF1 ON; P1=RFC P2=RF1 P3=RF2"
+    },
+    "S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF2__SN4_A.s3p": {
+      "refs": [
+        "U3",
+        "U4"
+      ],
+      "role": "PE42820 RF2 ON; P1=RFC P2=RF1 P3=RF2"
+    },
+    "D315_v7.TXT": {
+      "refs": [
+        "D1",
+        "D2"
+      ],
+      "role": "BAT15 chip SPICE"
+    },
+    "SOD323.txt": {
+      "refs": [
+        "D1",
+        "D2"
+      ],
+      "role": "BAT15 package parasitics"
+    }
+  },
+  "still_missing_vendor_models": [
+    {
+      "part": "PE4312",
+      "refs": [
+        "U6",
+        "U7"
+      ],
+      "note": "Datasheet in docs/pe4312ds.pdf; official Touchstone still absent"
+    },
+    {
+      "part": "VHF L5-L7 / C15-C21",
+      "refs": [
+        "L5",
+        "L6",
+        "L7",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21"
+      ],
+      "note": "No MPN / no S-params"
+    },
+    {
+      "part": "PA match L3/L4/C*",
+      "refs": [
+        "L3",
+        "L4",
+        "C6",
+        "C7",
+        "C10",
+        "C12",
+        "C13",
+        "C14"
+      ],
+      "note": "MPN present for some; no vendor S-params downloaded"
+    },
+    {
+      "part": "GRF5604",
+      "refs": [
+        "U1"
+      ],
+      "note": "No large-signal S-params used; treated as power source"
+    }
+  ],
+  "superseded_approx": [
+    "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/superseded/PE42820_RF1_approx.s3p",
+    "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/superseded/LFCN-490+_datasheet_approx.s2p",
+    "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/superseded/PE42820_RF2_approx.s3p",
+    "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/superseded/RDC-20-52-10W+_mainline_approx.s2p"
+  ]
+}

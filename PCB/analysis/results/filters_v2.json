@@ -1,0 +1,148 @@
+{
+  "rev": 2,
+  "vhf_passband_assumed_Q": {
+    "IL_max_dB": 1.4707019715128353,
+    "IL_min_dB": 0.7366793541033843,
+    "IL_mean_dB": 0.9634647145230606,
+    "RL_min_dB": 14.30329324106413,
+    "RL_mean_dB": 17.99007724535858
+  },
+  "vhf_passband_candidate_Q": {
+    "IL_max_dB": 1.2458952020913876,
+    "IL_min_dB": 0.6266176379463805,
+    "IL_mean_dB": 0.820187353556043,
+    "RL_min_dB": 14.304700464733353,
+    "RL_mean_dB": 18.052337547022297
+  },
+  "vhf_H2": {
+    "rej_min_dB": 74.86468650971344,
+    "rej_mean_dB": 81.34096637438027
+  },
+  "vhf_H3": {
+    "rej_min_dB": 75.82154452944545,
+    "rej_mean_dB": 86.13472109812264
+  },
+  "uhf_vendor_passband": {
+    "IL_max_dB": 1.0469738610313497,
+    "IL_min_dB": 0.8801292999999998,
+    "IL_mean_dB": 0.9605163113508518,
+    "RL_min_dB": 29.85187,
+    "RL_mean_dB": 33.30272828906316
+  },
+  "uhf_H2_vendor": {
+    "rej_min_dB": 41.22174,
+    "rej_mean_dB": 46.78034847121281
+  },
+  "uhf_H3_vendor": {
+    "rej_min_dB": 45.9993,
+    "rej_mean_dB": 57.08288507128971
+  },
+  "monte_carlo_assumed_tol": {
+    "n": 200,
+    "yield_IL_lt_1dB": 0.0,
+    "yield_H2_gt_40dB": 1.0,
+    "yield_H3_gt_40dB": 1.0,
+    "IL_max_p95_dB": 1.8920532560730747,
+    "H2_min_p5_dB": 67.37254819633401,
+    "H3_min_p5_dB": 74.10571138448302,
+    "spur_limit_dbc_vs_5W": -72.98970004336019,
+    "note": "40 dB rejection yield is a design target; ETSI -36 dBm absolute needs PA harmonic content known"
+  },
+  "candidates": {
+    "L5": {
+      "mpn": "Coilcraft 0603HP-36NXGLU",
+      "L_nH": 36,
+      "Q_typ": 48,
+      "srf_mhz": 2350,
+      "Irms_A": 0.7,
+      "src": "Coilcraft 0603HP datasheet family"
+    },
+    "L6": {
+      "mpn": "Coilcraft 0603HP-22NXGLU",
+      "L_nH": 22,
+      "Q_typ": 55,
+      "srf_mhz": 2900,
+      "Irms_A": 0.9,
+      "src": "Coilcraft 0603HP"
+    },
+    "L7": {
+      "mpn": "Coilcraft 0603HP-24NXGLU",
+      "L_nH": 24,
+      "Q_typ": 52,
+      "srf_mhz": 2700,
+      "Irms_A": 0.85,
+      "src": "Coilcraft 0603HP (nearest 24 nH)"
+    },
+    "C15": {
+      "mpn": "Murata GJM1885C1H330FA01",
+      "C_pF": 33,
+      "Vdc": 50,
+      "src": "Murata C0G 0603"
+    },
+    "C16": {
+      "mpn": "Murata GJM1885C1H2R7BB01",
+      "C_pF": 2.7,
+      "Vdc": 50,
+      "src": "Murata C0G 0603"
+    },
+    "C17": {
+      "mpn": "Murata GJM1885C1H750FA01",
+      "C_pF": 75,
+      "Vdc": 50,
+      "src": "Murata C0G \u2014 upgrade to 100V if stress requires"
+    },
+    "C18": {
+      "mpn": "Murata GJM1885C1H120FA01",
+      "C_pF": 12,
+      "Vdc": 50,
+      "src": "Murata C0G"
+    },
+    "C19": {
+      "mpn": "Murata GJM1885C1H680FA01",
+      "C_pF": 68,
+      "Vdc": 50,
+      "src": "Murata C0G"
+    },
+    "C20": {
+      "mpn": "Murata GJM1885C1H150FA01",
+      "C_pF": 15,
+      "Vdc": 50,
+      "src": "Murata C0G"
+    },
+    "C21": {
+      "mpn": "Murata GJM1885C1H270FA01",
+      "C_pF": 27,
+      "Vdc": 50,
+      "src": "Murata C0G"
+    }
+  },
+  "spurious_limit": {
+    "doc": "CEPT ERC/REC 74-01 (corrected 23 May 2022), Annex 6 amateur service, 30 MHz\u20131 GHz",
+    "rule": "43+10*log10(P) or 70 dBc, whichever less stringent",
+    "at_5W_dBc": 49.98970004336019,
+    "at_5W_spur_max_dBm": -13.0,
+    "supersedes_rev1": "Rev1 used \u221236 dBm absolute (land-mobile style) \u2014 superseded for amateur service"
+  },
+  "grf5604_harmonics": {
+    "status": "NOT TABULATED in GRF5604DS text extract",
+    "source": "docs/GRF5604DS.pdf RELEASE 0 / February 23, 2026",
+    "note": "Typical operating curves include IMD/ACLR context but no numeric H2/H3 dBc at 37 dBm in text layer; measure on EVB or digitize plots",
+    "assumption_for_budget_only_dBc": {
+      "H2": -30,
+      "H3": -40,
+      "flag": "ASSUMPTION \u2014 not from DS table"
+    }
+  },
+  "lfcn_file": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/vendor/LFCN-490+/LFCN-490+_Unit1.s2p",
+  "rev1_superseded": {
+    "uhf_plots": "docs/img/uhf_lfcn490_sparams.png was zero-phase table model",
+    "uhf_IL": "rev1 used datasheet IL table rebuild"
+  },
+  "j1_harmonic_budget_ASSUMPTION": {
+    "vhf_H2_at_J1_dBm": -67.86468650971344,
+    "vhf_H3_at_J1_dBm": -78.82154452944545,
+    "uhf_H2_at_J1_dBm": -34.22174,
+    "limit_dBm": -13.0,
+    "note": "Uses ASSUMED PA harmonic levels \u2014 replace with measured GRF5604 H2/H3"
+  }
+}

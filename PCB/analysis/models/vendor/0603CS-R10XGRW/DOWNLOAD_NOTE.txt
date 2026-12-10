@@ -1,0 +1,2 @@
+Coilcraft 0603CS-R10XGRW: download S2P from Coilcraft Model Library / product page.
+Datasheet: https://www.coilcraft.com/en-us/files/datasheet/0603CS

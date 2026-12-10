@@ -1,0 +1,151 @@
+{
+  "architecture": "U3=T/R (RF1 TX / RF2 RX \u2194 RFC); U4=VHF/UHF band",
+  "vendor_files": {
+    "zip": "docs/pe42820_s-parameters.zip",
+    "RF1_ON": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/vendor/PE42820/S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF1__SN4_A.s3p",
+    "RF2_ON": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/models/vendor/PE42820/S_pe42820_20130626_new_25C_3.400V_3.100V_0.000V_RF2__SN4_A.s3p",
+    "conditions": "25C, VDD=3.4V, VIH=3.1V, SN4, de-embedded (PE42820_Readme.txt)",
+    "ports": "P1=RFC, P2=RF1, P3=RF2"
+  },
+  "datasheet_ISO_min_dB": 34.0,
+  "datasheet_source": "pSemi PE42820 datasheet (docs/pe42820ds.pdf)",
+  "per_band_TX_RF1_ON": {
+    "VHF_150MHz": {
+      "f_Hz": 145000000.0,
+      "IL_RFC_RF1_dB": 0.1788599809380549,
+      "ISO_RFC_RF2_dB": 52.445754466921066,
+      "ISO_RF1_RF2_dB": 55.315504700084475,
+      "ISO_off_port_worst_dB": 52.445754466921066,
+      "TX_to_RF_IN_dbm_at_5W": -15.456054423560879,
+      "verdict_vs_50dB": "MEETS TARGET (this S3P unit/condition)",
+      "shortfall_vs_50dB": 0.0,
+      "vs_datasheet_min_34dB": "above DS min",
+      "power_at_PE4312_dbm": -15.456054423560879,
+      "PE4312_abs_max_ok": true,
+      "power_at_RFIC_default_att_dbm": -81.05605442356088,
+      "power_at_RFIC_0dB_att_dbm": -18.05605442356088
+    },
+    "UHF_440MHz": {
+      "f_Hz": 445000000.0,
+      "IL_RFC_RF1_dB": 0.2262861079692298,
+      "ISO_RFC_RF2_dB": 42.5306871761679,
+      "ISO_RF1_RF2_dB": 45.49586761006991,
+      "ISO_off_port_worst_dB": 42.5306871761679,
+      "TX_to_RF_IN_dbm_at_5W": -5.5409871328077145,
+      "verdict_vs_50dB": "BELOW TARGET",
+      "shortfall_vs_50dB": 7.469312823832098,
+      "vs_datasheet_min_34dB": "above DS min",
+      "power_at_PE4312_dbm": -5.5409871328077145,
+      "PE4312_abs_max_ok": true,
+      "power_at_RFIC_default_att_dbm": -71.14098713280771,
+      "power_at_RFIC_0dB_att_dbm": -8.140987132807714
+    }
+  },
+  "sweep_ISO_off_port_dB": [
+    {
+      "f_MHz": 130,
+      "ISO_off_port_worst_dB": 53.31133763356982,
+      "IL_dB": 0.17903023991256517
+    },
+    {
+      "f_MHz": 135,
+      "ISO_off_port_worst_dB": 53.31133763356982,
+      "IL_dB": 0.17903023991256517
+    },
+    {
+      "f_MHz": 140,
+      "ISO_off_port_worst_dB": 52.445754466921066,
+      "IL_dB": 0.1788599809380549
+    },
+    {
+      "f_MHz": 145,
+      "ISO_off_port_worst_dB": 52.445754466921066,
+      "IL_dB": 0.1788599809380549
+    },
+    {
+      "f_MHz": 150,
+      "ISO_off_port_worst_dB": 52.445754466921066,
+      "IL_dB": 0.1788599809380549
+    },
+    {
+      "f_MHz": 155,
+      "ISO_off_port_worst_dB": 51.47586602385641,
+      "IL_dB": 0.18449872051221378
+    },
+    {
+      "f_MHz": 160,
+      "ISO_off_port_worst_dB": 51.47586602385641,
+      "IL_dB": 0.18449872051221378
+    },
+    {
+      "f_MHz": 165,
+      "ISO_off_port_worst_dB": 51.47586602385641,
+      "IL_dB": 0.18449872051221378
+    },
+    {
+      "f_MHz": 170,
+      "ISO_off_port_worst_dB": 50.73269140809336,
+      "IL_dB": 0.17908581905191456
+    },
+    {
+      "f_MHz": 175,
+      "ISO_off_port_worst_dB": 50.73269140809336,
+      "IL_dB": 0.17908581905191456
+    },
+    {
+      "f_MHz": 400,
+      "ISO_off_port_worst_dB": 43.48107312877259,
+      "IL_dB": 0.21280385699616017
+    },
+    {
+      "f_MHz": 410,
+      "ISO_off_port_worst_dB": 43.1267734116021,
+      "IL_dB": 0.2116014505845459
+    },
+    {
+      "f_MHz": 420,
+      "ISO_off_port_worst_dB": 43.1267734116021,
+      "IL_dB": 0.2116014505845459
+    },
+    {
+      "f_MHz": 430,
+      "ISO_off_port_worst_dB": 42.826641635790494,
+      "IL_dB": 0.21648254164906577
+    },
+    {
+      "f_MHz": 440,
+      "ISO_off_port_worst_dB": 42.5306871761679,
+      "IL_dB": 0.2262861079692298
+    },
+    {
+      "f_MHz": 450,
+      "ISO_off_port_worst_dB": 42.5306871761679,
+      "IL_dB": 0.2262861079692298
+    },
+    {
+      "f_MHz": 460,
+      "ISO_off_port_worst_dB": 42.21493931308412,
+      "IL_dB": 0.22278096860554003
+    },
+    {
+      "f_MHz": 470,
+      "ISO_off_port_worst_dB": 41.92232181918747,
+      "IL_dB": 0.2191968408259294
+    },
+    {
+      "f_MHz": 480,
+      "ISO_off_port_worst_dB": 41.92232181918747,
+      "IL_dB": 0.2191968408259294
+    }
+  ],
+  "U4": {
+    "VHF_150MHz_RFx_RFx_dB": 55.315504700084475,
+    "UHF_440MHz_RFx_RFx_dB": 45.49586761006991,
+    "note": "U4 uses same PE42820; VHF\u2194UHF isolation \u2248 RFx\u2013RFx from vendor S3P"
+  },
+  "RFIC_abs_max": "TBD from Heimdall X1 chip design",
+  "board_to_board_layout": "PENDING LAYOUT (\u226550 dB)",
+  "PE4312_touchstone": "Still absent \u2014 only pe4312ds.pdf in docs/",
+  "consequence": "Vendor S3P (one unit, 25 \u00b0C): VHF off-port ISO \u224852 dB meets 50 dB target on this file; UHF \u224842.5 dB remains BELOW TARGET by ~7.5 dB. Datasheet guaranteed min remains 34 dB \u2014 do not treat S3P as production floor. PE4312 default att still required for RX protection margin.",
+  "rev3_change": "Replaces datasheet-only 34 dB with measured S3P; UHF still BELOW TARGET; VHF meets on this file"
+}
