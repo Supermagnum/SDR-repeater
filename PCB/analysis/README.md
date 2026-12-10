@@ -67,11 +67,30 @@ Outputs:
 | `results/detector_options_v3.json` | Options a/b/c |
 | `results/pa_load_stress_v3.json` | Smith + physical stress |
 | `results/filter_il_breakdown_v3.json` | IL split + retune |
+| `results/isolation_v3.json` | TX→RX isolation (vendor S3P) |
 | `results/stress_v2.json` | Forced-5W upper bound |
-| `results/isolation_v2.json` | TX→RX BELOW TARGET |
-| `../docs/img/*_v3.png` | Plots |
+| `results/isolation_v2.json` | TX→RX BELOW TARGET (rev2) |
+| `results/filters_v2.json` | Filter S-params |
+| `../docs/img/*_v3.png` | Detector / PA Smith plots |
+| `../docs/img/vhf_filter_*.png`, `uhf_lfcn490_*.png` | Filter plots |
 
-Report: `docs/rf-filter-emc-analysis.md` (Revision 3).
+Report: [`docs/rf-filter-emc-analysis.md`](../../docs/rf-filter-emc-analysis.md) (Revision 3).
+
+## PA match Designs A/B/C
+
+Narrative + Digi-Key tables: [`docs/pa-match-and-parts.md`](../../docs/pa-match-and-parts.md). Design C is in the module schematic (`design-c-dual-pa`); BOM: [`docs/bom.md`](../../docs/bom.md).
+
+| Path | Content |
+|------|---------|
+| `results/pa_match_evb_check.json` | GRF5604 UHF EVB gate |
+| `results/pa_match_design.json` | Ideal Designs A/B |
+| `results/pa_match_stress.json` | Forced-5W part stress |
+| `results/pa_parts_selection.json` | Digi-Key selection |
+| `results/pa_parts_resim.json` | Real-part re-simulation |
+| `results/proposed_parts.csv` | Schematic apply list |
+| `../docs/img/pa_match_*.png` | Match plots |
+
+Module Digi-Key upload CSV (post–Design C): [`docs/bom-digikey.csv`](../../docs/bom-digikey.csv).
 
 ## PENDING LAYOUT reruns
 

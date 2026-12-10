@@ -5,6 +5,8 @@
 
 > **Nothing in this repository has been submitted for fabrication.** Submission to any MPW shuttle or foundry is a deliberate human decision and is out of scope for all automated work.
 
+**Heimdall X1** (open RFIC / HT13G-M) is **not in production** — no tape-out and no catalog part. Chip and PDK work: [https://github.com/Supermagnum/heimdall](https://github.com/Supermagnum/heimdall). On the module schematic the placeholder is **U11**; Digi-Key BOM leaves the distributor PN blank ([bom.md](bom.md#heimdall-x1-u11-on-rfic-sheet)).
+
 ---
 
 ## 1. What exists and what does not
@@ -47,6 +49,8 @@ Paths are relative to the repository root. This file lives in `docs/`.
 | `spec/` | Baseline decisions, I2S clocking, **derived RX/TX limits**, **RF front-end requirements** (`rf-frontend.md`) |
 | `analog/pn-validation/` | VACASK phase-noise validation (passed 2026-10-19) |
 | `docs/` | System and RF-module documents |
+| `docs/bom.md` | Module Digi-Key / engineering BOM (Heimdall not orderable) |
+| `PCB/analysis/results/` | Filter / detector / PA-match simulation JSON |
 | `rtl/digital/` | Digital back end RTL, `config.yaml`, `constraints.sdc`, `pdn_cfg.tcl`, `notes.md` (register map) |
 | `rtl/cocotb/` | Testbenches: `run_sim.py`, `test_backend.py`, `test_power.py`, `gate_sim.py` |
 | `reports/` | Review gates, EM report, Magic DRC waiver |

@@ -4,7 +4,9 @@
 **Date:** 2026-12-10  
 **Revision:** 3  
 **Scope:** Schematic-level analysis from exported netlist. Layout EM / via-fence / 50 Ω stackup checks are **PENDING LAYOUT** (PCB has 103 footprints placed, **0** track segments, vias, or zones).  
-**Rule:** KiCad design files were not modified; proposed fixes are listed here only.
+**Rule:** At the time of this report, KiCad design files were not modified; proposed fixes are listed here only.
+
+**Follow-on (Design C, same day):** dual GRF5604 schematic on `design-c-dual-pa` supersedes the single-PA “not dual-band 50 Ω” match verdict for new work — see [pa-match-and-parts.md](pa-match-and-parts.md) and [schematic-change-log.md](schematic-change-log.md). Machine-readable outputs for this report: [PCB/analysis/results/](../PCB/analysis/results/) (`detectors_v3.json`, `filter_il_breakdown_v3.json`, `pa_load_stress_v3.json`, `isolation_v3.json`, `swr_thresholds_v3.h`, …). Plots: [img/](img/) (`*_v3.png`, filter figures). Re-run: [PCB/analysis/README.md](../PCB/analysis/README.md). Module BOM: [bom.md](bom.md).
 
 ---
 

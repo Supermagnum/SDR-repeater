@@ -1,8 +1,10 @@
 # SDR Multiband Repeater System Design
 
-**Revision:** 1.9.1  
+**Revision:** 1.9.2  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
+
+> **Revision 1.9.2 changes:** Module schematic Design C (dual GRF5604) documented with Digi-Key BOM, PA/filter simulation links, and Heimdall RFIC status (not in production; [heimdall](https://github.com/Supermagnum/heimdall) repo).  
 
 > **Revision 1.9.1 changes:** Backplane signal summary aligned to module connector **J2** in KiCad: on-module PE4312 attenuators U6/U7 use `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1` / `RF_ATT_LE2`; J2 pins left unconnected are reserved for future modules. Full pin table in [docs/RF-modules.md](docs/RF-modules.md) §9.5 (r0.4.3).
 
@@ -38,6 +40,16 @@
 **Wire formats:** [docs/zeromq-messages.md](docs/zeromq-messages.md) — canonical ZeroMQ message reference (repeater IQ/control, gr-ident, LinHT).
 
 **RF hardware:** [docs/RF-modules.md](docs/RF-modules.md) — RFIC, module PCB, backplane, daemon integration.
+
+**Module schematic (Design C):** [docs/schematic-change-log.md](docs/schematic-change-log.md) · PDF [docs/img/design-c-schematic.pdf](docs/img/design-c-schematic.pdf) · KiCad `PCB/sdr-repeater/` (branch `design-c-dual-pa`). Digi-Key / engineering BOM: [docs/bom.md](docs/bom.md).
+
+**PA match and parts:** [docs/pa-match-and-parts.md](docs/pa-match-and-parts.md) — Designs A/B/C, Digi-Key picks. Simulation JSON: [PCB/analysis/results/](PCB/analysis/results/) (`pa_match_*.json`, `pa_parts_*.json`, `proposed_parts.csv`). Plots: [docs/img/pa_match_*.png](docs/img/).
+
+**Filter / EMC / detector analysis:** [docs/rf-filter-emc-analysis.md](docs/rf-filter-emc-analysis.md) (rev 3). How to re-run: [PCB/analysis/README.md](PCB/analysis/README.md). Results: [PCB/analysis/results/](PCB/analysis/results/) (`detectors_v3.json`, `filter_il_breakdown_v3.json`, `pa_load_stress_v3.json`, `swr_thresholds_v3.h`, …). Plots: [docs/img/](docs/img/) (`*_v3.png`, filter S-parameter figures).
+
+**Note — GRF5604 VHF input match (PA RFIN):** The main datasheet EVB is 450–470 MHz only. Guerrilla RF publishes custom tunes on the [GRF5604 product page](https://www.guerrilla-rf.com/products/detail/sku/GRF5604), including [146–166 MHz Rev1](https://www.guerrilla-rf.com/includes/prodFiles/5604/GRF5604%20146-166%20MHz%20Rev1.pdf) and [156–162 MHz](https://www.guerrilla-rf.com/includes/prodFiles/5604/GRF5604%20156-162%20MHz.pdf). The 146–166 MHz tune annotates an input network around **150 nH (LQG15HS) / 12 pF / 39 nH (LQG15HS) / 47 pF**. That covers amateur/land-mobile VHF centre bands, not the full module 130–175 MHz span. Drive into the PA is low (−5 dBm class), so this input match is less critical than the VHF output match; use the custom-tune values as the starting point and retune if a wider band is required. Schematic text on the VHF PA sheet should point here.
+
+**Heimdall X1 (open RFIC):** **Not in production** (no tape-out / no catalog part). Source and chip work: [https://github.com/Supermagnum/heimdall](https://github.com/Supermagnum/heimdall). Repeater-side status: [docs/HANDOFF.md](docs/HANDOFF.md). Parts-list note: [docs/bom.md](docs/bom.md#heimdall-x1-u11-on-rfic-sheet).
 
 **RFIC design status and handoff:** [docs/HANDOFF.md](docs/HANDOFF.md) — current state of the open RFIC on IHP SG13G2, how to reproduce all results, verified sign-off numbers, open items and lessons learned.
 

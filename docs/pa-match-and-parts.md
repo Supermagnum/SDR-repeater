@@ -1,8 +1,21 @@
 # PA dual-band output match and part selection
 
-Scope: GRF5604 output match for 130–175 and 400–480 MHz at ~5 W continuous (VSWR halt 3:1), plus Digi-Key selection for the recommended match and VHF filter L5–L7 / C15–C21. KiCad and `docs/rf-filter-emc-analysis.md` were not modified.
+Scope: GRF5604 output match for 130–175 and 400–480 MHz at ~5 W continuous (VSWR halt 3:1), plus Digi-Key selection for the recommended match and VHF filter L5–L7 / C15–C21.
 
-Analysis artifacts: `PCB/analysis/results/pa_match_*.json`, `pa_parts_*.json`, `proposed_parts.csv`; plots under `docs/img/pa_match_*`.
+**Schematic status (2026-12):** Design C is implemented on branch `design-c-dual-pa` (`PCB/sdr-repeater/`). Change log: [schematic-change-log.md](schematic-change-log.md). Digi-Key / engineering BOM: [bom.md](bom.md). PDF: [img/design-c-schematic.pdf](img/design-c-schematic.pdf).
+
+Analysis artifacts (machine-readable):
+
+| File | Content |
+|------|---------|
+| [pa_match_evb_check.json](../PCB/analysis/results/pa_match_evb_check.json) | UHF EVB validation gate |
+| [pa_match_design.json](../PCB/analysis/results/pa_match_design.json) | Designs A/B metrics |
+| [pa_match_stress.json](../PCB/analysis/results/pa_match_stress.json) | Per-part stress |
+| [pa_parts_selection.json](../PCB/analysis/results/pa_parts_selection.json) | Digi-Key picks |
+| [pa_parts_resim.json](../PCB/analysis/results/pa_parts_resim.json) | Real-part re-sim |
+| [proposed_parts.csv](../PCB/analysis/results/proposed_parts.csv) | Apply list |
+
+Plots: [img/pa_match_design_a.png](img/pa_match_design_a.png), [img/pa_match_design_b.png](img/pa_match_design_b.png), [img/pa_match_design_ab.png](img/pa_match_design_ab.png), [img/pa_match_design_b_rl.png](img/pa_match_design_b_rl.png), [img/pa_match_real_parts.png](img/pa_match_real_parts.png). Re-run: [PCB/analysis/README.md](../PCB/analysis/README.md).
 
 ---
 
@@ -247,3 +260,16 @@ At PE42820_OUT: **Z ≈ 50 Ω**, I_rms @ 5–6 W ≈ **0.32–0.35 A** (within P
 | IN_sel | Input select | PE42820 | PE42820B-X | 1046-1104-1-ND | Low-power side |
 
 Enable only the active-band GRF5604 (VSHDN / VEN); keep the unused PA off so its match does not load the combiner.
+
+### Design C schematic refs (KiCad)
+
+| Role | Ref | Sheet |
+|------|-----|-------|
+| UHF GRF5604 | U1 | RF-power |
+| VHF GRF5604 | U2 | RF-power-vhf |
+| IN_sel PE42820 | U4 | rfswitch |
+| T/R PE42820 | U5 | rfswitch |
+| Filter band PE42820 | U6 | rfswitch |
+| OUT_comb PE42820 | U7 | rfswitch |
+
+Ordering BOM (includes Heimdall U11 — **not in production**): [bom.md](bom.md).

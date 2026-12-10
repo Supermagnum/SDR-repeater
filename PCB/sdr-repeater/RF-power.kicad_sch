@@ -5,190 +5,6 @@
 	(uuid "04670fae-1905-4768-b484-7ea2d0142ee5")
 	(paper "A4")
 	(lib_symbols
-		(symbol "EMI_Shields:Shield_Wurth_36907406S"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "SH"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Shield_Wurth_36907406S"
-				(at 0 -6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.we-online.com/components/products/datasheet/36907406S.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Wurth 36907406S EMI shield"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Wurth"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "36907406S"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Height" "9.75mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "shield can EMI RF"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Shield_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Shield_Wurth_36907406S_0_1"
-				(rectangle
-					(start -3.81 3.81)
-					(end 3.81 -2.54)
-					(stroke
-						(width 0.254)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -2.54 2.54)
-					(end 2.54 -1.27)
-					(stroke
-						(width 0.1)
-						(type solid)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 1.27) (xy 1.27 1.27)
-					)
-					(stroke
-						(width 0.1)
-						(type solid)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 1.27) (xy 0 -0.635)
-					)
-					(stroke
-						(width 0.1)
-						(type solid)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Shield_Wurth_36907406S_1_1"
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -652,6 +468,190 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "EMI_Shields:Shield_Wurth_36907406S"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SH"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Shield_Wurth_36907406S"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.we-online.com/components/products/datasheet/36907406S.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Wurth 36907406S EMI shield"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Wurth"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "36907406S"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "9.75mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "shield can EMI RF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Shield_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Shield_Wurth_36907406S_0_1"
+				(rectangle
+					(start -3.81 3.81)
+					(end 3.81 -2.54)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 -0.635)
+					)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Shield_Wurth_36907406S_1_1"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2297,6 +2297,12 @@
 		(uuid "2b11b2e2-bdcf-48c9-89a5-3794c56279ba")
 	)
 	(junction
+		(at 205.74 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "402432d5-8717-45a7-8d6e-255cf5cb4c76")
+	)
+	(junction
 		(at 171.45 82.55)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2331,6 +2337,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ad09a29e-2f35-4cbf-a906-0e6e4da57b14")
+	)
+	(junction
+		(at 109.22 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b03abfbe-4eea-43f7-a922-05b175c56f21")
 	)
 	(junction
 		(at 182.88 113.03)
@@ -2570,6 +2582,16 @@
 	)
 	(wire
 		(pts
+			(xy 205.74 113.03) (xy 205.74 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c2cb61b-423c-4e3d-9020-75aa6b11475a")
+	)
+	(wire
+		(pts
 			(xy 130.81 71.12) (xy 132.08 71.12)
 		)
 		(stroke
@@ -2657,6 +2679,16 @@
 			(type default)
 		)
 		(uuid "4aa4491d-5de1-4c34-aa3c-9f5e019d40e1")
+	)
+	(wire
+		(pts
+			(xy 205.74 113.03) (xy 209.55 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df0e163-5bfa-4bd3-8b79-d7a7a0a40961")
 	)
 	(wire
 		(pts
@@ -2750,7 +2782,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 71.12) (xy 105.41 71.12)
+			(xy 91.44 72.39) (xy 92.71 72.39)
 		)
 		(stroke
 			(width 0)
@@ -2800,7 +2832,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 97.79) (xy 102.87 97.79)
+			(xy 78.74 99.06) (xy 91.44 99.06)
 		)
 		(stroke
 			(width 0)
@@ -2827,6 +2859,26 @@
 			(type default)
 		)
 		(uuid "6c5af2a8-0a22-4827-8d31-7f843f860b16")
+	)
+	(wire
+		(pts
+			(xy 200.66 113.03) (xy 205.74 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fcedf57-02ef-4e60-be6f-ee91276b7d52")
+	)
+	(wire
+		(pts
+			(xy 102.87 88.9) (xy 109.22 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7078fc2e-cfe6-497c-9cc0-c68d6efe27fe")
 	)
 	(wire
 		(pts
@@ -2910,6 +2962,16 @@
 	)
 	(wire
 		(pts
+			(xy 92.71 72.39) (xy 92.71 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d12e61f-30d5-4fb7-b699-aee6408482f8")
+	)
+	(wire
+		(pts
 			(xy 130.81 80.01) (xy 130.81 81.28)
 		)
 		(stroke
@@ -2990,6 +3052,16 @@
 	)
 	(wire
 		(pts
+			(xy 205.74 121.92) (xy 205.74 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a68a120a-ab38-4c4c-8f53-41097374b4bf")
+	)
+	(wire
+		(pts
 			(xy 78.74 119.38) (xy 82.55 119.38)
 		)
 		(stroke
@@ -3007,6 +3079,16 @@
 			(type default)
 		)
 		(uuid "a9c4d418-302e-4a68-bbb7-f7054c22bb82")
+	)
+	(wire
+		(pts
+			(xy 92.71 71.12) (xy 105.41 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab11b180-acdc-485c-8ace-f0876063a153")
 	)
 	(wire
 		(pts
@@ -3030,7 +3112,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 97.79) (xy 102.87 71.12)
+			(xy 91.44 99.06) (xy 91.44 72.39)
 		)
 		(stroke
 			(width 0)
@@ -3230,7 +3312,7 @@
 	)
 	(wire
 		(pts
-			(xy 78.74 109.22) (xy 78.74 97.79)
+			(xy 78.74 109.22) (xy 78.74 99.06)
 		)
 		(stroke
 			(width 0)
@@ -3287,6 +3369,16 @@
 			(type default)
 		)
 		(uuid "ebaad31d-2d34-4e4f-bac9-4884175df3b5")
+	)
+	(wire
+		(pts
+			(xy 205.74 124.46) (xy 182.88 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f189bd0b-8d2f-4c88-bc21-02491a48950d")
 	)
 	(wire
 		(pts
@@ -3471,6 +3563,74 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
+		(at 205.74 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20edd931-efd1-44d4-9a05-bdad3cc09c30")
+		(property "Netclass" "RF"
+			(at 205.74 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 205.74 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 185.42 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "296f66a1-c64e-49fe-930b-6762faef4685")
+		(property "Netclass" "RF"
+			(at 185.42 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 185.42 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
 		(at 158.75 113.03 0)
 		(fields_autoplaced yes)
 		(effects
@@ -3644,6 +3804,40 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
+		(at 209.55 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8861a32b-fbd2-4f92-b5b6-6e1709721f95")
+		(property "Netclass" "RF"
+			(at 209.55 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 209.55 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
 		(at 123.19 113.03 0)
 		(fields_autoplaced yes)
 		(effects
@@ -3701,6 +3895,40 @@
 		)
 		(property "Component Class" ""
 			(at 52.07 11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 162.56 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a55586bd-19cb-4ec4-82cf-6f5cc6cbb6a2")
+		(property "Netclass" "high-power"
+			(at 162.56 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 162.56 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3971,7 +4199,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "12a0c1f9-2d32-4ff8-81dd-29cc9be65185")
-		(property "Reference" "C12"
+		(property "Reference" "C14"
 			(at 191.262 116.84 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4123,7 +4351,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "C12")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -4288,7 +4516,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "158dfd54-a0f4-47ca-a933-7669f5e009c2")
-		(property "Reference" "#FLG01"
+		(property "Reference" "#FLG03"
 			(at 138.43 90.805 0)
 			(hide yes)
 			(show_name no)
@@ -4348,7 +4576,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#FLG01")
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -4524,6 +4752,82 @@
 		)
 	)
 	(symbol
+		(lib_id "EMI_Shields:Shield_Wurth_36907406S")
+		(at 137.16 135.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19eb5f27-53b6-4df9-b62c-3e83ec841063")
+		(property "Reference" "SH1"
+			(at 137.16 133.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Shield_Wurth_36907406S"
+			(at 137.16 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "EMI shield can 44.37x44.37mm — UHF PA+match (~35x30mm est.)"
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67667239-b5c3-459c-8d37-7efe3efb351f")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
+					(reference "SH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 140.97 123.19 0)
 		(unit 1)
@@ -4535,7 +4839,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "1bcf3854-c8c4-492b-9000-115447fce39f")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR08"
 			(at 140.97 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4595,7 +4899,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#PWR07")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -5049,7 +5353,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4af0d658-a34e-4e8e-a3c9-8937db65df93")
-		(property "Reference" "C13"
+		(property "Reference" "C12"
 			(at 196.85 95.758 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5135,7 +5439,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "GRM1555C1H101GA01D"
 			(at 196.85 102.87 90)
 			(hide yes)
 			(show_name no)
@@ -5177,7 +5481,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "C13")
+					(reference "C12")
 					(unit 1)
 				)
 			)
@@ -6157,6 +6461,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 132.08 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "651d58c2-0171-425d-8cac-58f0fc91f9e5")
+		(property "Reference" "#FLG02"
+			(at 132.08 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 132.08 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 132.08 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8fc35cb1-7605-4d2a-b98d-a64ced96bbda")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 120.65 95.25 0)
 		(unit 1)
@@ -6414,7 +6795,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "782620e2-cd35-4c99-b337-194376e26781")
-		(property "Reference" "C14"
+		(property "Reference" "C13"
 			(at 196.85 106.934 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6564,7 +6945,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "C14")
+					(reference "C13")
 					(unit 1)
 				)
 			)
@@ -7040,6 +7421,160 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 102.87 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "91f2f26a-e7fd-4838-b5eb-b48e47fd84b9")
+		(property "Reference" "#FLG01"
+			(at 97.79 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 102.87 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for making a power net available for routing"
+			(at 102.87 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "530b12ff-e6bd-4c38-9a4d-94e15b24ca79")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 137.16 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9b1dcea4-f7f3-4004-a827-2a7909b4d8d1")
+		(property "Reference" "#PWR07"
+			(at 137.16 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 137.16 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 137.16 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "722904c7-7fe9-4269-989b-51b58a2f20d3")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
+					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 78.74 114.3 0)
 		(mirror y)
@@ -7199,7 +7734,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a3991ae9-eb0c-4f1f-8415-193e40085c73")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR011"
 			(at 167.64 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -7259,7 +7794,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#PWR010")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -7572,7 +8107,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c4032c57-ca4b-44f5-80dc-147b033d3b0f")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR09"
 			(at 147.32 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -7632,7 +8167,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#PWR08")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -7990,7 +8525,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "SDR-lib:C_0505_1414Metric"
 			(at 163.5252 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -8138,7 +8673,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d535974c-ac1d-47a7-91af-ba2b29cf0bac")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR012"
 			(at 176.53 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -8198,7 +8733,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#PWR011")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -8696,7 +9231,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e815e5ee-1baa-4cec-a8e5-f0406e9b7cfe")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR010"
 			(at 162.56 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -8756,7 +9291,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "#PWR09")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -8840,181 +9375,4 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 200.66 113.03) (xy 205.74 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fcedf57-02ef-4e60-be6f-ee91276b7d52")
-	)
-	(wire
-		(pts
-			(xy 205.74 113.03) (xy 209.55 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4df0e163-5bfa-4bd3-8b79-d7a7a0a40961")
-	)
-	(wire
-		(pts
-			(xy 205.74 113.03) (xy 205.74 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c2cb61b-423c-4e3d-9020-75aa6b11475a")
-	)
-	(wire
-		(pts
-			(xy 205.74 121.92) (xy 205.74 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a68a120a-ab38-4c4c-8f53-41097374b4bf")
-	)
-	(wire
-		(pts
-			(xy 205.74 124.46) (xy 182.88 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f189bd0b-8d2f-4c88-bc21-02491a48950d")
-	)
-	(junction
-		(at 205.74 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "402432d5-8717-45a7-8d6e-255cf5cb4c76")
-	)
-	(junction
-		(at 193.04 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b4147a88-9dbc-434a-aec0-c74bf4695954")
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape dot)
-		(at 205.74 113.03 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "20edd931-efd1-44d4-9a05-bdad3cc09c30")
-		(property "Netclass" "RF"
-			(at 205.74 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Component Class" ""
-			(at 205.74 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "EMI_Shields:Shield_Wurth_36907406S")
-		(at 147.32 100.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "19eb5f27-53b6-4df9-b62c-3e83ec841063")
-		(property "Reference" "SH3"
-			(at 147.32 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Shield_Wurth_36907406S"
-			(at 147.32 102.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
-			(at 147.32 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 147.32 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "EMI shield can 44.37x44.37mm — UHF PA+match (~35x30mm est.)"
-			(at 147.32 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "67667239-b5c3-459c-8d37-7efe3efb351f")
-		)
-		(instances
-			(project "sdr-repeater"
-				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
-					(reference "SH3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 147.32 105.41)
-		(uuid "87240250-12f2-4881-bec6-9d511792a979")
-	)
-
 )
