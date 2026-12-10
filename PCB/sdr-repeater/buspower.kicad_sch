@@ -7661,6 +7661,55 @@
 			)
 		)
 	)
+	(global_label "BAND_SEL"
+		(shape input)
+		(at 78.74 48.26 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f0d28d47-6de1-4892-b215-8ffd8266fab7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 78.74 57.1113 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "RF_PA_ENABLE_VHF"
+		(shape input)
+		(at 81.28 48.26 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "465da499-4a7e-4c68-9666-880bf6462214")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 57.1113 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+
 	(global_label "GND"
 		(shape input)
 		(at 109.22 97.79 90)

@@ -200,6 +200,53 @@
 		)
 	)
 	(sheet
+		(at 20.32 246.38)
+		(size 158.75 124.46)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d")
+		(property "Sheetname" "RF power amp VHF"
+			(at 20.32 245.6684 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "RF-power-vhf.kicad_sch"
+			(at 20.32 371.4246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(page "9")
+				)
+			)
+		)
+	)
+
+	(sheet
 		(at 228.6 107.95)
 		(size 182.88 127)
 		(exclude_from_sim no)

@@ -5,6 +5,190 @@
 	(uuid "04670fae-1905-4768-b484-7ea2d0142ee5")
 	(paper "A4")
 	(lib_symbols
+		(symbol "EMI_Shields:Shield_Wurth_36907406S"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SH"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Shield_Wurth_36907406S"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.we-online.com/components/products/datasheet/36907406S.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Wurth 36907406S EMI shield"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Wurth"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "36907406S"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Height" "9.75mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "shield can EMI RF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Shield_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Shield_Wurth_36907406S_0_1"
+				(rectangle
+					(start -3.81 3.81)
+					(end 3.81 -2.54)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 1.27) (xy 0 -0.635)
+					)
+					(stroke
+						(width 0.1)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Shield_Wurth_36907406S_1_1"
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -2184,12 +2368,6 @@
 		(color 0 0 0 0)
 		(uuid "f716f8a7-322c-42da-a6bb-01477c3b45db")
 	)
-	(junction
-		(at 187.96 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fd9be944-ae88-4c73-a42b-fb6617b06b72")
-	)
 	(wire
 		(pts
 			(xy 109.22 88.9) (xy 109.22 90.17)
@@ -2219,16 +2397,6 @@
 			(type default)
 		)
 		(uuid "022220b1-1975-44e3-8f58-d7fa4980024c")
-	)
-	(wire
-		(pts
-			(xy 182.88 124.46) (xy 187.96 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06ee7e85-9203-4a7b-8520-f18119cdabc9")
 	)
 	(wire
 		(pts
@@ -2359,16 +2527,6 @@
 			(type default)
 		)
 		(uuid "1e46b818-df26-48f6-9212-d1f4cdc8816d")
-	)
-	(wire
-		(pts
-			(xy 200.66 113.03) (xy 209.55 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "212098d2-bbe1-4f7d-9c60-ada8233e3982")
 	)
 	(wire
 		(pts
@@ -2689,16 +2847,6 @@
 			(type default)
 		)
 		(uuid "78b35a16-9901-42ee-bcfd-1dea7bdda6e2")
-	)
-	(wire
-		(pts
-			(xy 187.96 113.03) (xy 187.96 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79c10034-3b10-42c8-b18c-00eedfa7952e")
 	)
 	(wire
 		(pts
@@ -3032,7 +3180,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 113.03) (xy 187.96 113.03)
+			(xy 182.88 113.03) (xy 193.04 113.03)
 		)
 		(stroke
 			(width 0)
@@ -3142,26 +3290,6 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 121.92) (xy 187.96 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef53d9d4-6441-4b04-b757-a4aa6cd95102")
-	)
-	(wire
-		(pts
-			(xy 187.96 113.03) (xy 193.04 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f0f42787-6309-44aa-8a2c-2a55180dee6f")
-	)
-	(wire
-		(pts
 			(xy 111.76 113.03) (xy 113.03 113.03)
 		)
 		(stroke
@@ -3244,7 +3372,7 @@
 			)
 		)
 	)
-	(global_label "RF_OUT"
+	(global_label "PA_UHF_IN"
 		(shape input)
 		(at 100.33 113.03 180)
 		(fields_autoplaced yes)
@@ -3268,7 +3396,7 @@
 			)
 		)
 	)
-	(global_label "RF1"
+	(global_label "PA_UHF_OUT"
 		(shape input)
 		(at 209.55 113.03 0)
 		(fields_autoplaced yes)
@@ -3292,7 +3420,7 @@
 			)
 		)
 	)
-	(global_label "RF_PA_ENABLE"
+	(global_label "RF_PA_ENABLE_UHF"
 		(shape input)
 		(at 74.93 109.22 180)
 		(fields_autoplaced yes)
@@ -3833,7 +3961,8 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 187.96 118.11 180)
+		(at 205.74 118.11 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3853,7 +3982,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "3p"
+		(property "Value" "1.8p"
 			(at 191.262 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3908,7 +4037,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H3R0BB01D"
+		(property "MP" "GJM1555C1H1R8BB01D"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -3930,7 +4059,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H3R0BB01D "
+		(property "MPN" "GJM1555C1H1R8BB01D"
 			(at 187.96 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -3954,6 +4083,28 @@
 		)
 		(property "Mouser Part Number" ""
 			(at 187.96 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 205.74 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-8089-1-ND"
+			(at 205.74 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4225,7 +4376,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "6p8"
+		(property "Value" "2.0p"
 			(at 170.942 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4280,7 +4431,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H6R8BB01D"
+		(property "MP" "GJM1555C1H2R0BB01D"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4302,7 +4453,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H6R8BB01D "
+		(property "MPN" "GJM1555C1H2R0BB01D"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4325,6 +4476,28 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 167.64 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 167.64 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-8091-1-ND"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6149,7 +6322,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402JRNPO9BN270"
+		(property "MPN" "GJM1555C1H270FB01D"
 			(at 182.88 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6183,6 +6356,28 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 182.88 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 182.88 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-16380-1-ND"
 			(at 182.88 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6283,7 +6478,7 @@
 				)
 			)
 		)
-		(property "MP" "GRM1555C1H101JA01D"
+		(property "MP" "GRM1555C1H101GA01D"
 			(at 196.85 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6305,7 +6500,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H101JA01D"
+		(property "MPN" "GRM1555C1H101GA01D"
 			(at 196.85 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6329,6 +6524,28 @@
 		)
 		(property "Mouser Part Number" ""
 			(at 196.85 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 196.85 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-6188-1-ND"
+			(at 196.85 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6522,7 +6739,7 @@
 				)
 			)
 		)
-		(property "Value" "2.4nH"
+		(property "Value" "2.2nH"
 			(at 175.26 110.49 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6576,7 +6793,7 @@
 				)
 			)
 		)
-		(property "MP" "LQW18AN2N4C8ZD"
+		(property "MP" "LQW18AN2N2C80D"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6598,7 +6815,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQW18AN2N4C8ZD"
+		(property "MPN" "LQW18AN2N2C80D"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6622,6 +6839,28 @@
 		)
 		(property "Mouser Part Number" ""
 			(at 175.26 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 175.26 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "490-14720-1-ND"
+			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7477,7 +7716,7 @@
 				)
 			)
 		)
-		(property "MP" "XR0908SQ-23NJLC"
+		(property "MP" "AC2218SQ-23NG"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7488,7 +7727,7 @@
 				)
 			)
 		)
-		(property "MPN" "XR0908SQ-23NJLC"
+		(property "MPN" "AC2218SQ-23NG"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7522,6 +7761,28 @@
 			)
 		)
 		(property "PN" ""
+			(at 162.56 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Bourns Inc."
+			(at 162.56 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "118-AC2218SQ-23NGCT-ND"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7729,7 +7990,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" ""
 			(at 163.5252 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -7773,7 +8034,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H330FB01D"
+		(property "MP" "100A330JW150XT"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7795,7 +8056,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
+		(property "MPN" "100A330JW150XT"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7818,6 +8079,28 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 162.56 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 162.56 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "478-100A330JW150XTCT-ND"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8557,4 +8840,181 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 200.66 113.03) (xy 205.74 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fcedf57-02ef-4e60-be6f-ee91276b7d52")
+	)
+	(wire
+		(pts
+			(xy 205.74 113.03) (xy 209.55 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df0e163-5bfa-4bd3-8b79-d7a7a0a40961")
+	)
+	(wire
+		(pts
+			(xy 205.74 113.03) (xy 205.74 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c2cb61b-423c-4e3d-9020-75aa6b11475a")
+	)
+	(wire
+		(pts
+			(xy 205.74 121.92) (xy 205.74 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a68a120a-ab38-4c4c-8f53-41097374b4bf")
+	)
+	(wire
+		(pts
+			(xy 205.74 124.46) (xy 182.88 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f189bd0b-8d2f-4c88-bc21-02491a48950d")
+	)
+	(junction
+		(at 205.74 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "402432d5-8717-45a7-8d6e-255cf5cb4c76")
+	)
+	(junction
+		(at 193.04 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b4147a88-9dbc-434a-aec0-c74bf4695954")
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 205.74 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "20edd931-efd1-44d4-9a05-bdad3cc09c30")
+		(property "Netclass" "RF"
+			(at 205.74 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 205.74 113.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "EMI_Shields:Shield_Wurth_36907406S")
+		(at 147.32 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19eb5f27-53b6-4df9-b62c-3e83ec841063")
+		(property "Reference" "SH3"
+			(at 147.32 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Shield_Wurth_36907406S"
+			(at 147.32 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(at 147.32 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "EMI shield can 44.37x44.37mm — UHF PA+match (~35x30mm est.)"
+			(at 147.32 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67667239-b5c3-459c-8d37-7efe3efb351f")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/9d3ec843-a999-4a64-87e3-e12b719414b1"
+					(reference "SH3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 147.32 105.41)
+		(uuid "87240250-12f2-4881-bec6-9d511792a979")
+	)
+
 )
