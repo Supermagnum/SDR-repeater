@@ -43,6 +43,8 @@
 
 **Module schematic (Design C):** [docs/schematic-change-log.md](docs/schematic-change-log.md) · PDF [docs/img/design-c-schematic.pdf](docs/img/design-c-schematic.pdf) · KiCad `PCB/sdr-repeater/`. Digi-Key / engineering BOM: [docs/bom.md](docs/bom.md).
 
+**RF module README:** [PCB/README.md](PCB/README.md) — RF paths, controls, SWR monitoring, and TX/RX sequencing.
+
 **Note — PCB layout:** Component placement and PCB routing are **not done yet**. Footprints may be present in `PCB/sdr-repeater/sdr-repeater.kicad_pcb`, but copper (tracks, vias, zones) and a finished placement pass are still pending.
 
 **PA match and parts:** [docs/pa-match-and-parts.md](docs/pa-match-and-parts.md) — Designs A/B/C, Digi-Key picks. Simulation JSON: [PCB/analysis/results/](PCB/analysis/results/) (`pa_match_*.json`, `pa_parts_*.json`, `proposed_parts.csv`). Plots: [docs/img/pa_match_*.png](docs/img/).
