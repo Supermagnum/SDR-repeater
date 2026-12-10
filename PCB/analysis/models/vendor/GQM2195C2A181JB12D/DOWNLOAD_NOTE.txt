@@ -1,0 +1,2 @@
+Murata GQM2195C2A181JB12D: export Touchstone from SimSurfing (no unattended public URL).
+Datasheet: //mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8952/murata_03122018_GQM_Series.pdf

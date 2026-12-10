@@ -1,0 +1,75 @@
+{
+  "vhf_passband": {
+    "IL_max_dB": 1.4707019715128353,
+    "IL_min_dB": 0.7366793541033843,
+    "IL_mean_dB": 0.9634647145230606,
+    "RL_min_dB": 14.30329324106413,
+    "RL_mean_dB": 17.99007724535858
+  },
+  "vhf_H2_260_350": {
+    "rej_min_dB": 74.8544984456695,
+    "rej_mean_dB": 81.19948798960078
+  },
+  "vhf_H3_390_525": {
+    "rej_min_dB": 75.8216179346336,
+    "rej_mean_dB": 86.07504608100724
+  },
+  "uhf_passband": {
+    "IL_max_dB": 0.8053846153846149,
+    "IL_min_dB": 0.6884615384615387,
+    "IL_mean_dB": 0.7469230769230769,
+    "RL_min_dB": 28.0,
+    "RL_mean_dB": 28.0
+  },
+  "uhf_H2_800_960": {
+    "rej_min_dB": 36.010000000000005,
+    "rej_mean_dB": 45.11957252466204
+  },
+  "uhf_H3_1200_1440": {
+    "rej_min_dB": 48.952413793103446,
+    "rej_mean_dB": 56.610344827586204
+  },
+  "monte_carlo": {
+    "n": 300,
+    "yield_IL_lt_1dB": 0.0,
+    "yield_H2_gt_40dB": 1.0,
+    "yield_H3_gt_40dB": 1.0,
+    "IL_max_p95_dB": 1.88555402636538,
+    "H2_min_p5_dB": 67.25410901991229,
+    "H3_min_p5_dB": 74.00839941190165,
+    "spur_limit_dbc_vs_5W": -72.98970004336019,
+    "note": "40 dB rejection yield is a design target; ETSI -36 dBm absolute needs PA harmonic content known"
+  },
+  "srf_check": {
+    "L5": {
+      "srf_mhz": 1500,
+      "ok_vs_3rd_vhf": true,
+      "src": "assumption: 0603 wirewound Q~40"
+    },
+    "L6": {
+      "srf_mhz": 1800,
+      "ok_vs_3rd_vhf": true,
+      "src": "assumption"
+    },
+    "L7": {
+      "srf_mhz": 1700,
+      "ok_vs_3rd_vhf": true,
+      "src": "assumption: MPN missing"
+    },
+    "L3": {
+      "srf_mhz": 2000,
+      "ok_vs_3rd_vhf": true,
+      "src": "Coilcraft 0908SQ family typical (assumption pending exact DS page)"
+    },
+    "L4": {
+      "srf_mhz": 6000,
+      "ok_vs_3rd_vhf": true,
+      "src": "Murata LQW18AN typical assumption"
+    }
+  },
+  "model_notes": [
+    "VHF topology from netlist parallel L||C branches",
+    "No vendor inductor S-params; Q/ESR assumed (see PART_RF)",
+    "LFCN from datasheet IL table; Mini-Circuits ZIP HTTP 403"
+  ]
+}

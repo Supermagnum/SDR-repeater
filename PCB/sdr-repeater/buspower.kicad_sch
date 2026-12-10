@@ -5572,145 +5572,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+3V3"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+3V3_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+3V3_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:+1V8"
 			(power global)
 			(pin_numbers
@@ -5829,6 +5690,145 @@
 				)
 			)
 			(symbol "+1V8_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -6099,6 +6099,121 @@
 								(size 1.27 1.27)
 							)
 						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
@@ -7183,7 +7298,7 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 29.21) (xy 162.56 29.21)
+			(xy 147.32 29.21) (xy 162.56 29.21)
 		)
 		(stroke
 			(width 0)
@@ -7471,7 +7586,7 @@
 	)
 	(global_label "VR_ANA1"
 		(shape input)
-		(at 151.13 29.21 270)
+		(at 147.32 29.21 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7481,7 +7596,7 @@
 		)
 		(uuid "1113f368-efb9-4f8a-9470-814de6492e32")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 40.2386 90)
+			(at 136.2914 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7495,7 +7610,7 @@
 	)
 	(global_label "VR_ANA2"
 		(shape input)
-		(at 151.13 60.96 270)
+		(at 151.13 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7505,7 +7620,7 @@
 		)
 		(uuid "12114eae-69c0-4b93-8e1e-6178f1fe6602")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 71.9886 90)
+			(at 140.1014 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7591,7 +7706,7 @@
 	)
 	(global_label "VR_DIG"
 		(shape input)
-		(at 151.13 49.53 270)
+		(at 151.13 49.53 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7601,7 +7716,7 @@
 		)
 		(uuid "1a561aa7-6a0b-4b7e-a0d6-1c1f80cba7c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 58.9862 90)
+			(at 141.6738 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7853,6 +7968,30 @@
 			)
 		)
 	)
+	(global_label "RF_ATT_DATA"
+		(shape input)
+		(at 111.76 100.33 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2bb3705b-85db-4c38-9069-61a9b70dc0ec")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 111.76 91.4787 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "MOD_ID0"
 		(shape input)
 		(at 68.58 48.26 270)
@@ -8069,6 +8208,30 @@
 			)
 		)
 	)
+	(global_label "RF_PA_ENABLE_VHF"
+		(shape input)
+		(at 81.28 48.26 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "465da499-4a7e-4c68-9666-880bf6462214")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 57.1113 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape input)
 		(at 76.2 100.33 90)
@@ -8226,6 +8389,30 @@
 		(uuid "65138e2c-f72a-4e41-bc11-429a1fb1df60")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 78.74 93.4743 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "RESET"
+		(shape input)
+		(at 104.14 99.06 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "67a71700-4bbb-4bd6-b032-69e10dcfdf2c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 104.14 90.2087 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8549,6 +8736,30 @@
 			)
 		)
 	)
+	(global_label "RF_ATT_LE1"
+		(shape input)
+		(at 119.38 100.33 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a5c391ae-83d4-4bad-a44a-24d54e0d783f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 119.38 91.4787 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "I2C_SCL"
 		(shape input)
 		(at 232.41 78.74 90)
@@ -8562,6 +8773,30 @@
 		(uuid "afc9bc0b-e8c6-432f-b271-8ff2fb07faf6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 232.41 68.1953 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "RF_ATT_LE2"
+		(shape input)
+		(at 116.84 100.33 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b119229d-1700-4a35-bdad-ad5e24fe7632")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 116.84 91.4787 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8647,7 +8882,7 @@
 	)
 	(global_label "VR_PA"
 		(shape input)
-		(at 151.13 39.37 270)
+		(at 151.13 39.37 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8657,7 +8892,7 @@
 		)
 		(uuid "bf244d16-3e08-408b-ae64-3677b50cad47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 151.13 48.04 90)
+			(at 142.46 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8861,6 +9096,30 @@
 			)
 		)
 	)
+	(global_label "BAND_SEL"
+		(shape input)
+		(at 78.74 48.26 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f0d28d47-6de1-4892-b215-8ffd8266fab7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 78.74 57.1113 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "I2S_DIN"
 		(shape input)
 		(at 76.2 48.26 270)
@@ -8909,53 +9168,10 @@
 			)
 		)
 	)
-	(hierarchical_label "RF_ATT_DATA"
-		(shape input)
-		(at 111.76 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2bb3705b-85db-4c38-9069-61a9b70dc0ec")
-	)
-	(hierarchical_label "RESET"
-		(shape input)
-		(at 104.14 99.06 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "67a71700-4bbb-4bd6-b032-69e10dcfdf2c")
-	)
-	(hierarchical_label "RF_ATT_LE1"
-		(shape input)
-		(at 119.38 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a5c391ae-83d4-4bad-a44a-24d54e0d783f")
-	)
-	(hierarchical_label "RF_ATT_LE2"
-		(shape input)
-		(at 116.84 100.33 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b119229d-1700-4a35-bdad-ad5e24fe7632")
-	)
-	(hierarchical_label "RF_ATT_CLK"
+	(global_label "RF_ATT_CLK"
 		(shape input)
 		(at 114.3 100.33 90)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8963,6 +9179,154 @@
 			(justify left)
 		)
 		(uuid "fdcb64e7-2fca-4e70-92bf-2e5d0b863bdd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.3 91.4787 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 149.86 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "36f4257e-c531-4fb7-9fdf-34d6b5ce0693")
+		(property "Netclass" "high-power"
+			(at 150.114 141.732 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 149.86 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 151.13 39.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fe6e564-bf01-4399-ac9f-dda89985d576")
+		(property "Netclass" "high-power"
+			(at 151.13 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 151.13 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 58.42 166.37 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "639b16ee-601b-4dc4-b123-678dc58990a6")
+		(property "Netclass" "high-power"
+			(at 58.42 167.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 58.42 166.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+	)
+	(netclass_flag ""
+		(length 2.54)
+		(shape dot)
+		(at 147.32 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b78a69d4-b41b-4065-a1c2-cf9554bdce13")
+		(property "Netclass" "high-power"
+			(at 142.748 143.256 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Component Class" ""
+			(at 147.32 143.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8976,7 +9340,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "03cfc413-ff6a-46d9-94df-e85c53bacd5a")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR088"
 			(at 173.99 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -9037,7 +9401,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR063")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -9055,7 +9419,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "049de9a1-e384-4cec-98bb-10fd2e3ae146")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR095"
 			(at 201.93 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9116,7 +9480,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR070")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -9214,7 +9578,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "216ba8e5-d879-4306-886d-3f1177ce448e")
-		(property "Reference" "C33"
+		(property "Reference" "C46"
 			(at 190.5 54.61 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9342,7 +9706,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C33")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -9359,7 +9723,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "25ecc859-700c-4b35-9a0c-581cb1ba986f")
-		(property "Reference" "C34"
+		(property "Reference" "C47"
 			(at 189.2299 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9489,7 +9853,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C34")
+					(reference "C47")
 					(unit 1)
 				)
 			)
@@ -10094,7 +10458,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4334affc-bd5b-4cec-8dc9-ac8284a81e81")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR080"
 			(at 58.42 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -10155,7 +10519,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR054")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -10409,7 +10773,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5c62f1bb-2b70-4416-9e89-5088fe625206")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR093"
 			(at 201.93 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -10470,7 +10834,84 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR068")
+					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 120.65 62.23 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5eefbbe2-34f9-41aa-87c2-8d2b05a71224")
+		(property "Reference" "#FLG010"
+			(at 120.65 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 120.65 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 120.65 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 120.65 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 120.65 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10ed0310-2172-4d9f-8dba-4d6e446083e0")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
+					(reference "#FLG010")
 					(unit 1)
 				)
 			)
@@ -10488,7 +10929,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "60c8d367-00b2-4a64-80ff-3b6ab2784d4d")
-		(property "Reference" "C32"
+		(property "Reference" "C45"
 			(at 165.1 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10616,7 +11057,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C32")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -10634,7 +11075,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "69b192fa-665e-46bb-9506-28b8db7834c7")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR097"
 			(at 220.98 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -10695,7 +11136,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR072")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -10713,7 +11154,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6a1e1727-ebb3-42b2-a581-b0e2a9b22c00")
-		(property "Reference" "R24"
+		(property "Reference" "R29"
 			(at 237.49 62.2299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10777,7 +11218,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "R24")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -10795,7 +11236,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6f234716-4bd1-4b30-a223-90de818a7099")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR0101"
 			(at 246.38 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -10856,7 +11297,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR076")
+					(reference "#PWR0101")
 					(unit 1)
 				)
 			)
@@ -10873,7 +11314,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "721d70a3-5b4a-4d16-b3d6-601af49fef1a")
-		(property "Reference" "C36"
+		(property "Reference" "C49"
 			(at 189.3458 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11003,7 +11444,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C36")
+					(reference "C49")
 					(unit 1)
 				)
 			)
@@ -11021,7 +11462,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "745d041d-fe51-4f84-84ff-269328a6a3f9")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR087"
 			(at 173.99 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11082,7 +11523,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR062")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -11180,7 +11621,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "789525cf-9f89-4f71-b2bf-de6c077e1f4c")
-		(property "Reference" "C30"
+		(property "Reference" "C43"
 			(at 165.1 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11308,7 +11749,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C30")
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -11326,7 +11767,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7932f4a8-f43c-4b29-b6c8-e9ddd03d26f1")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR089"
 			(at 173.99 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -11387,7 +11828,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR064")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -11405,7 +11846,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7b9e7bf0-595a-4696-8cfa-d77f2f20071b")
-		(property "Reference" "C31"
+		(property "Reference" "C44"
 			(at 165.1 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11533,7 +11974,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C31")
+					(reference "C44")
 					(unit 1)
 				)
 			)
@@ -11551,7 +11992,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7dc3c822-47cd-4079-a59e-ecebe1bb9dc4")
-		(property "Reference" "C35"
+		(property "Reference" "C48"
 			(at 190.5 77.47 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11679,7 +12120,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C35")
+					(reference "C48")
 					(unit 1)
 				)
 			)
@@ -12286,7 +12727,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c70edc5-8ea0-4acb-912c-cf863f313d4a")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR090"
 			(at 187.96 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -12347,7 +12788,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR065")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -12365,7 +12806,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8ea7e8bc-98b1-453b-8c87-95f949d5ff09")
-		(property "Reference" "#PWR077"
+		(property "Reference" "#PWR0102"
 			(at 257.81 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -12426,7 +12867,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR077")
+					(reference "#PWR0102")
 					(unit 1)
 				)
 			)
@@ -12444,7 +12885,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "93335e62-cddd-447e-97ab-c43ac65bdfde")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR092"
 			(at 201.93 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -12505,7 +12946,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR067")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -12523,7 +12964,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9a9d3751-c4b3-4240-ae16-54a60ea1f240")
-		(property "Reference" "C39"
+		(property "Reference" "C52"
 			(at 224.79 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12545,7 +12986,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 220.0148 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -12587,7 +13028,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C39")
+					(reference "C52")
 					(unit 1)
 				)
 			)
@@ -12605,7 +13046,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a4323fb4-7620-4012-b8e4-745ae1129987")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR083"
 			(at 124.46 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -12666,7 +13107,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR057")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -12683,7 +13124,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a9c3af64-8dab-4c99-a2c2-75b3f168749b")
-		(property "Reference" "C38"
+		(property "Reference" "C51"
 			(at 189.3458 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12813,7 +13254,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C38")
+					(reference "C51")
 					(unit 1)
 				)
 			)
@@ -12831,7 +13272,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "aa576cf8-f3dc-4cbc-a765-7b4b39ca8fb5")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR0100"
 			(at 243.84 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -12892,7 +13333,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR075")
+					(reference "#PWR0100")
 					(unit 1)
 				)
 			)
@@ -12990,7 +13431,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "add93afa-79a6-4030-a6f2-0e688530b36e")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR084"
 			(at 138.43 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -13051,7 +13492,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR058")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -13069,7 +13510,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b5005aea-b2f9-47f5-aeae-b1502b5c856c")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR091"
 			(at 201.93 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -13130,7 +13571,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR066")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -13148,7 +13589,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ba52de43-a2bb-44c0-8de0-286fb7670e88")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR085"
 			(at 138.43 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -13209,7 +13650,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR060")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -13227,7 +13668,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bc034cac-9ca0-44ca-bcb0-6c177b0377d6")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR086"
 			(at 173.99 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -13288,7 +13729,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR061")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -13386,7 +13827,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c45dd2e0-6a1d-4a6a-ac45-c7e65f2b6ce0")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR099"
 			(at 238.76 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -13447,7 +13888,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR074")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -13544,7 +13985,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "cf025074-13be-4b66-bc37-b9a6485fcba0")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR094"
 			(at 201.93 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -13605,7 +14046,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR069")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -13623,7 +14064,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d0452098-f0ba-4d6a-af9f-a042b11d4e82")
-		(property "Reference" "U9"
+		(property "Reference" "U12"
 			(at 246.38 83.4546 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13703,7 +14144,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "U9")
+					(reference "U12")
 					(unit 1)
 				)
 			)
@@ -13721,7 +14162,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d24e1c52-3e4f-4233-a649-7e3b915e055e")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR098"
 			(at 227.33 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -13782,7 +14223,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR073")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -13800,7 +14241,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e11612e3-76a4-4d89-928f-4beacc1ae69e")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR082"
 			(at 121.92 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -13861,7 +14302,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR056")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -13879,7 +14320,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e51fed0b-c6d1-46c4-95fd-5218259fc918")
-		(property "Reference" "C29"
+		(property "Reference" "C42"
 			(at 165.1 24.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14007,7 +14448,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C29")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -14025,7 +14466,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ec236a42-5548-41fe-b07c-e2d4c20de706")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR081"
 			(at 119.38 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -14086,7 +14527,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR055")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -14103,7 +14544,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6fe317d-d8ad-435b-9c0e-30fcbbf0eacf")
-		(property "Reference" "C37"
+		(property "Reference" "C50"
 			(at 189.3458 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14233,7 +14674,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "C37")
+					(reference "C50")
 					(unit 1)
 				)
 			)
@@ -14251,7 +14692,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fa4aa30e-0e6b-471c-af1d-099395407481")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR096"
 			(at 201.93 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -14312,7 +14753,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR071")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)

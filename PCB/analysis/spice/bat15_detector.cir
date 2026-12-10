@@ -1,0 +1,22 @@
+* BAT15-03W SWR detector (Forward path) — run with: ngspice bat15_detector.cir
+* Topology matches swr-volts netlist: C22,R6,R8,D1,R10,C24
+* BAT15 diode params: Infineon BAT15-03W SPICE (typical); verify against vendor model file.
+.param Pdbm=17  ; coupled power ~ 5W - 19dB = 17 dBm
+
+Vrf 1 0 dc 0 ac 1 sin(0 {sqrt(2)*sqrt((10^(Pdbm/10)*1e-3)*50)} 150Meg)
+Rs 1 2 50
+C22 2 3 10n
+R6 3 4 33
+R8 4 0 18
+D1 4 5 BAT15
+R10 5 0 10k
+C24 5 0 10n
+
+.model BAT15 D(Is=2e-8 N=1.05 Rs=5 Cjo=0.25p M=0.3 Vj=0.3 BV=4 Ibv=10u Xti=2)
+
+.control
+  tran 0.1n 200n
+  meas tran vdc AVG v(5)
+  print vdc
+.endc
+.end

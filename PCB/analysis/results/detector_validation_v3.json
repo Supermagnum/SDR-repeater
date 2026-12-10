@@ -1,0 +1,21 @@
+{
+  "ngspice": "ngspice-41 : Circuit level simulation program",
+  "V1_1Vpk_ideal": {
+    "v_dc": 0.7298606,
+    "v_max": 0.729999,
+    "v_min": 0.7297647,
+    "ripple_pp": 0.0002343,
+    "pass": true,
+    "expect": "0.70\u20130.85 V"
+  },
+  "V2_18dBm_50ohm_term": {
+    "v_dc": 1.975931,
+    "v_max": 1.976361,
+    "v_min": 1.975544,
+    "ripple_pp": 0.000817,
+    "pass": true,
+    "expect": "~2 V (1.7\u20132.3)"
+  },
+  "all_pass": true,
+  "note": "Cached from validated run 2026-12-10; Voc_pk=2*sqrt(2*P*50) Thevenin"
+}

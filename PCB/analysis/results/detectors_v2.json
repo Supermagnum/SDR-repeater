@@ -1,0 +1,544 @@
+{
+  "ngspice": "ngspice-41 (conda-forge / Miniforge3)",
+  "bat15_model": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/spice/BAT15_03W_infineon.lib",
+  "attenuator": {
+    "R6_R8_voltage_div": 0.1782178217821782,
+    "voltage_att_db": -14.98097737358673,
+    "note": "Series 33 + shunt 18 after 50 \u03a9 source; not a matched 50 \u03a9 pad"
+  },
+  "sim_note": "Cvideo=100pF in .tran (as-drawn 10nF); mean DC into R10 independent of C to first order",
+  "sanity_vs_naive": {
+    "naive_18dBm_no_pad_Vpk_on_50ohm": 2.51,
+    "expected_peak_det_no_pad_V": "1.5\u20132.3",
+    "as_drawn_pad_voltage_att_db": -14.98097737358673,
+    "explanation": "Rev1 low DC and naive 1.5\u20132.3 V both ignore that R6/R8 form a ~15 dB voltage divider before the diode"
+  },
+  "curves": {
+    "VHF": [
+      {
+        "p_dbm": -10,
+        "p_w": 0.0001,
+        "v_dc": 7.043365e-05
+      },
+      {
+        "p_dbm": -4,
+        "p_w": 0.00039810717055349735,
+        "v_dc": 0.000317169
+      },
+      {
+        "p_dbm": 0,
+        "p_w": 0.001,
+        "v_dc": 0.0009201634
+      },
+      {
+        "p_dbm": 4,
+        "p_w": 0.0025118864315095794,
+        "v_dc": 0.003111901
+      },
+      {
+        "p_dbm": 8,
+        "p_w": 0.00630957344480193,
+        "v_dc": 0.01300939
+      },
+      {
+        "p_dbm": 12,
+        "p_w": 0.015848931924611134,
+        "v_dc": 0.05136853
+      },
+      {
+        "p_dbm": 16,
+        "p_w": 0.039810717055349734,
+        "v_dc": 0.1459803
+      },
+      {
+        "p_dbm": 18,
+        "p_w": 0.06309573444801933,
+        "v_dc": 0.2220954
+      },
+      {
+        "p_dbm": 20,
+        "p_w": 0.1,
+        "v_dc": 0.3226432
+      },
+      {
+        "p_dbm": 22,
+        "p_w": 0.15848931924611134,
+        "v_dc": 0.4533685
+      }
+    ],
+    "UHF": [
+      {
+        "p_dbm": -10,
+        "p_w": 0.0001,
+        "v_dc": 7.109794e-05
+      },
+      {
+        "p_dbm": -4,
+        "p_w": 0.00039810717055349735,
+        "v_dc": 0.0003126057
+      },
+      {
+        "p_dbm": 0,
+        "p_w": 0.001,
+        "v_dc": 0.0009102695
+      },
+      {
+        "p_dbm": 4,
+        "p_w": 0.0025118864315095794,
+        "v_dc": 0.00312002
+      },
+      {
+        "p_dbm": 8,
+        "p_w": 0.00630957344480193,
+        "v_dc": 0.0131186
+      },
+      {
+        "p_dbm": 12,
+        "p_w": 0.015848931924611134,
+        "v_dc": 0.05207099
+      },
+      {
+        "p_dbm": 16,
+        "p_w": 0.039810717055349734,
+        "v_dc": 0.1477643
+      },
+      {
+        "p_dbm": 18,
+        "p_w": 0.06309573444801933,
+        "v_dc": 0.2244502
+      },
+      {
+        "p_dbm": 20,
+        "p_w": 0.1,
+        "v_dc": 0.3249225
+      },
+      {
+        "p_dbm": 22,
+        "p_w": 0.15848931924611134,
+        "v_dc": 0.4552718
+      }
+    ]
+  },
+  "table": {
+    "VHF": {
+      "5W": {
+        "Normal": {
+          "P_fwd_det_dBm_min": 17.783221632507882,
+          "P_fwd_det_dBm_max": 17.811064949806735,
+          "P_rev_det_dBm_min": -6.195768393038328,
+          "P_rev_det_dBm_max": -0.9243939067396987,
+          "V_fwd_min": 0.21384534644025033,
+          "V_fwd_max": 0.21490499488051729,
+          "V_rev_min": 0.00022687338617079174,
+          "V_rev_max": 0.0007808123127104599,
+          "pga_fwd": {
+            "fsr_v": 0.256,
+            "code": 27507
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 100
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.256
+        },
+        "Warning": {
+          "P_fwd_det_dBm_min": 17.746060472931685,
+          "P_fwd_det_dBm_max": 17.84794973578662,
+          "P_rev_det_dBm_min": 7.372374481405103,
+          "P_rev_det_dBm_max": 8.773515575371963,
+          "V_fwd_min": 0.21243108375162123,
+          "V_fwd_max": 0.2163087394671861,
+          "V_rev_min": 0.011456410833396928,
+          "V_rev_max": 0.02042723806196842,
+          "pga_fwd": {
+            "fsr_v": 0.256,
+            "code": 27687
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 2615
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.256
+        },
+        "Halt": {
+          "P_fwd_det_dBm_min": 17.72032321066478,
+          "P_fwd_det_dBm_max": 17.87331228998022,
+          "P_rev_det_dBm_min": 11.153137044108405,
+          "P_rev_det_dBm_max": 12.085178299448991,
+          "V_fwd_min": 0.2114515866060354,
+          "V_fwd_max": 0.2172739761415367,
+          "V_rev_min": 0.04324729632853512,
+          "V_rev_max": 0.053383247419114765,
+          "pga_fwd": {
+            "fsr_v": 0.256,
+            "code": 27810
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 6833
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.256
+        },
+        "Open": {
+          "P_fwd_det_dBm_min": 17.64280658248135,
+          "P_fwd_det_dBm_max": 17.948808447160246,
+          "P_rev_det_dBm_min": 17.416271579461817,
+          "P_rev_det_dBm_max": 17.88195894107696,
+          "V_fwd_min": 0.20850149365311305,
+          "V_fwd_max": 0.22014717491822344,
+          "V_rev_min": 0.1998801264489471,
+          "V_rev_max": 0.21760304649798345,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 14089
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 13926
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Short": {
+          "P_fwd_det_dBm_min": 17.64280658248135,
+          "P_fwd_det_dBm_max": 17.948808447160246,
+          "P_rev_det_dBm_min": 17.416271579461817,
+          "P_rev_det_dBm_max": 17.88195894107696,
+          "V_fwd_min": 0.20850149365311305,
+          "V_fwd_max": 0.22014717491822344,
+          "V_rev_min": 0.1998801264489471,
+          "V_rev_max": 0.21760304649798345,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 14089
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 13926
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        }
+      },
+      "6W": {
+        "Normal": {
+          "P_fwd_det_dBm_min": 18.575034092984133,
+          "P_fwd_det_dBm_max": 18.602877410282986,
+          "P_rev_det_dBm_min": -5.403955932562077,
+          "P_rev_det_dBm_max": -0.1325814462634476,
+          "V_fwd_min": 0.251004606487275,
+          "V_fwd_max": 0.2524043986368258,
+          "V_rev_min": 0.00025943474026578656,
+          "V_rev_max": 0.0009001769325898102,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16153
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 115
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Warning": {
+          "P_fwd_det_dBm_min": 18.537872933407936,
+          "P_fwd_det_dBm_max": 18.63976219626287,
+          "P_rev_det_dBm_min": 8.16418694188135,
+          "P_rev_det_dBm_max": 9.565328035848214,
+          "V_fwd_min": 0.24913637006685724,
+          "V_fwd_max": 0.2542587406786998,
+          "V_rev_min": 0.014583907472449647,
+          "V_rev_max": 0.028020549318256666,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16272
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 3587
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Halt": {
+          "P_fwd_det_dBm_min": 18.51213567114103,
+          "P_fwd_det_dBm_max": 18.66512475045647,
+          "P_rev_det_dBm_min": 11.944949504584649,
+          "P_rev_det_dBm_max": 12.876990759925238,
+          "V_fwd_min": 0.2478424575173771,
+          "V_fwd_max": 0.2555338151919736,
+          "V_rev_min": 0.0508406075848233,
+          "V_rev_max": 0.07211194201754298,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16354
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 9230
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Open": {
+          "P_fwd_det_dBm_min": 18.434619042957596,
+          "P_fwd_det_dBm_max": 18.740620907636497,
+          "P_rev_det_dBm_min": 18.20808403993806,
+          "P_rev_det_dBm_max": 18.67377140155321,
+          "V_fwd_min": 0.2439453943037459,
+          "V_fwd_max": 0.25932930144842653,
+          "V_rev_min": 0.23255659621544209,
+          "V_rev_max": 0.25596851606454596,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16597
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 16381
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Short": {
+          "P_fwd_det_dBm_min": 18.434619042957596,
+          "P_fwd_det_dBm_max": 18.740620907636497,
+          "P_rev_det_dBm_min": 18.20808403993806,
+          "P_rev_det_dBm_max": 18.67377140155321,
+          "V_fwd_min": 0.2439453943037459,
+          "V_fwd_max": 0.25932930144842653,
+          "V_rev_min": 0.23255659621544209,
+          "V_rev_max": 0.25596851606454596,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16597
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 16381
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        }
+      }
+    },
+    "UHF": {
+      "5W": {
+        "Normal": {
+          "P_fwd_det_dBm_min": 18.186475290072117,
+          "P_fwd_det_dBm_max": 18.31585786020747,
+          "P_rev_det_dBm_min": -17.55026405304548,
+          "P_rev_det_dBm_max": 3.772513527181257,
+          "V_fwd_min": 0.23381800064335637,
+          "V_fwd_max": 0.24031768284406144,
+          "V_rev_min": 7.109794e-05,
+          "V_rev_max": 0.0029943479132363863,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 15380
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 383
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Warning": {
+          "P_fwd_det_dBm_min": 18.01140316677057,
+          "P_fwd_det_dBm_max": 18.484966130850754,
+          "P_rev_det_dBm_min": 5.003166990796991,
+          "P_rev_det_dBm_max": 10.72728624417018,
+          "V_fwd_min": 0.22502305119636137,
+          "V_fwd_max": 0.2488130312943381,
+          "V_rev_min": 0.005627581352710746,
+          "V_rev_max": 0.03967717935613802,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 15924
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 5079
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Halt": {
+          "P_fwd_det_dBm_min": 17.888500793923196,
+          "P_fwd_det_dBm_max": 18.59977649055397,
+          "P_rev_det_dBm_min": 9.788853668465237,
+          "P_rev_det_dBm_max": 13.526861832055655,
+          "V_fwd_min": 0.2201749915163574,
+          "V_fwd_max": 0.25458066174594285,
+          "V_rev_min": 0.03053863143674715,
+          "V_rev_max": 0.08859860565551742,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 16293
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 11340
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Open": {
+          "P_fwd_det_dBm_min": 17.509793203973476,
+          "P_fwd_det_dBm_max": 18.934727349567005,
+          "P_rev_det_dBm_min": 16.90410594544005,
+          "P_rev_det_dBm_max": 18.75209089760193,
+          "V_fwd_min": 0.20565422533029482,
+          "V_fwd_max": 0.2714073033419505,
+          "V_rev_min": 0.1824303890607106,
+          "V_rev_max": 0.26223235114556526,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 17370
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 16782
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Short": {
+          "P_fwd_det_dBm_min": 17.509793203973476,
+          "P_fwd_det_dBm_max": 18.934727349567005,
+          "P_rev_det_dBm_min": 16.90410594544005,
+          "P_rev_det_dBm_max": 18.75209089760193,
+          "V_fwd_min": 0.20565422533029482,
+          "V_fwd_max": 0.2714073033419505,
+          "V_rev_min": 0.1824303890607106,
+          "V_rev_max": 0.26223235114556526,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 17370
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 16782
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        }
+      },
+      "6W": {
+        "Normal": {
+          "P_fwd_det_dBm_min": 18.97828775054836,
+          "P_fwd_det_dBm_max": 19.107670320683713,
+          "P_rev_det_dBm_min": -16.758451592569237,
+          "P_rev_det_dBm_max": 4.564325987657504,
+          "V_fwd_min": 0.27359561017971007,
+          "V_fwd_max": 0.2800952923804151,
+          "V_rev_min": 7.109794e-05,
+          "V_rev_max": 0.004530634633418142,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 17926
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 580
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Warning": {
+          "P_fwd_det_dBm_min": 18.803215627246818,
+          "P_fwd_det_dBm_max": 19.276778591327002,
+          "P_rev_det_dBm_min": 5.794979451273239,
+          "P_rev_det_dBm_max": 11.519098704646431,
+          "V_fwd_min": 0.26480066073271524,
+          "V_fwd_max": 0.28859064083069197,
+          "V_rev_min": 0.007606831410477894,
+          "V_rev_max": 0.04738792629797065,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 18469
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 6065
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Halt": {
+          "P_fwd_det_dBm_min": 18.680313254399444,
+          "P_fwd_det_dBm_max": 19.391588951030215,
+          "P_rev_det_dBm_min": 10.580666128941484,
+          "P_rev_det_dBm_max": 14.318674292531902,
+          "V_fwd_min": 0.2586265186949986,
+          "V_fwd_max": 0.2943582712822965,
+          "V_rev_min": 0.03824937837857974,
+          "V_rev_max": 0.1075413944660715,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 18838
+          },
+          "pga_rev": {
+            "fsr_v": 0.256,
+            "code": 13765
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Open": {
+          "P_fwd_det_dBm_min": 18.301605664449724,
+          "P_fwd_det_dBm_max": 19.726539810043253,
+          "P_rev_det_dBm_min": 17.695918405916295,
+          "P_rev_det_dBm_max": 19.543903358078175,
+          "V_fwd_min": 0.239601707400146,
+          "V_fwd_max": 0.31118491287830435,
+          "V_rev_min": 0.21279081464212818,
+          "V_rev_max": 0.30200996068191893,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 19915
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 19328
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        },
+        "Short": {
+          "P_fwd_det_dBm_min": 18.301605664449724,
+          "P_fwd_det_dBm_max": 19.726539810043253,
+          "P_rev_det_dBm_min": 17.695918405916295,
+          "P_rev_det_dBm_max": 19.543903358078175,
+          "V_fwd_min": 0.239601707400146,
+          "V_fwd_max": 0.31118491287830435,
+          "V_rev_min": 0.21279081464212818,
+          "V_rev_max": 0.30200996068191893,
+          "pga_fwd": {
+            "fsr_v": 0.512,
+            "code": 19915
+          },
+          "pga_rev": {
+            "fsr_v": 0.512,
+            "code": 19328
+          },
+          "abs_max_ok": true,
+          "recommended_pga_fsr": 0.512
+        }
+      }
+    }
+  },
+  "header": "/mnt/2e9a1e9f-2097-408c-ab9a-a01b32f11d28/github-projects/SDR-repeater/PCB/analysis/results/swr_thresholds_v2.h",
+  "ads1118_vdd": 3.3,
+  "abs_max": [
+    -0.3,
+    3.5999999999999996
+  ],
+  "recommended_pga": 1.024,
+  "recommended_pga_note": "Worst-case DC\u22480.311 V (6 W open, UHF); FSR 1.024 V leaves headroom vs ADS1118 abs max 3.6 V. Rev1 expected ~2 V without accounting for R6/R8 pad."
+}

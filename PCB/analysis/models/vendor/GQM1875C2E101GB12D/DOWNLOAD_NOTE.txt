@@ -1,0 +1,2 @@
+Murata GQM1875C2E101GB12D: export Touchstone from SimSurfing (no unattended public URL).
+Datasheet: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GQM1875C2E101GB12-01A-EN_PDF_CERAMICCAPACITORSMD

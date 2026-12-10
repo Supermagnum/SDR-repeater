@@ -5,7 +5,7 @@
 	(uuid "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460")
 	(paper "A2")
 	(lib_symbols)
-	(text "Busconnector and power conditioning"
+	(text "SDR repeater — hierarchical sheet index"
 		(exclude_from_sim no)
 		(at 122.174 16.256 0)
 		(effects
@@ -194,6 +194,52 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
+					(page "1")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 370.84 247.65)
+		(size 158.75 124.46)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d")
+		(property "Sheetname" "RF power amp VHF"
+			(at 370.84 246.9384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "RF-power-vhf.kicad_sch"
+			(at 370.84 372.6946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
 					(page "2")
 				)
 			)
@@ -339,7 +385,7 @@
 	)
 	(sheet_instances
 		(path "/"
-			(page "1")
+			(page "9")
 		)
 	)
 	(embedded_fonts no)

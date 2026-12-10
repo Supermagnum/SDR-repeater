@@ -1,11 +1,11 @@
 # SDR Repeater — RF Module and RFIC Specification
 
 **Document:** Module RF Hardware Design Specification  
-**Revision:** 0.4.3  
+**Revision:** 0.4.4  
 **Date:** December 2026  
-**Relates to:** SDR Multiband Repeater System Design v1.9.1  
+**Relates to:** SDR Multiband Repeater System Design v1.9.2  
 
-**Status:** This document records **design ideas and a target architecture** — not committed tapeout data, BOMs, or shipping hardware. **No fabrication is planned in this phase** (Section 11). The binding RFIC requirements are in [spec/rf-frontend.md](../spec/rf-frontend.md); the limits behind them in [spec/derived-limits.md](../spec/derived-limits.md); the design status in [HANDOFF.md](HANDOFF.md). Where this document and those files disagree, those files win.
+**Status:** This document records **design ideas and a target architecture** — not committed tapeout data or shipping hardware. **No fabrication is planned in this phase** (Section 11). The open RFIC (Heimdall / HT13G-M) is **not in production**; chip work: [https://github.com/Supermagnum/heimdall](https://github.com/Supermagnum/heimdall). Module Digi-Key BOM notes the same: [bom.md](bom.md#heimdall-x1-u11-on-rfic-sheet). The binding RFIC requirements are in [spec/rf-frontend.md](../spec/rf-frontend.md); the limits behind them in [spec/derived-limits.md](../spec/derived-limits.md); the design status in [HANDOFF.md](HANDOFF.md). Where this document and those files disagree, those files win.
 
 **Change summary (r0.3 → r0.4):** HT13G-M is now **one band-switched chain** (130–175 MHz and 400–480 MHz) on an **SX1255-compatible pin-out**, so the same chip is a drop-in for the LinHT. TX output is **−5 dBm** (was 0 dBm) into a GRF5604 driver. The RFIC reset is **active-high with an on-chip power-on reset**; the backplane keeps `RFIC_RESET_N` and the module inverts it. **DC-offset and IQ-imbalance correction moved to the host.** Reference 32 or 36 MHz. **Attenuators are the default RX front end**; the external LNA is optional. A same-band repeater needs **separate RX and TX RFICs**. Backplane pin c5 (`ANT_SW`) is now **VHF/UHF band-path select**. The host side of the backplane is the ECP5 interface card in the Milk-V Megrez (host as secondary platform). The MPW submission plan is replaced by "no fabrication in this phase". HT13G-S (23 cm) is deferred and not updated.
 
@@ -14,6 +14,8 @@
 **Change (r0.4.1 → r0.4.2):** Interface open items closed: `ref_36` strap on pin 11, hardware PTT gate on DIO3 (backplane c2), IRQ on DIO1 (backplane c1), LinHT I2S format confirmed. A same-band repeater is **one duplex module** with two RFICs. Five slots, A–E. VHF harmonic filter for full 130–175 MHz in [docs/rf-switches-and-filters.md](rf-switches-and-filters.md).
 
 **Change (r0.4.2 → r0.4.3):** Section 9.5 pin table rewritten from connector **J2** (DIN 41612 Type C). On-module PE4312 attenuators U6/U7 use `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1` / `RF_ATT_LE2` on b24–b27. Unconnected pins b28–b32 and c11–c18 are reserved for future modules. Power: a3=`+5V`, a4=`+3V3`, a5=`+1V8`, a6=`+3V3`.
+
+**Change (r0.4.3 → r0.4.4):** Module schematic **Design C** (dual GRF5604, PE42820 at 50 Ω) on branch `design-c-dual-pa` — [schematic-change-log.md](schematic-change-log.md), [pa-match-and-parts.md](pa-match-and-parts.md), [bom.md](bom.md). Filter/EMC simulation report [rf-filter-emc-analysis.md](rf-filter-emc-analysis.md); results under [PCB/analysis/results/](../PCB/analysis/results/). Heimdall X1 called out as not in production ([heimdall](https://github.com/Supermagnum/heimdall)).
 
 **Earlier change (r0.2 → r0.3):** PA output power updated to 5 W standard / 20 W maximum across all bands. PA candidate parts, harmonic filter component ratings, +12 V PA rail current budget, duty cycle firmware limit, and risk register updated accordingly.
 

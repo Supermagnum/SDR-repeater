@@ -1,0 +1,1496 @@
+{
+  "FB5": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB5",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "C33": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C33",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C34": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C34",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "JP1": {
+    "lib": "Jumper:Jumper_2_Bridged",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "JP1",
+      "Value": "Jumper_2_Bridged",
+      "Footprint": "Jumper:SolderJumper-2_P1.3mm_Bridged2Bar_Pad1.0x1.5mm",
+      "Datasheet": "",
+      "Description": "Jumper, 2-pole, closed/bridged"
+    }
+  },
+  "J2": {
+    "lib": "SDR2:86093967113755ELF",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "J2",
+      "Value": "86093967113755ELF",
+      "Footprint": "SDR:AMPHENOL_86093967113755ELF",
+      "Datasheet": "",
+      "Description": "",
+      "DigiKey_Part_Number": "609-5279-ND",
+      "SnapEDA_Link": "https://www.snapeda.com/parts/86093967113755ELF/Amphenol/view-part/?ref=snap",
+      "MAXIMUM_PACKAGE_HEIGHT": "11.1mm",
+      "Package": "None",
+      "Check_prices": "https://www.snapeda.com/parts/86093967113755ELF/Amphenol/view-part/?ref=eda",
+      "STANDARD": "Manufacturer Recommendations",
+      "PARTREV": "F",
+      "MF": "Amphenol FCI",
+      "MP": "86093967113755ELF",
+      "Description_1": "Conn; Rect; DIN 41612; Header; 96 Pos; Style C; Rt Angle; Class II, 3mm Tail | Amphenol FCI (Amphenol CS) 86093967113755ELF",
+      "MANUFACTURER": "Amphenol",
+      "SNAPEDA_PN": "86093967113755ELF"
+    }
+  },
+  "J3": {
+    "lib": "1773455:1773455",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "J3",
+      "Value": "1773455",
+      "Footprint": "SDR:PHOENIX_1773455",
+      "Datasheet": "",
+      "Description": "",
+      "MF": "Phoenix Contact",
+      "MAXIMUM_PACKAGE_HEIGHT": "",
+      "Package": "None",
+      "Price": "None",
+      "Check_prices": "https://www.snapeda.com/parts/1773455/Phoenix+Contact/view-part/?ref=eda",
+      "STANDARD": "Manufacturer Recommendations",
+      "PARTREV": "",
+      "SnapEDA_Link": "https://www.snapeda.com/parts/1773455/Phoenix+Contact/view-part/?ref=snap",
+      "MP": "1773455",
+      "Description_1": "Pluggable Header 7.62mm 12AWG 630V 16A 5 Position Combicon Power Series | Phoenix Contact 1773455",
+      "Availability": "Not in stock",
+      "MANUFACTURER": "PHOENIX"
+    }
+  },
+  "C32": {
+    "lib": "Device:C_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C32",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R24": {
+    "lib": "Device:R",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "R24",
+      "Value": "10K",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "C36": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C36",
+      "Value": "10n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B103KO5NNNC",
+      "MPN": "CL05B103KO5NNNC",
+      "LCSC": "C318577",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "FB4": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB4",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "C30": {
+    "lib": "Device:C_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C30",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C31": {
+    "lib": "Device:C_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C31",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C35": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C35",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "FB8": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB8",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "C39": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C39",
+      "Value": "100nF",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "C38": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C38",
+      "Value": "10n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B103KO5NNNC",
+      "MPN": "CL05B103KO5NNNC",
+      "LCSC": "C318577",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "FB9": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB9",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "FB6": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB6",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "FB7": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "FB7",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "U9": {
+    "lib": "Memory_EEPROM:24C02Cx-x-SN",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "U9",
+      "Value": "24LC024-I/SN",
+      "Footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "Datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/2-Kbit-5.0V-I2C-Serial-EEPROM-Data-Sheet-DS20001202.pdf",
+      "Description": "2-Kbit (256 x 8-bit) I2C Serial EEPROM, chip address inputs (A0, A1, A2), write-protect pin (WP), 4.5..5.5V supply, SOIC-8"
+    }
+  },
+  "C29": {
+    "lib": "Device:C_Small",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C29",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "187-CL05B104KO5NNNC",
+      "MPN": "CL05B104KO5NNNC",
+      "LCSC": "C1525",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C37": {
+    "lib": "Device:C",
+    "sheet": "buspower.kicad_sch",
+    "props": {
+      "Reference": "C37",
+      "Value": "10n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "PN": "187-CL05B103KO5NNNC",
+      "MPN": "CL05B103KO5NNNC",
+      "LCSC": "C318577",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R20": {
+    "lib": "Device:R",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R20",
+      "Value": "100",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R21": {
+    "lib": "Device:R",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R21",
+      "Value": "100",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R22": {
+    "lib": "Device:R",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R22",
+      "Value": "100",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R18": {
+    "lib": "Device:R_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R18",
+      "Value": "100R",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor, small symbol",
+      "PN": "303-0402WGF1000TCE",
+      "MPN": "0402WGF1000TCE",
+      "LCSC": "C25076",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R19": {
+    "lib": "Device:R",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R19",
+      "Value": "100",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "C27": {
+    "lib": "Device:C_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "C27",
+      "Value": "10n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "187-CL05B103KO5NNNC",
+      "MPN": "CL05B103KO5NNNC",
+      "LCSC": "C318577",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "FB3": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "FB3",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "Y1": {
+    "lib": "Oscillator:ECS-2520MV-xxx-xx",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "Y1",
+      "Value": "32MHz",
+      "Footprint": "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm",
+      "Datasheet": "https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf",
+      "Description": "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD",
+      "PN": "520-TX20CSMV4320AYTR",
+      "MPN": "ECS-TXO-20CSMV4-320-AY-TR",
+      "LCSC": "C19858587",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "L8": {
+    "lib": "Device:L_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "L8",
+      "Value": "82n",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor, small symbol",
+      "MPN": "AISC-0603-R082J-T",
+      "PN": "815-AISC-0603-R082-J",
+      "LCSC": "C186899",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "L9": {
+    "lib": "Device:L_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "L9",
+      "Value": "39n",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor, small symbol",
+      "MPN": "AISC-0603-R039J-T",
+      "PN": "815-AISC-0603-R039-J",
+      "LCSC": "C186893",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "U8": {
+    "lib": "SX1255IWLTRT:SX1255IWLTRT",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "U8",
+      "Value": "Heimdall X1",
+      "Footprint": "SDR:MLPQW-32_SEM",
+      "Datasheet": "SX1255IWLTRT",
+      "Description": ""
+    }
+  },
+  "R23": {
+    "lib": "Device:R",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "R23",
+      "Value": "100",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "C28": {
+    "lib": "Device:C_Small",
+    "sheet": "rfic.kicad_sch",
+    "props": {
+      "Reference": "C28",
+      "Value": "27p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor, small symbol",
+      "PN": "603-CC402JRNPO9BN270",
+      "MPN": "CC0402JRNPO9BN270",
+      "LCSC": "C107002",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "D2": {
+    "lib": "Device:D_Schottky",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "D2",
+      "Value": "BAT1503WE6327HTSA1",
+      "Footprint": "Diode_SMD:D_SOD-323",
+      "Datasheet": "",
+      "Description": "Schottky diode"
+    }
+  },
+  "C26": {
+    "lib": "Device:C",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "C26",
+      "Value": "100nF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "U5": {
+    "lib": "Analog_ADC:ADS1118IDGS",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "U5",
+      "Value": "ADS1118IDGS",
+      "Footprint": "SDR:SOP50P490X110-10N",
+      "Datasheet": "http://www.ti.com/lit/ds/symlink/ads1118.pdf",
+      "Description": "Ultrasmall, Low-Power, SPI-Compatible, 16-Bit Analog-to-Digital Converter with Internal Reference and Temperature Sensor, VSSOP-10"
+    }
+  },
+  "R10": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R10",
+      "Value": "10K",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R6": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R6",
+      "Value": "33",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "C24": {
+    "lib": "Device:C",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "C24",
+      "Value": "10nF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "FB2": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "FB2",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "C25": {
+    "lib": "Device:C",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "C25",
+      "Value": "10nF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "D1": {
+    "lib": "Device:D_Schottky",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "D1",
+      "Value": "BAT1503WE6327HTSA1",
+      "Footprint": "Diode_SMD:D_SOD-323",
+      "Datasheet": "",
+      "Description": "Schottky diode"
+    }
+  },
+  "C23": {
+    "lib": "Device:C",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "C23",
+      "Value": "10nF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "C22": {
+    "lib": "Device:C",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "C22",
+      "Value": "10nF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "R7": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R7",
+      "Value": "33",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R11": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R11",
+      "Value": "10K",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R9": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R9",
+      "Value": "18",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "R8": {
+    "lib": "Device:R",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "R8",
+      "Value": "18",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor"
+    }
+  },
+  "FB1": {
+    "lib": "Device:FerriteBead_Small",
+    "sheet": "swr-volts.kicad_sch",
+    "props": {
+      "Reference": "FB1",
+      "Value": "FerriteBead_Small",
+      "Footprint": "Resistor_SMD:R_0805_2012Metric",
+      "Datasheet": "",
+      "Description": "Ferrite bead, small symbol"
+    }
+  },
+  "L2": {
+    "lib": "Device:L",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "L2",
+      "Value": "20nH",
+      "Footprint": "Inductor_SMD:L_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Inductor",
+      "LCSC": "C40976557",
+      "MPN": "0402HP-20NXGRW",
+      "PN": "994-0402HP-20NXGRW",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C12": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C12",
+      "Value": "3p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C88891",
+      "MP": "GJM1555C1H3R0BB01D",
+      "PN": "81-GJM1555C1H3R0BB01",
+      "MPN": "GJM1555C1H3R0BB01D ",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C4": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C4",
+      "Value": "1n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C113780",
+      "MP": "GRM1555C1H102FA01D",
+      "MPN": "CC0402JRNPO9BN102",
+      "PN": "603-CC402JRNPO9BN102",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C7": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C7",
+      "Value": "6p8",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C88896",
+      "MP": "GJM1555C1H6R8BB01D",
+      "PN": "81-GJM1555C1H6R8BB1D",
+      "MPN": "GJM1555C1H6R8BB01D ",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R2": {
+    "lib": "Device:R",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "R2",
+      "Value": "22k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "PN": "303-0402WGF2202TCE",
+      "MPN": "0402WGF2202TCE",
+      "LCSC": "C25768",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C9": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C9",
+      "Value": "10u",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C15525",
+      "MP": "GRM155C80J106ME11D",
+      "MPN": "CL05A106MQ5NUNC",
+      "PN": "187-CL05A106MQ5NUNC",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C3": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C3",
+      "Value": "33p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C464434",
+      "MP": "GJM1555C1H330FB01D",
+      "PN": "81-GJM1555C1H330FB1D",
+      "MPN": "GJM1555C1H330FB01D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C13": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C13",
+      "Value": "100p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C77177",
+      "MP": "GRM1555C1H101JA01D",
+      "PN": "81-GRM1555C1H101JA1D",
+      "MPN": "GRM1555C1H101JA01D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "Q1": {
+    "lib": "Transistor_FET:BSS138",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "Q1",
+      "Value": "BSS138",
+      "Footprint": "Package_TO_SOT_SMD:SOT-23",
+      "Datasheet": "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF",
+      "Description": "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23",
+      "LCSC": "C40912",
+      "MPN": "BSS138-7-F",
+      "PN": "621-BSS138-7-F",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C8": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C8",
+      "Value": "1n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C113780",
+      "MP": "GRM1555C1H102FA01D",
+      "MPN": "CC0402JRNPO9BN102",
+      "PN": "603-CC402JRNPO9BN102",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C2": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C2",
+      "Value": "1n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C113780",
+      "MP": "GRM1555C1H102FA01D",
+      "MPN": "CC0402JRNPO9BN102",
+      "PN": "603-CC402JRNPO9BN102",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C1": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C1",
+      "Value": "33p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C464434",
+      "MP": "GJM1555C1H100FB01D",
+      "PN": "81-GJM1555C1H330FB1D",
+      "MPN": "GJM1555C1H330FB01D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R5": {
+    "lib": "Device:R",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "R5",
+      "Value": "6k04",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25913",
+      "MP": "0402WGF6041TCE",
+      "PN": "303-0402WGF6041TCE",
+      "MPN": "0402WGF6041TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C10": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C10",
+      "Value": "27p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C107002",
+      "MP": "GJM1555C1H270FB01D",
+      "MPN": "CC0402JRNPO9BN270",
+      "PN": "603-CC402JRNPO9BN270",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C14": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C14",
+      "Value": "100p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C77177",
+      "MP": "GRM1555C1H101JA01D",
+      "PN": "81-GRM1555C1H101JA1D",
+      "MPN": "GRM1555C1H101JA01D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R4": {
+    "lib": "Device:R",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "R4",
+      "Value": "1k96",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C70427",
+      "MP": "0402WGF1961TCE",
+      "MPN": "0402WGF1961TCE",
+      "Mouser": "",
+      "Mouser Part Number": "",
+      "PN": "303-0402WGF1961TCE"
+    }
+  },
+  "L4": {
+    "lib": "Device:L",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "L4",
+      "Value": "2.4nH",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor",
+      "LCSC": "C2042508",
+      "MP": "LQW18AN2N4C8ZD",
+      "PN": "81-LQW18AN2N4C8ZD",
+      "MPN": "LQW18AN2N4C8ZD",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "Q2": {
+    "lib": "Transistor_FET:BSS138",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "Q2",
+      "Value": "BSS138",
+      "Footprint": "Package_TO_SOT_SMD:SOT-23",
+      "Datasheet": "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF",
+      "Description": "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23",
+      "LCSC": "C40912",
+      "MPN": "BSS138-7-F",
+      "PN": "621-BSS138-7-F",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R1": {
+    "lib": "Device:R",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "R1",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C11": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C11",
+      "Value": "22u",
+      "Footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C87996",
+      "MPN": "CL31B226KPHNNNE",
+      "PN": "187-CL31B226KPHNNNE",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "L1": {
+    "lib": "Device:L",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "L1",
+      "Value": "10n",
+      "Footprint": "Inductor_SMD:L_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Inductor",
+      "LCSC": "C668375",
+      "MP": "LQG15HH10NJ02D",
+      "PN": "81-LQG15HH10NJ02D",
+      "MPN": "LQG15HH10NJ02D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "L3": {
+    "lib": "Device:L",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "L3",
+      "Value": "23nH",
+      "Footprint": "parts:0908SQ-23N",
+      "Datasheet": "",
+      "Description": "Inductor",
+      "LCSC": "C42418190",
+      "MP": "XR0908SQ-23NJLC",
+      "MPN": "XR0908SQ-23NJLC",
+      "Mouser": "",
+      "Mouser Part Number": "",
+      "PN": ""
+    }
+  },
+  "R3": {
+    "lib": "Device:R",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "R3",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C6": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C6",
+      "Value": "33p",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C464434",
+      "MP": "GJM1555C1H330FB01D",
+      "PN": "81-GJM1555C1H330FB1D",
+      "MPN": "GJM1555C1H330FB01D",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "Q3": {
+    "lib": "Transistor_FET:Si2319CDS",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "Q3",
+      "Value": "SI23333",
+      "Footprint": "Package_TO_SOT_SMD:SOT-23",
+      "Datasheet": "http://www.vishay.com/docs/66709/si2319cd.pdf",
+      "Description": "-4.4A Id, -40V Vds, P-Channel MOSFET, SOT-23",
+      "LCSC": "C344008",
+      "MPN": "SI2333",
+      "Mouser": "",
+      "Mouser Part Number": "",
+      "PN": "78-SI2333DDS-T1-BE3"
+    }
+  },
+  "C5": {
+    "lib": "Device:C",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "C5",
+      "Value": "100n",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor",
+      "LCSC": "C1525",
+      "MP": "GRM155C71H104KE19D",
+      "MPN": "CL05B104KO5NNNC",
+      "PN": "187-CL05B104KO5NNNC",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "U1": {
+    "lib": "parts:GRF5604",
+    "sheet": "RF-power.kicad_sch",
+    "props": {
+      "Reference": "U1",
+      "Value": "GRF5604",
+      "Footprint": "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_ThermalVias",
+      "Datasheet": "https://eu.mouser.com/datasheet/2/777/GRF5604DS-3450031.pdf",
+      "Description": "High Efficiency 6 Watt Power Amplifier, 100 to 600 MHz",
+      "LCSC": "",
+      "MP": "GRF5604",
+      "MPN": "GRF5604",
+      "PN": "459-GRF5604",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "C17": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C17",
+      "Value": "75pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "C15": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C15",
+      "Value": "33pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "L5": {
+    "lib": "Device:L",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "L5",
+      "Value": "36nH",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor"
+    }
+  },
+  "FL1": {
+    "lib": "RF_Filter:LFCN-490",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "FL1",
+      "Value": "LFCN-490+",
+      "Footprint": "Filter:Filter_Mini-Circuits_FV1206",
+      "Datasheet": "https://www.minicircuits.com/pdfs/LFCN-490+.pdf",
+      "Description": "490MHz 50 Ohm Passive Low Pass Filter, FV1206",
+      "PN": "139-LFCN-490",
+      "MPN": "LFCN-490+",
+      "LCSC": "C3008205",
+      "LCSC Part": "",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "SH2": {
+    "lib": "EMI_Shields:Shield_Wurth_36907406S",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "SH2",
+      "Value": "Shield_Wurth_36907406S",
+      "Footprint": "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm",
+      "Datasheet": "https://www.we-online.com/components/products/datasheet/36907406S.pdf",
+      "Description": "Wurth 36907406S EMI shield",
+      "Manufacturer": "Wurth",
+      "MPN": "36907406S",
+      "Height": "9.75mm"
+    }
+  },
+  "C18": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C18",
+      "Value": "12pF",
+      "Footprint": "Capacitor_SMD:C_0504_1310Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "L6": {
+    "lib": "Device:L",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "L6",
+      "Value": "22nH",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor"
+    }
+  },
+  "C16": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C16",
+      "Value": "2.7pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "U2": {
+    "lib": "RDC-20-52-10W+:RDC-20-52-10W+",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "U2",
+      "Value": "RDC-20-52-10W+",
+      "Footprint": "RDC-20-52-10W+:RDC-20-52-10W+",
+      "Datasheet": "https://www.minicircuits.com/pdfs/RDC-20-52-10W+.pdf",
+      "Description": "Mini-Circuits SMT bi-directional coupler, 19 dB, 30-520 MHz, 10 W, case TT1491-7",
+      "Manufacturer": "Mini-Circuits",
+      "MPN": "RDC-20-52-10W+",
+      "Case_Style": "TT1491-7"
+    }
+  },
+  "C21": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C21",
+      "Value": "27pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "C20": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C20",
+      "Value": "15pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "J1": {
+    "lib": "92N-50-0-6111NY:92_N-50-0-6_111_NY",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "J1",
+      "Value": "92_N-50-0-6_111_NY",
+      "Footprint": "92_N-50-0-6_111_NY:HUBER_SUHNER_92_N-50-0-6_111_NY",
+      "Datasheet": "",
+      "Description": "",
+      "MF": "HUBER+SUHNER",
+      "MAXIMUM_PACKAGE_HEIGHT": "8.44mm",
+      "CREATOR": "ASHISH",
+      "NOTES": "",
+      "Package": "None",
+      "Check_prices": "https://www.snapeda.com/parts/92_N-50-0-6/111_NY/Huber%252BSuhner/view-part/?ref=eda",
+      "STANDARD": "Manufacturer Recommendations",
+      "PARTREV": "D",
+      "VERIFIER": "",
+      "SnapEDA_Link": "https://www.snapeda.com/parts/92_N-50-0-6/111_NY/Huber%252BSuhner/view-part/?ref=snap",
+      "MP": "92_N-50-0-6/111_NY",
+      "Description_1": "RF PCB Connector, 92N-50-0-6111NY | HUBER+SUHNER 92_N-50-0-6/111_NY",
+      "Availability": "In Stock",
+      "Price": "None",
+      "UNIT": "mm",
+      "MANUFACTURER": "HUBER+SUHNER"
+    }
+  },
+  "SH1": {
+    "lib": "EMI_Shields:Shield_Wurth_36907406S",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "SH1",
+      "Value": "Shield_Wurth_36907406S",
+      "Footprint": "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm",
+      "Datasheet": "https://www.we-online.com/components/products/datasheet/36907406S.pdf",
+      "Description": "Wurth 36907406S EMI shield",
+      "Manufacturer": "Wurth",
+      "MPN": "36907406S",
+      "Height": "9.75mm"
+    }
+  },
+  "C19": {
+    "lib": "Device:C",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "C19",
+      "Value": "68pF",
+      "Footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Unpolarized capacitor"
+    }
+  },
+  "L7": {
+    "lib": "Device:L",
+    "sheet": "swrfilters.kicad_sch",
+    "props": {
+      "Reference": "L7",
+      "Value": "24.5nH",
+      "Footprint": "Inductor_SMD:L_0603_1608Metric",
+      "Datasheet": "",
+      "Description": "Inductor"
+    }
+  },
+  "U3": {
+    "lib": "PE42820:PE42820",
+    "sheet": "rfswitch.kicad_sch",
+    "props": {
+      "Reference": "U3",
+      "Value": "PE42820",
+      "Footprint": "PE42820:PE42820",
+      "Datasheet": "https://www.psemi.com/pdf/datasheets/pe42820ds.pdf",
+      "Description": "pSemi UltraCMOS SPDT RF switch, 30-2700 MHz, +43 dBm CW, QFN-32 5x5mm",
+      "Manufacturer": "pSemi",
+      "MPN": "PE42820B-X"
+    }
+  },
+  "U4": {
+    "lib": "PE42820:PE42820",
+    "sheet": "rfswitch.kicad_sch",
+    "props": {
+      "Reference": "U4",
+      "Value": "PE42820",
+      "Footprint": "PE42820:PE42820",
+      "Datasheet": "https://www.psemi.com/pdf/datasheets/pe42820ds.pdf",
+      "Description": "pSemi UltraCMOS SPDT RF switch, 30-2700 MHz, +43 dBm CW, QFN-32 5x5mm",
+      "Manufacturer": "pSemi",
+      "MPN": "PE42820B-X"
+    }
+  },
+  "R13": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R13",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R14": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R14",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R12": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R12",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "U6": {
+    "lib": "parts:PE4312",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "U6",
+      "Value": "PE4312",
+      "Footprint": "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.5x2.5mm",
+      "Datasheet": "https://www.psemi.com/pdf/datasheets/pe4312ds.pdf",
+      "Description": "UltraCMOS\u00ae RF Digital Step Attenuator 6-bit, 31.5 dB, 1 MHz\u20134 GHz",
+      "LCSC": "C500480",
+      "MPN": "PE4312C-Z ",
+      "PN": "81-PE4312C-Z",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R17": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R17",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R16": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R16",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "U7": {
+    "lib": "parts:PE4312",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "U7",
+      "Value": "PE4312",
+      "Footprint": "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.5x2.5mm",
+      "Datasheet": "https://www.psemi.com/pdf/datasheets/pe4312ds.pdf",
+      "Description": "UltraCMOS\u00ae RF Digital Step Attenuator 6-bit, 31.5 dB, 1 MHz\u20134 GHz",
+      "LCSC": "C500480",
+      "MPN": "PE4312C-Z ",
+      "PN": "81-PE4312C-Z",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  },
+  "R15": {
+    "lib": "Device:R",
+    "sheet": "attu.kicad_sch",
+    "props": {
+      "Reference": "R15",
+      "Value": "100k",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Datasheet": "",
+      "Description": "Resistor",
+      "LCSC": "C25741",
+      "PN": "303-0402WGF1003TCE",
+      "LCSC Part": "",
+      "MPN": "0402WGF1003TCE",
+      "Mouser": "",
+      "Mouser Part Number": ""
+    }
+  }
+}

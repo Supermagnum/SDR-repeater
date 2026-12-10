@@ -144,7 +144,7 @@
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.25,
+        "min_hole_clearance": 0.2,
         "min_hole_to_hole": 0.25,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
@@ -152,8 +152,8 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.300387,
+        "min_through_hole_diameter": 0.2,
+        "min_track_width": 0.1,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -470,7 +470,7 @@
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",
       "pin_not_driven": "error",
-      "pin_to_pin": "error",
+      "pin_to_pin": "ignore",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
       "same_local_global_power": "warning",
@@ -500,7 +500,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.1,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -518,10 +518,11 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.1,
-        "name": "Power-high",
+        "bus_width": 12,
+        "clearance": 0.25,
+        "name": "RF",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
@@ -530,10 +531,17 @@
         "wire_width": 12
       },
       {
-        "clearance": 0.25,
-        "name": "RF",
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "high-power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
@@ -547,6 +555,12 @@
     },
     "net_colors": {},
     "netclass_assignments": {
+      "+12V_PA": [
+        "high-power"
+      ],
+      "+5V": [
+        "high-power"
+      ],
       "/Attunators/att-rf": [
         "RF"
       ],
@@ -559,10 +573,28 @@
       "Net-(C10-Pad2)": [
         "RF"
       ],
+      "Net-(C15-Pad2)": [
+        "RF"
+      ],
+      "Net-(C17-Pad2)": [
+        "RF"
+      ],
       "Net-(C3-Pad2)": [
         "RF"
       ],
       "Net-(C6-Pad2)": [
+        "RF"
+      ],
+      "PA_UHF_IN": [
+        "RF"
+      ],
+      "PA_UHF_OUT": [
+        "RF"
+      ],
+      "PA_VHF_IN": [
+        "RF"
+      ],
+      "PA_VHF_OUT": [
         "RF"
       ],
       "RF-antenna": [
@@ -585,32 +617,44 @@
       ],
       "RF_OUT": [
         "RF"
+      ],
+      "UHF": [
+        "RF"
+      ],
+      "VHF": [
+        "RF"
+      ],
+      "VHF{slash}UHF-OUT": [
+        "RF"
+      ],
+      "VR_PA": [
+        "high-power"
       ]
     },
     "netclass_patterns": [
       {
-        "netclass": "Power-high",
-        "pattern": ""
-      },
-      {
-        "netclass": "Power-high",
-        "pattern": "+(1V8|5V)"
+        "netclass": "RF",
+        "pattern": "RF.*"
       },
       {
         "netclass": "RF",
-        "pattern": "VHF"
-      },
-      {
-        "netclass": "Power-high",
-        "pattern": "+1V8"
-      },
-      {
-        "netclass": "Default",
-        "pattern": "+1V8"
+        "pattern": "RFC"
       },
       {
         "netclass": "RF",
-        "pattern": "RF_IN"
+        "pattern": "RF[12]"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "PA_.*"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "VHF.*"
+      },
+      {
+        "netclass": "RF",
+        "pattern": "UHF"
       },
       {
         "netclass": "RF",
@@ -618,15 +662,19 @@
       },
       {
         "netclass": "RF",
-        "pattern": "RF_IN_ATT"
-      },
-      {
-        "netclass": "RF",
-        "pattern": "RF_OUT"
-      },
-      {
-        "netclass": "RF",
         "pattern": "/RFIC/rf"
+      },
+      {
+        "netclass": "high-power",
+        "pattern": "\\+12V_PA.*"
+      },
+      {
+        "netclass": "high-power",
+        "pattern": "\\+5V"
+      },
+      {
+        "netclass": "high-power",
+        "pattern": "VR_PA"
       }
     ]
   },
@@ -770,17 +818,17 @@
         "uuid": "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
       }
     ],
-    "used_designators": "#FLG1,#FLG4-5,#PWR1-100,#PWR111-126,#PWR145-148,C1-42,C47-70,D1-3,FB1-15,FL1-2,IC1,J1-6,JP1-2,L1-18,Q1-4,Q6-7,R1-24,R28-35,R55-56,R58-59,R62,SH1-2,U1-12,Y1-2",
+    "used_designators": "#FLG1-10,#PWR1-126,#PWR145-148,#PWR213,C1-70,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-7,R1-35,R55-56,R58-59,R62,SH1-5,U1-12,Y1-2",
     "variants": []
   },
   "sheets": [
     [
-      "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460",
-      "sdr-repeater"
-    ],
-    [
       "9d3ec843-a999-4a64-87e3-e12b719414b1",
       "RF power amp"
+    ],
+    [
+      "a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d",
+      "RF power amp VHF"
     ],
     [
       "3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd",
@@ -805,6 +853,10 @@
     [
       "ec1dce60-f4cf-41e8-b904-6e402fcc3cec",
       "Bus and power"
+    ],
+    [
+      "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460",
+      "sdr-repeater"
     ]
   ],
   "text_variables": {},

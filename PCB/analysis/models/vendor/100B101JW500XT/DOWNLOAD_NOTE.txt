@@ -1,0 +1,2 @@
+ATC/Kyocera 100B101JW500XT: request S-parameters from vendor product page.
+Datasheet: https://datasheets.kyocera-avx.com/100B.pdf

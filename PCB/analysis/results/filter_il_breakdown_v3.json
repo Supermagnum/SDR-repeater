@@ -1,0 +1,40 @@
+{
+  "breakdown": {
+    "filter_IL_max_dB": 1.4707019715128353,
+    "filter_IL_mean_dB": 0.961077134422803,
+    "filter_RL_min_dB": 14.30329324106413,
+    "mismatch_loss_at_RLmin_dB": 0.16430251591612569,
+    "mismatch_loss_mean_dB": 0.07975430996718853,
+    "dissipation_mean_dB": 0.8813228244556145,
+    "dissipation_max_dB": 1.3654575140805219,
+    "U3_IL_dB": 0.3,
+    "U4_IL_dB": 0.3,
+    "U2_mainline_IL_dB": 0.25,
+    "TX_chain_IL_estimate_mean_dB": 1.811077134422803,
+    "note_RL": "RL min 14.3 dB is essentially independent of assumed Q in rev2 \u2192 tune values, not only Q",
+    "hiQ_check_IL_max": 0.19511695355566902,
+    "hiQ_check_RL_min": 13.796165296841647
+  },
+  "retune_proposal": {
+    "status": "best_RL_below_20_needs_topology_or_wider_search",
+    "IL_max_dB": 0.6700780348287387,
+    "IL_mean_dB": 0.5071489427148643,
+    "RL_min_dB": 18.482603352954893,
+    "as_drawn_RL_min_dB": 14.30329324106413,
+    "values_readable": {
+      "C15": "24.00 pF",
+      "C16": "2.70 pF",
+      "C17": "36.00 pF",
+      "C18": "12.00 pF",
+      "C19": "33.00 pF",
+      "C20": "15.00 pF",
+      "C21": "18.00 pF",
+      "L5": "36.00 nH",
+      "L6": "22.00 nH",
+      "L7": "24.50 nH"
+    },
+    "pad_C_estimate_pF": 0.2,
+    "meets_RL20": false,
+    "note": "Proposal only. Elliptic with present section count may not reach RL\u226520 across full 130\u2013175 without L/trap retune or extra matching."
+  }
+}
