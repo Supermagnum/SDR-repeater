@@ -75,7 +75,7 @@ This design’s **default UHF use** is the amateur **70 cm** repeater band. The 
 - **Primary target in this project:** amateur **2 m** and **70 cm** voice and digital repeaters (and linked networks), as in the main [README](../README.md).
 - **Same hardware ranges** can support other narrowband voice/data modes in VHF/UHF land mobile or PMR446-style operation if the software, filters, power, and **licence** match the service.
 - Modes the software stack is aimed at (FM, M17, DMR, and related digital voice) are listed in the README software sections; the RF module only provides the tunable front end and PA in these two bands.
-- **23 cm** (~1.2 GHz) is a separate, deferred module and is outside these two ranges.
+- **23 cm** (~1.2 GHz) is a separate module and is outside these two ranges. Open RFIC (HT13G-S) is deferred; interim commercial transceiver is **AD9363** ([RF-modules.md](RF-modules.md) §6).
 
 ---
 

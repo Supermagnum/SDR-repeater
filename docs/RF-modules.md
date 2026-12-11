@@ -7,7 +7,7 @@
 
 **Status:** This document records **design ideas and a target architecture** — not committed tapeout data or shipping hardware. **No fabrication is planned in this phase** (Section 11). The open RFIC (Heimdall / HT13G-M) is **not in production**; chip work: [https://github.com/Supermagnum/heimdall](https://github.com/Supermagnum/heimdall). Module Digi-Key BOM notes the same: [bom.md](bom.md#heimdall-x1-u11-on-rfic-sheet). The binding RFIC requirements are in [spec/rf-frontend.md](../spec/rf-frontend.md); the limits behind them in [spec/derived-limits.md](../spec/derived-limits.md); the design status in [HANDOFF.md](HANDOFF.md). Where this document and those files disagree, those files win.
 
-**Change summary (r0.3 → r0.4):** HT13G-M is now **one band-switched chain** (130–175 MHz and 400–480 MHz) on an **SX1255-compatible pin-out**, so the same chip is a drop-in for the LinHT. TX output is **−5 dBm** (was 0 dBm) into a GRF5604 driver. The RFIC reset is **active-high with an on-chip power-on reset**; the backplane keeps `RFIC_RESET_N` and the module inverts it. **DC-offset and IQ-imbalance correction moved to the host.** Reference 32 or 36 MHz. **Attenuators are the default RX front end**; the external LNA is optional. A same-band repeater needs **separate RX and TX RFICs**. Backplane pin c5 (`ANT_SW`) is now **VHF/UHF band-path select**. The host side of the backplane is the ECP5 interface card in the Milk-V Megrez (host as secondary platform). The MPW submission plan is replaced by "no fabrication in this phase". HT13G-S (23 cm) is deferred and not updated.
+**Change summary (r0.3 → r0.4):** HT13G-M is now **one band-switched chain** (130–175 MHz and 400–480 MHz) on an **SX1255-compatible pin-out**, so the same chip is a drop-in for the LinHT. TX output is **−5 dBm** (was 0 dBm) into a GRF5604 driver. The RFIC reset is **active-high with an on-chip power-on reset**; the backplane keeps `RFIC_RESET_N` and the module inverts it. **DC-offset and IQ-imbalance correction moved to the host.** Reference 32 or 36 MHz. **Attenuators are the default RX front end**; the external LNA is optional. A same-band repeater needs **separate RX and TX RFICs**. Backplane pin c5 (`ANT_SW`) is now **VHF/UHF band-path select**. The host side of the backplane is the ECP5 interface card in the Milk-V Megrez (host as secondary platform). The MPW submission plan is replaced by "no fabrication in this phase". HT13G-S (23 cm open RFIC) remains deferred; the 23 cm module uses Analog Devices **AD9363** as an **interim commercial** transceiver until an HT13G-family part covers 23 cm (Section 6).
 
 **Change (r0.4 → r0.4.1):** T/R switch corrected — the SKY13351 (about 1 W) is replaced by the PE42820 (5 W variant) and a PIN-diode switch (20 W variant). Filter-part limits added. Parts survey for 5 W, 20 W and 100 W in [rf-switches-and-filters.md](rf-switches-and-filters.md).
 
@@ -32,7 +32,7 @@
 3. [Fabrication Process: IHP SG13G2](#3-fabrication-process-ihp-sg13g2)
 4. [RFIC Family Overview](#4-rfic-family-overview)
 5. [HT13G-M RFIC — 2 m / 70 cm Module](#5-ht13g-m-rfic--2-m--70-cm-module)
-6. [HT13G-S RFIC — 23 cm Module](#6-ht13g-s-rfic--23-cm-module)
+6. [23 cm Module — AD9363 interim and HT13G-S](#6-23-cm-module--ad9363-interim-and-ht13g-s)
 7. [RF Signal Chain — Per Module](#7-rf-signal-chain--per-module)
 8. [Module PCB Architecture](#8-module-pcb-architecture)
 9. [Backplane Interface](#9-backplane-interface)
@@ -51,7 +51,7 @@ Example default install:
 
 - Slot A — 2 metre: 144–146 MHz, 500 kHz IQ bandwidth, 5 W TX standard / 20 W TX maximum
 - Slot B — 70 cm: 432–438 MHz, 500 kHz IQ bandwidth, 5 W TX standard / 20 W TX maximum
-- Slot C — 23 cm: 1240–1258 MHz, 500 kHz IQ bandwidth, 5 W TX standard / 20 W TX maximum (or a second 70 cm link module)
+- Slot C — 23 cm: 1240–1258 MHz, 500 kHz IQ bandwidth, 5 W TX standard / 20 W TX maximum (interim RFIC **AD9363**; HT13G-S deferred — or a second 70 cm link module)
 - Slots D and E — spare or expansion
 
 Each module is a self-contained PCB that plugs into a DIN 41612 Eurocard connector slot on the backplane. It carries its own RFIC, RF front end, power amplifier, band-pass filter, T/R switch (or duplexer ports, Section 7.1), variable attenuators, SWR bridge, and optionally an external LNA. IQ data is transported digitally over the backplane data bus. The default antenna interface is front-panel **RP-SMA**; optional **Type-N** jacks are preferred where panel space and the site coax plan allow (see [Section 9.6](#96-antenna-connector-options-rp-sma-or-type-n)).
@@ -129,9 +129,9 @@ The following table summarises the commodity chip gap:
 
 No commodity part in this survey covers the full 130 MHz–1300 MHz range with ≥500 kHz IQ bandwidth, sub-5 dB noise figure, full-duplex per band, and an I2S digital baseband interface compatible with Linux — **without** paying for unused MIMO channels and wideband research features.
 
-A custom RFIC is the only clean path for the goals stated here.
+A custom RFIC is the only clean long-term path for the goals stated here. For **23 cm only**, the module still needs a working transceiver before HT13G-S exists: that fill-in is the smaller commercial **AD9363** (Section 6.1) — interim and commercial, not the open long-term choice.
 
-The approach taken — **one RFIC design for 2 m and 70 cm (HT13G-M) and a separate one for 23 cm (HT13G-S)** — avoids the power and complexity penalties of a wideband transceiver covering all three bands simultaneously. A module uses HT13G-M for one band, or for both bands with a band-path switch (Section 7.3).
+The approach taken — **one RFIC design for 2 m and 70 cm (HT13G-M) and a separate open RFIC for 23 cm (HT13G-S), with AD9363 as the interim 23 cm transceiver** — avoids paying wideband-MIMO complexity on VHF/UHF while still allowing a 23 cm slot before the open L-band die is ready. A module uses HT13G-M for one band, or for both bands with a band-path switch (Section 7.3).
 
 ---
 
@@ -185,13 +185,14 @@ Designs targeting SG13CMOS5L should be maintained as a separate PDK variant (`$P
 | RFIC | Coverage | Used in | Status |
 |------|----------|---------|--------|
 | **HT13G-M** | 130–175 MHz (VHF) **and** 400–480 MHz (UHF) — **one band-switched chain** | 2 m, 70 cm and dual-band repeater modules; LinHT handheld (SX1255 drop-in) | Digital back end signed off (Phase 1); analogue part specified, not yet designed |
-| **HT13G-S** | 1200–1300 MHz (L-band / 23 cm) — single chain | 23 cm module | Deferred |
+| **AD9363** (Analog Devices) | 325 MHz–3.8 GHz (module uses **1240–1300 MHz**) | **23 cm module only** — interim commercial transceiver | **Interim / commercial** — not the long-term open RFIC; see Section 6.1 |
+| **HT13G-S** | 1200–1300 MHz (L-band / 23 cm) — single chain | 23 cm module (open RFIC goal) | Deferred until an HT13G-M variant covers 23 cm |
 
 Up to r0.3 the HT13G-M was a dual-chain chip: two LNAs, two PLLs, two I2S ports and two PTT inputs, with one chain powered down on each module. It is now a **single chain**: one LNA input, one quadrature mixer, one VCO at 3.12–4.20 GHz divided by 8 (UHF) or 24 (VHF), one Σ-Δ ADC and one Σ-Δ DAC. The band is chosen by register (`band_sel`). The same die serves 2 m, 70 cm, VHF/UHF land mobile and PMR446, and — because it keeps the **Semtech SX1255 pin-out and SPI frame** — the LinHT handheld.
 
 The full requirements are in [spec/rf-frontend.md](../spec/rf-frontend.md); the limits they come from (Norwegian duplex offsets: 600 kHz on 2 m, 2 MHz on 70 cm) are in [spec/derived-limits.md](../spec/derived-limits.md); the design status and sign-off numbers are in [HANDOFF.md](HANDOFF.md). Section 5 summarises them.
 
-The HT13G-S is a separate single-chain design for 23 cm (Section 6), deferred until VHF/UHF is done.
+The **23 cm** slot uses the commercial **AD9363** for now (Section 6.1). **HT13G-S** remains the deferred open single-chain design for 23 cm (Section 6.2), to be pursued when an HT13G-M-family variant covers that band.
 
 ---
 
@@ -311,15 +312,48 @@ The digital I/O runs at the chip supply (2.7–3.6 V), as on the SX1255; there i
 2. ~~Backplane PTT (c2) and RFIC_IRQ_N (c1)~~ — c2 → DIO3 as a hardware PTT gate (off by default), c1 ← DIO1 as IRQ (decided 2026-10-19). Small RTL change, together with the other Option P pin-map changes.
 3. ~~I2S format on the LinHT~~ — confirmed from the LinHT Yocto layer (`meta-linht-hardware`, `sbc-mcm-imx93.dtsi`): `format = "i2s"`, `bitclock-master` and `frame-master` = the SX1255 on both the RX and the TX link; SAI1 uses TX_BCLK, TX_SYNC, TXD0 and RXD0. That is the chip's default (Philips I2S, RFIC master).
 
-## 6. HT13G-S RFIC — 23 cm Module
+## 6. 23 cm Module — AD9363 interim and HT13G-S
 
-> **Deferred — not updated since r0.3.** When work on 23 cm starts, HT13G-S takes over the HT13G-M decisions: active-high reset with on-chip power-on reset, DC-offset and IQ correction on the host, 32 or 36 MHz reference, −5 dBm TX output, no fabrication in the development phase. The numbers below are the r0.3 ideas.
+The 23 cm band (1240–1258 MHz amateur; RFIC target 1200–1300 MHz) needs a separate transceiver from HT13G-M. Until an **HT13G-M-family variant that covers 23 cm** exists, the 23 cm module uses a **commercial interim** part: Analog Devices **AD9363**. That choice is explicitly **interim and commercial**, not the long-term open RFIC. The long-term open design remains **HT13G-S** (Section 6.2), deferred.
 
-The 23 cm band (1240–1258 MHz) requires a separate RFIC. At 1.24 GHz the circuit topology changes compared to sub-500 MHz design — microstrip matching networks become practical and transmission line effects must be accounted for in layout. The SiGe HBT process remains entirely appropriate; fT of 300 GHz gives > 200× frequency headroom.
+As of **2026-12-11**, no open-source transceiver chip covering 23 cm was found on GitHub. The nearest project, [yrrapt/amsat_txrx_ic](https://github.com/yrrapt/amsat_txrx_ic) (SKY130), targets 2.4/5/10 GHz, has only building blocks taped out, and was last updated in 2021.
 
-### 6.1 Architecture
+### 6.1 Interim commercial transceiver: Analog Devices AD9363
 
-Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer, PLL/VCO, Σ-Δ ADC, Σ-Δ DAC, and IQ modulator. A single I2S port carries the IQ stream.
+**Status:** interim commercial fill-in for the 23 cm module only. Replace with HT13G-S (or an HT13G-M variant that covers 23 cm) when that open silicon exists. Do not treat AD9363 as the architecture end state.
+
+Facts from the ADI datasheet / product page:
+
+| Item | AD9363 |
+|------|--------|
+| Function | **2×2** RF transceiver with integrated **12-bit** ADCs and DACs |
+| Tuning range | **325 MHz–3.8 GHz** (covers **1240–1300 MHz**) |
+| Channel bandwidth | **<200 kHz to 20 MHz** |
+| Duplex | **TDD and FDD** |
+| Digital interface | **JESD207** CMOS/LVDS; configured over **SPI** |
+| Package | **144-ball CSP_BGA**, **10 × 10 mm** |
+| Temperature | **−40 to +85 °C** |
+| Power | **<1.5 W** |
+| Price | about **$80** at **1k** (ADI price list) |
+| Software | Open Linux **IIO** driver; supported in GNU Radio (**PlutoSDR** family) |
+
+**Not compatible with SX1255 / Heimdall X1 / HT13G-M:**
+
+- **Not** pin-compatible with the SX1255 or Heimdall X1.
+- **Not** interface-compatible with the VHF/UHF modules’ **I2S** IQ path.
+- IQ goes to the **module FPGA** over the AD9363 digital interface (JESD207 CMOS/LVDS), then to the backplane host path as designed for that module — not as a drop-in on the HT13G-M I2S wiring.
+
+Module implications (interim only): separate PCB and FPGA glue for AD9363; Linux IIO / PlutoSDR-family software stack for bring-up; still front-panel RF, PA, filters, and attenuators as for other band modules where the RF chain allows.
+
+### 6.2 Long-term open RFIC: HT13G-S (deferred)
+
+> **Deferred — not updated since r0.3.** When work on the open 23 cm RFIC resumes, HT13G-S takes over the HT13G-M decisions: active-high reset with on-chip power-on reset, DC-offset and IQ correction on the host, 32 or 36 MHz reference, −5 dBm TX output, no fabrication in the development phase. The numbers below are the r0.3 ideas. Until then, ship/bring-up plans for 23 cm use **AD9363** (Section 6.1).
+
+At 1.24 GHz the open-RFIC circuit topology changes compared to sub-500 MHz design — microstrip matching networks become practical and transmission line effects must be accounted for in layout. The SiGe HBT process remains entirely appropriate; fT of 300 GHz gives > 200× frequency headroom.
+
+#### 6.2.1 Architecture
+
+Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer, PLL/VCO, Σ-Δ ADC, Σ-Δ DAC, and IQ modulator. A single I2S port carries the IQ stream (same family interface as HT13G-M — **not** the interim AD9363 path).
 
 ```
                     ┌──────────────────────────────────────────────────┐
@@ -336,7 +370,7 @@ Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer,
                     └──────────────────────────────────────────────────┘
 ```
 
-### 6.2 Receive Path Specifications
+#### 6.2.2 Receive Path Specifications
 
 | Parameter | 23 cm Chain | Notes |
 |-----------|-------------|-------|
@@ -357,7 +391,7 @@ Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer,
 | RSSI | 8-bit, ±2 dB, SPI-readable | |
 | AGC | Programmable threshold + step; manual SPI override | |
 
-### 6.3 Transmit Path Specifications
+#### 6.2.3 Transmit Path Specifications
 
 | Parameter | 23 cm Chain | Notes |
 |-----------|-------------|-------|
@@ -368,7 +402,7 @@ Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer,
 | Harmonic suppression | > 25 dBc on-chip | PCB BPF brings to > 60 dBc |
 | TX/RX isolation | > 40 dB | On-chip switch + external T/R switch |
 
-### 6.4 PLL / Frequency Synthesis
+#### 6.2.4 PLL / Frequency Synthesis
 
 | Parameter | Value |
 |-----------|-------|
@@ -383,11 +417,11 @@ Single-chain, single-band. Zero-IF direct conversion with on-chip LNA, IQ mixer,
 
 > **Note on VCO design at 1.24 GHz:** At this frequency the on-chip VCO inductor can be integrated as a bondwire-style element or a spiral inductor with adequate Q in the thick top metal layer (2–3 µm) of the SG13G2 Al BEOL. Phase noise is more challenging at L-band than at VHF/UHF. The target of < −100 dBc/Hz at 10 kHz offset is achievable with a high-Q LC tank; the SG13G2 Cu-BEOL option (SG13G2Cu) may be preferred for this design if the thick Cu layers provide sufficient inductor Q.
 
-### 6.5 Digital Interface
+#### 6.2.5 Digital Interface
 
-To follow HT13G-M (Section 5.5) for SPI, I2S and reset when the design is resumed.
+To follow HT13G-M (Section 5.5) for SPI, I2S and reset when the open design is resumed. This is **not** the AD9363 JESD207 path in Section 6.1.
 
-### 6.6 Power
+#### 6.2.6 Power
 
 | Rail | Voltage | RX current | TX current |
 |------|---------|------------|------------|
@@ -396,7 +430,7 @@ To follow HT13G-M (Section 5.5) for SPI, I2S and reset when the design is resume
 | VDD_IO | 1.8 V or 3.3 V selectable | 4 mA | 4 mA |
 | **Total** | | **~200 mW** | **~282 mW** |
 
-### 6.7 Package
+#### 6.2.7 Package
 
 - QFN-32 or QFN-40, 5×5 mm, 0.5 mm pitch
 - EPAD; 9-via minimum
@@ -1059,7 +1093,7 @@ Status (see [HANDOFF.md](HANDOFF.md)):
 
 - HT13G-M digital back end (Phase 1): signed off on IHP SG13G2, about 0.34 mm².
 - Analogue part (Phases 2–4): requirements in [spec/rf-frontend.md](../spec/rf-frontend.md); the phase-noise simulation for the VCO is validated ([analog/pn-validation/](../analog/pn-validation/README.md)).
-- HT13G-S: deferred.
+- HT13G-S: deferred. 23 cm module interim transceiver: commercial **AD9363** (Section 6.1), until an HT13G-M variant covers 23 cm.
 
 Background kept from r0.3, for whoever makes the fabrication decision later: IHP OpenMPW community slots are 2 mm², and SG13G2 turn-around is about 8 months. Validating the receive chain on its own (LNA, mixer, ADC) before a full die is the lower-risk order. The single-chain HT13G-M removes the r0.3 "dual-chain integration" step.
 
@@ -1071,7 +1105,8 @@ Background kept from r0.3, for whoever makes the fabrication decision later: IHP
 |------|------------|------------|
 | HT13G-M LO phase noise at the duplex offset | Medium | ≤ −136 dBc/Hz at 600 kHz / 2 MHz from a 3.12–4.20 GHz VCO divided by 24 / 8; VACASK `pnoise` validated for the VCO design (thermal region; flicker region still open) |
 | DC offset in zero-IF VHF chain | Medium–High | Standard direct-conversion challenge; corrected on the host (no on-chip loop since 2026-10); host correction must track temperature and gain changes |
-| IQ imbalance at 1240 MHz (HT13G-S) | Medium–High | L-band IQ balance harder than VHF/UHF; corrected on the host, as for HT13G-M |
+| IQ imbalance at 1240 MHz (HT13G-S) | Medium–High | L-band IQ balance harder than VHF/UHF; corrected on the host, as for HT13G-M; interim AD9363 uses vendor/IIO calibration until HT13G-S |
+| AD9363 interim ≠ SX1255/I2S path | Medium | 23 cm module needs FPGA glue and IIO/PlutoSDR-family software; not a drop-in on HT13G-M I2S wiring (Section 6.1) |
 | Die area for a full HT13G-M | Open | No fabrication in this phase; digital back end 0.34 mm²; analogue area to be estimated in Phases 2–4 |
 | VHF on the LinHT | Medium | The drop-in gives UHF only on the current board; VHF needs a harmonic filter, PA match, RX match and band switch ([spec/rf-frontend.md](../spec/rf-frontend.md) §8) |
 | RFIC I/O level against the 1.8 V backplane | Low | Level translators on the module (Section 9.5 notes) |

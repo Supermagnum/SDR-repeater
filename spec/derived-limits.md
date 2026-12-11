@@ -11,7 +11,7 @@ Offset is rx − tx, i.e. repeater input minus repeater output.
 |---|---|---|---|
 | 2 m | 274 | 0 (146, mostly APRS/simplex), −600 kHz (112), +600 kHz (3), crossband (7) | **600 kHz** |
 | 70 cm | 121 | −2 MHz (104), 0 (13), +2 MHz (3) | **2 MHz** |
-| 23 cm | 2 | −6 MHz (2) | 6 MHz (deferred) |
+| 23 cm | 2 | −6 MHz (2) | 6 MHz (deferred; interim module RFIC is commercial AD9363, see `docs/RF-modules.md` §6) |
 
 The IARU 7.6 MHz 70 cm split is not used in the list.
 
