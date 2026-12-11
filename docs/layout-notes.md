@@ -864,3 +864,111 @@ GND **33**; +3V3 **28**.
 
 Scripts: `fix_sh1_ladder_stubs_v{1,2,3}.py` (+ follow-up passes).
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## TX path + stubs (from `f01f9f1`)
+
+SH4 VHF PA match was already tight around U2; L7 micro-nudged north so **all** PA-pin first hops ≤5 mm.
+PA_MATCH max first-hop **4.69 mm**.
+
+### PA_MATCH hops
+
+| Hop | mm |
+|-----|---:|
+| `U2.p9-C20.p2` | 1.89 |
+| `U2.p10-C20.p2` | 1.99 |
+| `U2.p10-L8.p1` | 2.57 |
+| `U2.p9-L8.p1` | 2.93 |
+| `U2.p9-L7.p2` | 4.23 |
+| `U2.p9-C21.p2` | 4.34 |
+| `U2.p10-C21.p2` | 4.38 |
+| `U2.p10-L7.p2` | 4.69 |
+
+Net-(U5-RFC) local dogleg + RF_OUT local; +5V/EN/AIN stubs; 11 GND vias + 18 +3V3 vias (one-per-pad, drop on short).
+Long RF_OUT / U5-RFC trunk still open (dense can/via fence).
+
+### Before → after
+
+| Type | Before (`f01f9f1`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | 0 |
+| unconnected_items | 171 | 143 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 254 | 284 |
+| track_width | 0 | 133 |
+| tracks_crossing | 0 | 7 |
+
+### Routes kept
+
+- `L7 nudge north`
+- `SH4_PA_MATCH_ok(max=4.69mm)`
+- `U5-RFC R16-R17`
+- `+5V Q6-C22`
+- `+5V FB4`
+- `Net-(U1-V_{EN2})`
+- `Net-(U2-V_{EN1})`
+- `U9-AIN1 local`
+- `GND via U5.1`
+- `GND via U5.22`
+- `GND via U7.1`
+- `GND via U7.3`
+- `GND via U7.22`
+- `GND via U7.24`
+- `GND via U6.1`
+- `GND via U8.21`
+- `GND via U8.22`
+- `GND via C28.2`
+- `GND via U8.3`
+- `+3V3 via FB5.1`
+- `+3V3 via FB5.2`
+- `+3V3 via FB7.2`
+- `+3V3 via FB7.1`
+- `+3V3 via U13.8`
+- `+3V3 via U10.6`
+- `+3V3 via C45.1`
+- `+3V3 via C55.1`
+- `+3V3 via C53.1`
+- `+3V3 via C56.1`
+- `+3V3 via C57.2`
+- `+3V3 via C54.1`
+- `+3V3 via R36.2`
+- `+3V3 via U5.16`
+- `+3V3 via R7.2`
+- `+3V3 via U6.16`
+- `+3V3 via R29.1`
+- `+3V3 via U9.8`
+- `RF_PA_ENABLE_UHF Q1-Q2`
+- `U5-RFC R16-R17 dogleg`
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 6 | `+5V` |
+| 3 | `BAND_SEL` |
+| 3 | `RF_PA_ENABLE_VHF` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `RF_OUT` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q2-D)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(Q5-D)` |
+| 2 | `Net-(Q6-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(U9-AIN2)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(Q1-D)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `Net-(U2-V_{EN2})` |
+| 2 | `Net-(D1-A)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 1 | (50 nets) |
+
+GND **24**; +3V3 **17**.
+
+Script: `PCB/sdr-repeater/scripts/fix_tx_path_stubs_v1.py`.
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
