@@ -575,3 +575,45 @@ Continuation on `layout-v1` without undoing RF1 / RF_IN / PA_UHF_IN or length ga
 
 Script: `PCB/sdr-repeater/scripts/fix_drc_cleanup_v1.py` (restore `.kicad_pro` after pcbnew save; DRC without `--refill-zones`). Can plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
 
+---
+
+## +3V3 In3 zones + GND vias (from `610033d`)
+
+Goal: pour +3V3 on In3 where loads sit (priority 10 over board-wide +5V pri 0), via each +3V3 pad into that pour (or short F.Cu track 0.3 mm if under +5V only); stitch GND islands with one via per pad (no GND tracks); keep **shorts = 0**.
+
+### Before → after
+
+| Type | Before (`610033d`) | After |
+|------|-------------------:|------:|
+| **shorting_items** | **0** | **0** |
+| unconnected_items | 212 | 202 |
+| tracks_crossing | 0 | 0 |
+| clearance | 294 | 246 |
+| solder_mask_bridge | 199 | 199 |
+| track_width | 131 | 131 |
+| silk_over_copper | 39 | 39 |
+
+Unconnected pads (approx.): **+3V3 26**, **GND 39** (was ~37 / ~40).
+
+### What landed
+
+1. **+3V3 In3 zones** (pri 10, outside RF_50 corridors): PWR_LEFT, SH3_CORE, SH3_RPACK, TOP_TEMP, TOP_ADC, R2, SH1_U6/U7/U8, R7. KiCad 10 needs `ZONE.SetNet()` (not `SetNetCode` alone). Refill before vias so through-vias land in +3V3 copper, not +5V.
+2. **+3V3 vias:** 13 kept (one-by-one place → refill → DRC; snapshot rollback on short/clearance). 24 dropped (dense neighbors / no safe site). **C45.1 skipped** — RF_IN overlaps the pad (real conflict).
+3. **GND vias:** 2 kept (C46.2, U7.12); 38 dropped — PE42820 / PA GND pads fail clearance next to RF pads; no GND tracks per brief.
+
+### Clearance / mask / track_width classification (rules unchanged)
+
+| Class | Count | Verdict |
+|-------|------:|---------|
+| clearance same-footprint pad–pad (fine pitch) | 106 | **artefact** |
+| clearance RF/coplanar or PA-match stub vs GND pad | ~58 | **design / artefact** (do not nudge RF_50) |
+| clearance other (SPI, +5V, via–track, …) | ~82 | **real** — attempted SPI_MISO / +5V-near-U1 nudges **reintroduced shorts**; reverted; left for a dedicated pass |
+| solder_mask_bridge | 199 | mostly dense QFN/J2 mask openings (**artefact** / fab margin); track–pad mask hits mixed |
+| track_width | 131 | ~52 neck-down / pad tapers (**artefact**); rest thin +5V / RF necks (**real**, widen blocked by density) |
+
+No design-rule edits.
+
+### Script / plots
+
+`PCB/sdr-repeater/scripts/fix_3v3_gnd_vias_v1.py`. Can F.Cu: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
