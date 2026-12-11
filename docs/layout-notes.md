@@ -1087,3 +1087,40 @@ GND **17**; +3V3 **13**.
 
 Script: `PCB/sdr-repeater/scripts/fix_u5rfc_stubs_v1.py`.
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## Residual cleanup (post-`530c8cd`)
+
+Keep-if-better local MST stubs on remaining open nets (skip power pours / long RF / long control). Only four nets improved without raising shorts:
+
+| Kept | Length (mm) | Notes |
+|------|------------:|-------|
+| `Net-(U11-PUP_{1})` | 6.52 | local PE4312 pull-up |
+| `Net-(U5-GND-Pad14)` | 0.50 | QFN pad14–15 bridge |
+| `Net-(U6-GND-Pad14)` | 0.50 | QFN pad14–15 bridge |
+| `Net-(U7-GND-Pad14)` | 0.50 | QFN pad14–15 bridge |
+
+A Stage 4 re-pass on `BAND_SEL` / `RF_ATT_DATA` / `SPI_MOSI` / `PA_TEMP_VHF` was **reverted** (introduced 5 shorts).
+
+### DRC snapshot
+
+| Metric | Count |
+|--------|------:|
+| `shorting_items` | **0** |
+| `courtyards_overlap` | **0** |
+| `unconnected_items` | **118** |
+| `clearance` | ~309 |
+| `track_width` | ~135 |
+| `solder_mask_bridge` | ~199 |
+
+**Not 0/0.** Remaining unconnected are mostly GND/+3V3 zone islands, `+5V` necks, long control (`SPI_*`, `PA_TEMP_*`, `RF_ATT_*`), and dense local enable/ladder nets that short when forced at class width/clearance. Layer plots refreshed: `docs/img/layout/layout_{F,In1,In2,In3,B}_Cu.svg` plus can zooms.
+
+### Stages 1–6 status (summary)
+
+| Stage | Status |
+|-------|--------|
+| 1 PA_MATCH | Done (6/6 gated) at `72f61df` |
+| 2 RF_50 | Done (15/15) — see inventory above |
+| 3 Power | Done (`+12V_PA`, `+5V` In3 zone) |
+| 4 Control | Mostly done; residual long nets above |
+| 5 Fences | Done (prior RF fences retained) |
+| 6 Final | Zones refilled; **0** courtyards / **0** shorts; **118** unconnected remain |
