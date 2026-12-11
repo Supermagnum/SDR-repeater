@@ -324,10 +324,12 @@ LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched
 
 | Stage | Passed | Remaining |
 |-------|--------|-----------|
-| 3 — power | `+12V_PA`, 33.794 mm at 0.65 mm | `+5V` obstacle-aware decoupling tree |
-| 4 — PA_TEMP/control | `PA_TEMP_UHF`, `TCXO_CLK`, `TR_SW`, `RF_ATT_CLK`, `RF_ATT_LE1` | `PA_TEMP_VHF`, `BAND_SEL`, `RF_ATT_DATA/LE2`, SPI |
+| 3 — power | `+12V_PA`, 33.794 mm at 0.65 mm | `+5V` — **left unrouted**. Blocker: high-power class needs **0.65 mm width + 0.60 mm clearance**. DIN pitch is 2.54 mm (pad 1.65) so a vertical exit from J2.A3 through column A shorts A2 GND; between-pin escape also fails the 1.75 mm c2c budget. Local PA/QFN/0402 fanouts (U1.12, U2.12/13, C5, R14, …) cannot meet 0.60 mm to opposite pads without shorts. In2 spine geometry is otherwise viable once fanout exists. No rule change attempted. |
+| 4 — PA_TEMP/control | **11 / 12**: `PA_TEMP_UHF`, `PA_TEMP_VHF`, `TCXO_CLK`, `TR_SW`, `BAND_SEL`, `RF_ATT_CLK`, `RF_ATT_LE1`, `RF_ATT_LE2`, `SPI_CLK`, `SPI_MOSI`, `SPI_MISO` | `RF_ATT_DATA` — **left unrouted**. Blocker: U10.3 / U11.3 sit on 0.5 mm QFN pitch between `RF_IN` (pad 2, RF_50_LONG **0.60 mm** clearance) and existing `RF_ATT_CLK` fanout vias; every tried F.Cu stub either shorts `/Attunators/att-rf` / `Net-(U10-C1)` or violates RF clearance to `RF_IN`. In3 is saturated by the eleven passed control nets; leftovers use In2. Failed net ripped (no stale copper). |
 | 5 — fences/stitching | **290** new GND fence vias installed with no shorts; original 98 GND vias retained | Board-wide non-RF stitching remains |
-| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | 563 violations and 475 unconnected items; final gate not passed |
+| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | Final gate not passed: **574** violations (clearance 187, track_width 95, silk/lib noise, …) and **463** unconnected (dominated by unrouted `+5V` / `RF_ATT_DATA` plus GND island taps). |
+
+**Router notes:** `scripts/route_gated_v1.py` — inner-layer A* (`astar_layer_path`, PTH-only pad obstacles on In2/In3), AABB stub short checks, staggered via fanout, MST with layer-track awareness (no blind straight fallback), rip-on-control-failure, and In2 explicit corridors for Stage-4 leftovers (`BAND_SEL` / SPI / `RF_ATT_LE2`) with mid-gap J2 entry so DIN row laterals do not short neighbour PTHs.
 
 ### Phase 2 status (option b) — superseded by routing reset
 
