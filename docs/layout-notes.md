@@ -527,3 +527,51 @@ IPC-2141 symmetric stripline approx: Z = 60/sqrt(εr) * ln(1.9*b/(0.8W+t)).
 
 Unconnected are mostly GND island / zone taps and a few control stubs — left for further cleanup without undoing the short fixes. Can plots regenerated: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
 
+---
+
+## DRC cleanup (post–`c211d26` shorts=0)
+
+Continuation on `layout-v1` without undoing RF1 / RF_IN / PA_UHF_IN or length gates.
+
+### Before → after (this pass)
+
+| Type | Before (`c211d26`) | After |
+|------|-------------------:|------:|
+| **shorting_items** | **0** | **0** |
+| unconnected_items | 212 | 212 |
+| **tracks_crossing** | **2** | **0** |
+| clearance | 242 | 294 |
+| solder_mask_bridge | 199 | 199 |
+| track_width | 129 | 131 |
+| silk_over_copper | 98 | 39 |
+| silk_overlap | 58 | 33 |
+
+### Fixed
+
+1. **tracks_crossing (2→0)** — `VHF` and `UHF` no longer cross `PA_UHF_OUT` on F.Cu.
+   - **VHF:** F.Cu stubs + vias at (123.4, 55.85) / (124.5, 50.70); In3 underpass (W=0.21) to C29; no vias on `PA_UHF_OUT`.
+   - **UHF:** vias at (131.0, 62.5) / (132.2, 55.4); In3 underpass clear of `PA_TEMP_VHF` and FL1 GND; rejoin F.Cu to FL1 approach.
+2. **silk_over_copper (98→39)** — hide ref silk on R/C/L/FB/TH; nudge U/J/SH/FL refs outward.
+
+### Gates preserved
+
+| Net | Ratio | Vias |
+|-----|------:|-----:|
+| RF1 | 1.16 | 2 |
+| RF_IN | 1.28 | 0 (still outside SH2/SH4) |
+| PA_UHF_IN | 1.29 | 3 |
+| PA_UHF_OUT / PA_VHF_OUT | — | **0** |
+
+### Irreducible / deferred residuals
+
+| Item | Why left |
+|------|----------|
+| GND unconnected (~39) | PE42820 perimeter GND pads sit 0.5 mm from RF pads; stitching / solid pour bridges create shorts. Extra GND links also re-triggered RF_IN↔SH3 / RF_IN_ATT crossings via island connectivity — deferred. |
+| +3V3 unconnected (~37) | No +3V3 pour (In3 is +5V board-wide); needs dedicated routing. |
+| clearance 294 | Mostly RF_50 0.6 mm vs GND vias/pours; nudge/delete of those vias reintroduced shorts. |
+| solder_mask_bridge 199 | Dense QFN/J2 mask openings; fab/mask-margin or pad edits. |
+| track_width 131 | RF_50 necks + unrouted/+5V thin runs; widen blocked by can density. |
+| starved_thermal 25 | U1/U2 EP vs inner thermals; F.Cu FULL + refill risks RF shorts — leave until planned pour pass. |
+
+Script: `PCB/sdr-repeater/scripts/fix_drc_cleanup_v1.py` (restore `.kicad_pro` after pcbnew save; DRC without `--refill-zones`). Can plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+

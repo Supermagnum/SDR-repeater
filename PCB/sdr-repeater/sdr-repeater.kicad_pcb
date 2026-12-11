@@ -801,7 +801,7 @@
 		(descr "SMD Solder Jumper, 1x1.5mm Pads, 0.3mm gap, bridged with 2 copper strips")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "JP1"
-			(at 0 -1.8 0)
+			(at -2.462577 0.43095 0)
 			(layer "F.SilkS")
 			(uuid "e9a58327-c27a-42ee-ab13-545c6d6b4a4e")
 			(effects
@@ -2884,6 +2884,7 @@
 		(property "Reference" "C51"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0dc58a92-3a67-4130-be81-b64339358fd4")
 			(effects
 				(font
@@ -3108,6 +3109,7 @@
 		(property "Reference" "R14"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6dd417a2-5059-44f3-8824-239b1358664d")
 			(effects
 				(font
@@ -3823,6 +3825,7 @@
 		(property "Reference" "C58"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8074c8e1-3cb2-40ae-a250-f970c036c5bb")
 			(effects
 				(font
@@ -4693,6 +4696,7 @@
 		(property "Reference" "R12"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5949c5cc-2549-451d-8c01-694cf1d6c541")
 			(effects
 				(font
@@ -5113,7 +5117,7 @@
 		(descr "pSemi PE42820 UltraCMOS SPDT RF switch, 32-lead 5x5mm QFN, datasheet land pattern")
 		(tags "pSemi PE42820 SPDT RF QFN-32")
 		(property "Reference" "U7"
-			(at 0 -3.6 0)
+			(at 1.583094 -1.934894 0)
 			(layer "F.SilkS")
 			(uuid "ae4c8650-8d0a-4b35-a496-a797fb1b491a")
 			(effects
@@ -5950,6 +5954,7 @@
 		(property "Reference" "R38"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0d1ca5ac-7f5e-40b9-b425-3bf1014e3c27")
 			(effects
 				(font
@@ -6160,7 +6165,7 @@
 		(descr "EMI/RF shield can")
 		(tags "shield can EMI RF Wurth")
 		(property "Reference" "SH1"
-			(at 0 -23.83 0)
+			(at 1.854758 -1.676268 0)
 			(layer "F.SilkS")
 			(uuid "43104060-3667-452f-83c4-b2bed5694464")
 			(effects
@@ -6602,6 +6607,7 @@
 		(property "Reference" "C33"
 			(at 0 -1.43 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b14851c2-1e05-421e-9ee1-589adde2276d")
 			(effects
 				(font
@@ -7237,6 +7243,7 @@
 		(property "Reference" "C34"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "cf5e569b-3d8d-4c3e-9dc7-fc0fccfb1946")
 			(effects
 				(font
@@ -7409,6 +7416,7 @@
 		(property "Reference" "L15"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "11397692-2877-4091-819c-50b276b3535a")
 			(effects
 				(font
@@ -8948,6 +8956,7 @@
 		(property "Reference" "C14"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "358f47f9-86e6-4699-9122-0560e5fb0b1c")
 			(effects
 				(font
@@ -9198,6 +9207,7 @@
 		(property "Reference" "C29"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "d931e60d-60d1-426e-9c37-6fd19652d06a")
 			(effects
 				(font
@@ -9913,6 +9923,7 @@
 		(property "Reference" "R25"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "464dddd7-927c-4476-944a-6d08ccc431d4")
 			(effects
 				(font
@@ -10137,6 +10148,7 @@
 		(property "Reference" "C47"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b94d028d-0be4-4b46-a80a-f2caf9c2f172")
 			(effects
 				(font
@@ -10361,6 +10373,7 @@
 		(property "Reference" "L5"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "fca22a24-5007-4faf-b5c6-3c33b6ecd2b1")
 			(effects
 				(font
@@ -11124,6 +11137,7 @@
 		(property "Reference" "R19"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "239a73a8-5114-4e17-8642-2916c586493d")
 			(effects
 				(font
@@ -12648,6 +12662,7 @@
 		(property "Reference" "FB1"
 			(at 0 -1.65 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "305ec0c7-6338-458d-9a95-9a3022c25a56")
 			(effects
 				(font
@@ -13243,6 +13258,7 @@
 		(property "Reference" "FB6"
 			(at 0 -1.65 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e328f95e-958c-4ce2-9d59-9ef31d06dfe6")
 			(effects
 				(font
@@ -13837,6 +13853,7 @@
 		(property "Reference" "C15"
 			(at 0 -1.16 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "b19c840e-5fd4-4a0e-bf2f-42a6b44c9e49")
 			(effects
 				(font
@@ -15038,6 +15055,7 @@
 		(property "Reference" "C28"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ab966e1c-d5eb-4438-9ef0-c85ea71299fe")
 			(effects
 				(font
@@ -17604,6 +17622,7 @@
 		(property "Reference" "L12"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6b999dfc-eb64-462d-a04f-20f61f53d3e1")
 			(effects
 				(font
@@ -17791,6 +17810,7 @@
 		(property "Reference" "L9"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "434d7995-dbb0-4a56-b4b7-5eefec29466c")
 			(effects
 				(font
@@ -17984,6 +18004,7 @@
 		(property "Reference" "C23"
 			(at 0 -1.68 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "dc44662c-8c0e-4f1b-b79d-2aa1f72b5af9")
 			(effects
 				(font
@@ -18380,6 +18401,7 @@
 		(property "Reference" "R13"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "6a49ecb6-0f82-4cdc-b9dc-3f696deb69d1")
 			(effects
 				(font
@@ -18552,6 +18574,7 @@
 		(property "Reference" "C17"
 			(at 0 -1.16 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "51d1d941-a9fa-474c-8dbf-3f234c35a608")
 			(effects
 				(font
@@ -19265,6 +19288,7 @@
 		(property "Reference" "R18"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "8bb58ef9-b21e-4a14-96d4-034eee8b9f59")
 			(effects
 				(font
@@ -19657,6 +19681,7 @@
 		(property "Reference" "R20"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "98adbf1a-9229-49f3-8d35-6357e49221de")
 			(effects
 				(font
@@ -20025,7 +20050,7 @@
 		(descr "Mini-Circuits GALI-6+ SOT-89 case DF782, land pattern per DF782 suggested layout / PL-019 (RF pads cleared from GND tab)")
 		(tags "GALI Mini-Circuits SOT-89 DF782 PL-019 MMIC")
 		(property "Reference" "U4"
-			(at 0 -3.8 0)
+			(at -1.399544 2.071539 0)
 			(layer "F.SilkS")
 			(uuid "a1000001-0001-4001-8001-000000000001")
 			(effects
@@ -20486,6 +20511,7 @@
 		(property "Reference" "R28"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "59895cc3-1a26-4483-906d-0862946d602a")
 			(effects
 				(font
@@ -20710,6 +20736,7 @@
 		(property "Reference" "C48"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "43e55797-d1b8-4448-a718-37a86bf2d0ea")
 			(effects
 				(font
@@ -21080,6 +21107,7 @@
 		(property "Reference" "C39"
 			(at 0 -1.68 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "42b243bd-be5a-4468-af9c-49db7de59d32")
 			(effects
 				(font
@@ -21398,6 +21426,7 @@
 		(property "Reference" "R22"
 			(at 0 -1.17 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "961f02cf-bd6c-4168-a7b1-eb5d922d2586")
 			(effects
 				(font
@@ -23068,6 +23097,7 @@
 		(property "Reference" "L14"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "bdc7a810-cff5-4546-86c2-d630357a3437")
 			(effects
 				(font
@@ -23857,7 +23887,7 @@
 		(at 101.5 100.4)
 		(tags "SX1255IWLTRT ")
 		(property "Reference" "U12"
-			(at 0 0 0)
+			(at -0.961539 2.307692 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "d7fb3754-87fb-40a0-aa8b-1d49e7e5c526")
@@ -29566,6 +29596,7 @@
 		(property "Reference" "L10"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "06aba37d-388c-44a4-b4d2-5482e1925523")
 			(effects
 				(font
@@ -32855,6 +32886,7 @@
 		(property "Reference" "FB2"
 			(at 0 -1.65 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "cf8a894e-cc31-4f7a-9e74-78744914518f")
 			(effects
 				(font
@@ -33449,6 +33481,7 @@
 		(property "Reference" "TH1"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "c0c7f97a-fa44-49d5-8867-0c7293f43d7b")
 			(effects
 				(font
@@ -35601,6 +35634,7 @@
 		(property "Reference" "TH2"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "1ee814da-999a-4e1e-a19d-6270593e6876")
 			(effects
 				(font
@@ -35812,6 +35846,7 @@
 		(property "Reference" "C27"
 			(at 0 -1.43 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "5cfc82d6-d81f-405e-b0df-8a78dccf862b")
 			(effects
 				(font
@@ -36062,6 +36097,7 @@
 		(property "Reference" "C22"
 			(at 0 -1.16 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "7741132b-076a-47e7-93eb-9d6afb0e9329")
 			(effects
 				(font
@@ -38159,6 +38195,7 @@
 		(property "Reference" "R40"
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "693f92a8-3801-4146-adb5-5a6bc19525c3")
 			(effects
 				(font
@@ -42271,6 +42308,7 @@
 		(property "Reference" "C31"
 			(at 0 -1.43 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "935fb519-2a70-41d0-9f75-b7636638487c")
 			(effects
 				(font
@@ -42443,6 +42481,7 @@
 		(property "Reference" "C60"
 			(at 0 -1.16 0)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "801f7b42-0dbf-498a-9954-12ada6860a39")
 			(effects
 				(font
@@ -42878,6 +42917,7 @@
 		(property "Reference" "C19"
 			(at 0 -1.16 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "97d1b924-1e71-48b9-b9af-2f38d046f068")
 			(effects
 				(font
@@ -47470,20 +47510,12 @@
 		(uuid "3acf0fbf-1d2b-4bb8-89fd-9a972695f428")
 	)
 	(segment
-		(start 123.4 58)
-		(end 123.4 51.225)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "VHF")
-		(uuid "417a8a83-09e2-44f6-acf9-686ba616e2e5")
-	)
-	(segment
-		(start 123.4 51.225)
+		(start 124.5 50.7)
 		(end 124.5 51.225)
-		(width 0.3)
+		(width 0.25)
 		(layer "F.Cu")
 		(net "VHF")
-		(uuid "67da43f5-d12c-4519-86e8-a9c99c08614d")
+		(uuid "7dc76695-3a44-4c1f-8e98-9bc2890e1d11")
 	)
 	(segment
 		(start 123.4 58)
@@ -47494,12 +47526,60 @@
 		(uuid "7e2df2d7-ecdb-4478-ba77-e47062e1a0e4")
 	)
 	(segment
+		(start 123.4 58)
+		(end 123.4 55.85)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "VHF")
+		(uuid "9e854f45-b4ab-4fbc-af5e-01d7f55f47b1")
+	)
+	(segment
 		(start 124.325495 58)
 		(end 122.7875 58)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "VHF")
 		(uuid "dd38956a-7781-4808-a8e9-7018ffa1af07")
+	)
+	(via
+		(at 124.5 50.7)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "VHF")
+		(uuid "51702fa2-a5a9-48f4-8f08-718ac514ca0b")
+	)
+	(via
+		(at 123.4 55.85)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "VHF")
+		(uuid "7287eb73-bd1f-4da2-bc9f-1f01b7d54c65")
+	)
+	(segment
+		(start 123.4 50.7)
+		(end 124.5 50.7)
+		(width 0.21)
+		(layer "In3.Cu")
+		(net "VHF")
+		(uuid "bd3aad76-21a3-432d-bc04-f4210b6f8cf7")
+	)
+	(segment
+		(start 123.4 55.85)
+		(end 123.4 50.7)
+		(width 0.21)
+		(layer "In3.Cu")
+		(net "VHF")
+		(uuid "f7e4a794-3a2b-41c1-a88e-e43254954d65")
+	)
+	(segment
+		(start 130.3125 59.25)
+		(end 131 59.25)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "UHF")
+		(uuid "06b3b0d0-f072-4825-a8d3-8f2aa2cb4410")
 	)
 	(segment
 		(start 134.375 55.1875)
@@ -47510,20 +47590,12 @@
 		(uuid "1934782c-9385-411e-9906-e34a3416c4dc")
 	)
 	(segment
-		(start 130.3125 59.25)
-		(end 131.726714 57.835786)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "UHF")
-		(uuid "3f0097c5-ff47-4142-bd92-679cfafe6cb5")
-	)
-	(segment
-		(start 131.726714 57.835786)
+		(start 132.199999 55.1875)
 		(end 134.375 55.1875)
 		(width 1.2)
 		(layer "F.Cu")
 		(net "UHF")
-		(uuid "61076739-1fa8-4fcf-886d-e97fd0dec7d4")
+		(uuid "462a8070-0787-4884-8833-0375ec85839d")
 	)
 	(segment
 		(start 134.375 54)
@@ -47532,6 +47604,54 @@
 		(layer "F.Cu")
 		(net "UHF")
 		(uuid "7074a05c-4756-445a-ba73-b8013a68b60f")
+	)
+	(segment
+		(start 132.199999 55.4)
+		(end 132.199999 55.1875)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "UHF")
+		(uuid "8965cb38-0e5a-4816-9184-c6911bc4ac4c")
+	)
+	(segment
+		(start 131 59.25)
+		(end 131 62.5)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "UHF")
+		(uuid "997b872a-74e7-4f8d-b98c-778f52061b14")
+	)
+	(via
+		(at 132.199999 55.4)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "UHF")
+		(uuid "552af3bd-8e8d-4099-a211-4f4d660b1631")
+	)
+	(via
+		(at 131 62.5)
+		(size 0.5)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "UHF")
+		(uuid "c5acc1ff-807a-42ff-bfce-dfc2a2987b6d")
+	)
+	(segment
+		(start 131 55.4)
+		(end 132.199999 55.4)
+		(width 0.21)
+		(layer "In3.Cu")
+		(net "UHF")
+		(uuid "6c301b3c-da05-44aa-a8d7-d9303ce66b4b")
+	)
+	(segment
+		(start 131 62.5)
+		(end 131 55.4)
+		(width 0.21)
+		(layer "In3.Cu")
+		(net "UHF")
+		(uuid "b3711600-c0f6-4f23-9756-35bce60cc55b")
 	)
 	(segment
 		(start 128.025 61.83125)
