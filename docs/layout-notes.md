@@ -333,12 +333,13 @@ LOCAL classification is per component-to-component run. In1 keepouts are generat
 | 3 — power | `+12V_PA` kept (33.794 mm @ 0.65 mm). `+5V` finished as **In3.Cu zone pour** (board polygon, connect_pads solid, clearance 0.6 mm via high-power netclass) plus F.Cu stubs/vias: **U1 = 4**, **U2 = 4**, **other loads = 18**, **≥26 vias**; J2.A3 tied with a 0.25 mm In3 neck west of DIN column A → south apron → east to x=46 (past TR_SW/CLK) → FB4 via (0.65/0.6 cannot fit the 2.54 mm DIN pitch). **0** `+5V` shorts / unconnected after refill. Residual clearance hits are QFN/0402 pad-adjacent (class 0.6 vs 0.5 mm pitch). |
 | 4 — PA_TEMP/control | **12 / 12**. `RF_ATT_DATA` routed on **In3.Cu** (In2 is GND pour inside SH3) with default digital clearance 0.20 mm; F.Cu stubs west from U10.3 / U11.3 to vias at (84.4, 96.68) / (91.4, 96.68), then In3 to J2.B24. **0** shorts / unconnected on the net; residual RF_50 clearance vs adjacent RF pads/stubs is geometric at 0.5 mm QFN pitch (same class of hit as other PE4312 control fanouts). |
 | 5 — fences/stitching | Prior RF fence vias retained; Stage 5 re-pass added no further candidates after +5V via clearance (fence-to-via pitch uses diameter/2 + 0.90 mm). **0** fence shorts. |
-| 6 — refill/final DRC | Zones refilled via `kicad-cli pcb drc --refill-zones --save-board`. **0 courtyard overlaps**. Post–DRC cleanup pass (below): **826** violations, **4** shorts, **228** unconnected. Not 0/0 — see residual table. |
+| 6 — refill/final DRC | Zones refilled via `kicad-cli pcb drc --refill-zones --save-board`. **0 courtyard overlaps**. Latest cleanup (below): **828** violations, **3** shorts, **225** unconnected. Not 0/0 — see residual table. |
 
 ### DRC cleanup pass (post-`9d21ddb`)
 
 Before (at `9d21ddb`): **831** violations, **11** shorts, **0** courtyards, **461** unconnected.  
-After this pass: **826** / **4** / **0** / **228**.
+After `b422b0f`: **826** / **4** / **0** / **228**.  
+After this pass: **828** / **3** / **0** / **225**.
 
 | Fix kept | Effect |
 |----------|--------|
@@ -348,32 +349,33 @@ After this pass: **826** / **4** / **0** / **228**.
 | **U3 pad5 NC**: copper removed (`Dwgs.User` only, size 0.3 mm) | RF-antenna no longer shorts NC |
 | Board **F.Cu GND** zone (connect_pads yes) | Unconnected 461→228 (GND 280→53) |
 | Stage 4 control re-pass | Partial; several long control nets still clearance-blocked |
+| **C33** rot −90° @ (149.0, 60.20); neck stub from trunk to signal pad; **C34** south 0.4 mm; **L13** north −2.0 mm (courtyard) | Cleared VHF/UHF-OUT↔C33 short (4→3) |
+| **RF1** middle segment necked 1.20→0.20 mm (same centerline) | Unconnected 227→225; EP short remains (path still over EP) |
 
-RF_IN alley (y=78.5) and RF_50_LONG ≤1.3× primary trunks **preserved** (RF_IN ratio still ~1.15). Full RF reroutes that tried to clear the remaining shorts each raised short count (dense can geometry) and were reverted.
+RF_IN alley (y=78.5) and RF_50_LONG ≤1.3× primary trunks **preserved** (RF_IN ratio still ~1.15). Full RF reroutes / L16 corridor nudges / PA_UHF_IN jogs that tried to clear the residual three each raised short count (In1 RF keepout refill side-effects) and were reverted.
 
 ### RF reroute DRC residual (honest)
 
 | Metric | Count | Notes |
 |--------|------:|-------|
-| Violations (all) | 826 | clearance 229, solder_mask_bridge 199, track_width 119 |
-| `shorting_items` | **4** | See exact list below |
+| Violations (all) | 828 | clearance / solder_mask_bridge / track_width dominate |
+| `shorting_items` | **3** | See exact list below |
 | `courtyards_overlap` | **0** | |
-| `unconnected_items` | **228** | GND 53 (was 280); +3V3 37; local match/QFN pours; control nets |
+| `unconnected_items` | **225** | GND islands; +3V3; local match/QFN pours; control nets |
 
-**Remaining shorts (irreducible without placement / rule change):**
+**Remaining shorts:**
 
 | # | Nets | Where / why |
 |---|------|-------------|
-| 1 | `RF_IN` ↔ `RF_IN_ATT` | RF_IN trunk at y=96.18 clips L16.pad1; jog south breaks other SH3 copper or length budget |
-| 2 | `RF1` ↔ U8.pad33 GND (EP) | 1.20 mm RF1 trunk passes over PE42820 exposed pad |
-| 3 | `VHF{slash}UHF-OUT` ↔ `Net-(C31-Pad2)` | Trunk at y=62.335 hits C33.pad1; signal pad is south of that pad |
-| 4 | `PA_UHF_IN` ↔ U1.pad5 GND | Vertical at x=97 overlaps GRF5604 south GND pad; shifting west hits match/+5V/att copper |
+| 1 | `RF_IN` ↔ `RF_IN_ATT` | RF_IN trunk at y=96.18 clips L16.pad1; L16 nudges collide with diagonal / U12 / R24 and raise other shorts after zone refill |
+| 2 | `RF1` ↔ U8.pad33 GND (EP) | Path still crosses PE42820 EP even at 0.20 mm neck; east-around rewrite raised short count |
+| 3 | `PA_UHF_IN` ↔ U1.pad5 GND | Vertical at x=97 overlaps GRF5604 south GND pad; west jogs hit vias/+5V/R-ladder and refill collateral |
 
-**Remaining unconnected (major):** GND islands inside In1 keepouts / starved thermals (53); **+3V3** distribution (37); PE4312 C1 pad groups; VHF PA_MATCH nets `Net-(C20/C24-Pad2)` not in Stage 1 list; control (`BAND_SEL`, SPI_*, TR_SW, …) still open or clearance-failed on Stage 4 retry.
+**Remaining unconnected (major):** GND islands inside In1 keepouts / starved thermals; **+3V3** distribution; PE4312 C1 pad groups; VHF PA_MATCH nets; control (`BAND_SEL`, SPI_*, TR_SW, …).
 
-**Why not 0/0:** RF_50 1.20 mm cannot geometrically clear 0.5 mm-pitch QFN EP/adjacent pads or 0402 opposite pads at class clearance; RF_IN SH3 entry shares the attenuator row with L16; F.Cu GND pour fixed most islands but not pours cut by In1 RF keepouts. Headless full RF rewrites of the four residual shorts each increased short count and were reverted.
+**Why not 0/0:** RF_50 geometry vs 0.5 mm-pitch QFN EP/0402; RF_IN SH3 entry shares attenuator row with L16; In1 RF_50 keepouts reshape on any RF copper change and can inflate short count. Prefer footprint/local neck keep-if-better over trunk rewrites.
 
-**Router notes:** `PCB/sdr-repeater/scripts/route_gated_v1.py` — `+5V` uses `route_plus5v_zone`; Stage 4 `--net` / open-net skip; `scripts/fix_drc_shorts_v1.py` is a validated short/GND helper (keep-if-better).
+**Router notes:** `PCB/sdr-repeater/scripts/route_gated_v1.py` — `+5V` uses `route_plus5v_zone`; Stage 4 `--net` / open-net skip; `scripts/fix_drc_shorts_v1.py` / `fix_drc_shorts_nudge_v1.py` are keep-if-better helpers.
 
 ### Phase 2 status (option b) — superseded by routing reset
 
