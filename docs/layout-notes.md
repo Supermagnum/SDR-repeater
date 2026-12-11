@@ -325,9 +325,9 @@ LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched
 | Stage | Passed | Remaining |
 |-------|--------|-----------|
 | 3 — power | `+12V_PA`, 33.794 mm at 0.65 mm | `+5V` obstacle-aware decoupling tree |
-| 4 — PA_TEMP/control | `PA_TEMP_UHF`, `TCXO_CLK`, `TR_SW`, `RF_ATT_LE1`, `RF_ATT_LE2` | `PA_TEMP_VHF`, `BAND_SEL`, `RF_ATT_CLK/DATA`, SPI |
-| 5 — fences/stitching | Multilayer-aware generator implemented; 292-via candidate checked | Candidate rejected by short gate; no new fence vias installed |
-| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | 537 violations and 494 unconnected items; final gate not passed |
+| 4 — PA_TEMP/control | `PA_TEMP_UHF`, `TCXO_CLK`, `TR_SW`, `RF_ATT_CLK`, `RF_ATT_LE1` | `PA_TEMP_VHF`, `BAND_SEL`, `RF_ATT_DATA/LE2`, SPI |
+| 5 — fences/stitching | **290** new GND fence vias installed with no shorts; original 98 GND vias retained | Board-wide non-RF stitching remains |
+| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | 563 violations and 475 unconnected items; final gate not passed |
 
 ### Phase 2 status (option b) — superseded by routing reset
 

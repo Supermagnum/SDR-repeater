@@ -2033,7 +2033,15 @@ def stage_power(board: Path) -> tuple[Path, list[GateResult]]:
             results.append(GateResult(net, "high-power", width, 0, 0, 0, False, "fewer than 2 pads"))
             continue
         base = text
-        routed, straight = route_mst_layer(text, net, pads, width, "F.Cu", add_pad_vias=False)
+        use_inner = net == "+5V"
+        routed, straight = route_mst_layer(
+            text,
+            net,
+            pads,
+            width,
+            "In3.Cu" if use_inner else "F.Cu",
+            add_pad_vias=use_inner,
+        )
         safe = net.replace("+", "plus_")
         tmp = WORK / f"power_{safe}.kicad_pcb"
         tmp.write_text(routed)
@@ -2041,7 +2049,7 @@ def stage_power(board: Path) -> tuple[Path, list[GateResult]]:
         shutil.copy2(DRU, tmp.with_suffix(".kicad_dru"))
         drc = run_drc(tmp, WORK / f"drc_power_{safe}.json")
         routed = tmp.read_text()
-        result = gate_net(routed, drc, net, "high-power", width, False, straight, pads)
+        result = gate_net(routed, drc, net, "high-power", width, use_inner, straight, pads)
         print(f"POWER {net}: ok={result.ok} len={result.length:.2f} {result.reason}", flush=True)
         if result.ok:
             text = routed
