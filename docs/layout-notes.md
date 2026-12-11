@@ -972,3 +972,118 @@ GND **24**; +3V3 **17**.
 
 Script: `PCB/sdr-repeater/scripts/fix_tx_path_stubs_v1.py`.
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## U5-RFC + stubs (from `91604ed`)
+
+Route `Net-(U5-RFC)` U5.p28 → R16 cluster on **In3.Cu** (W=0.21 mm stripline, x=172 east apron) with F.Cu stubs/vias at (105.32,115.50) / (144.01,35.00) and keep-if-better GND stitches.
+Then remaining stubs and one-via-per-pad GND/+3V3. **Shorts stay 0**. DRU changes proposed only (not applied).
+
+### Before → after
+
+| Type | Before (`91604ed`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | 0 |
+| unconnected_items | 143 | 122 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 284 | 309 |
+| track_width | 133 | 135 |
+| solder_mask_bridge | 199 | 199 |
+| tracks_crossing | 7 | 10 |
+
+### Routes kept
+
+- `U5-RFC In3 east apron x=172`
+- `U5-RFC GND stitch rfc_stitch_0`
+- `5v_c25`
+- `5v_fb4_via`
+- `paen_vhf_q`
+- `paen_vhf_r6`
+- `q2d_q3`
+- `q5d_q6`
+- `q5d_r8`
+- `q6d_q`
+- `q4d_u2`
+- `ain2_local`
+- `GND via C46.2`
+- `GND via U1.2`
+- `GND via U6.24`
+- `GND via U6.22`
+- `GND via U8.25`
+- `GND via U8.24`
+- `GND via U2.2`
+- `GND via U8.1`
+- `+3V3 via C45.1`
+- `+3V3 via U10.9`
+- `+3V3 via U11.6`
+- `+3V3 via Y1.4`
+- `+3V3 via R39.1`
+- `+3V3 via U6.16`
+
+### Violation classification (no DRU applied)
+
+| Type | Rule | Location / cause | Count | Proposed DRU |
+|------|------|------------------|------:|--------------|
+| `clearance` | `RF_50_LONG_clearance` | RF/HP clearance on QFN pins | 53 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `RF_50_clearance` | RF/HP clearance on QFN pins | 38 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `RF_50_LONG_clearance` | RF/HP clearance vs discrete pad | 30 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `high_power_clearance_0p6` | RF/HP clearance vs discrete pad | 29 | Relax high-power clearance to 0.35 mm at QFN/0402 pitch; keep 0.60 mm on long trunks / zone edges. |
+| `clearance` | `RF_50_clearance` | RF/HP clearance vs discrete pad | 22 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `high_power_clearance_0p6` | RF/HP clearance on QFN pins | 22 | Relax high-power clearance to 0.35 mm at QFN/0402 pitch; keep 0.60 mm on long trunks / zone edges. |
+| `clearance` | `RF_50_LONG_clearance` | RF clearance vs GND/power via | 18 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `RF_LOCAL_clearance` | RF/HP clearance on QFN pins | 18 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `RF_50_LONG_clearance` | general copper clearance | 13 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `clearance` | RF/HP clearance on QFN pins | 10 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `PA_MATCH_clearance` | RF/HP clearance on QFN pins | 9 | PA_MATCH local clearance 0.30 mm at PA pin fanout; 0.60 mm elsewhere. |
+| `clearance` | `RF_50_clearance` | RF clearance vs GND/power via | 7 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `RF_50_clearance` | general copper clearance | 7 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `clearance` | RF/HP clearance vs discrete pad | 7 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `PA_MATCH_clearance` | RF/HP clearance vs discrete pad | 5 | PA_MATCH local clearance 0.30 mm at PA pin fanout; 0.60 mm elsewhere. |
+| `clearance` | `RF_50_LONG_clearance` | track-track clearance | 5 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `high_power_clearance_0p6` | RF clearance vs GND/power via | 5 | Relax high-power clearance to 0.35 mm at QFN/0402 pitch; keep 0.60 mm on long trunks / zone edges. |
+| `clearance` | `high_power_clearance_0p6` | track-track clearance | 4 | Relax high-power clearance to 0.35 mm at QFN/0402 pitch; keep 0.60 mm on long trunks / zone edges. |
+| `clearance` | `RF_LOCAL_clearance` | track-track clearance | 2 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `clearance` | RF clearance vs GND/power via | 2 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `RF_50_clearance` | track-track clearance | 1 | Add pad-local exception: RF_50/_LONG clearance 0.30 mm within 1.0 mm of same-footprint pads; keep 0.60 mm on open coplanar. |
+| `clearance` | `clearance` | track-track clearance | 1 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `clearance` | `high_power_clearance_0p6` | general copper clearance | 1 | Relax high-power clearance to 0.35 mm at QFN/0402 pitch; keep 0.60 mm on long trunks / zone edges. |
+| `solder_mask_bridge` | `solder_mask_bridge` | B.Mask via/pad bridge | 118 | Do not treat solder_mask_bridge as hard error for ≤0.5 mm QFN pitch / via tents; or increase mask expansion only on RF trunks (not pad-local). |
+| `solder_mask_bridge` | `solder_mask_bridge` | F.Mask general bridge | 51 | Do not treat solder_mask_bridge as hard error for ≤0.5 mm QFN pitch / via tents; or increase mask expansion only on RF trunks (not pad-local). |
+| `solder_mask_bridge` | `solder_mask_bridge` | F.Mask QFN pitch bridge | 16 | Do not treat solder_mask_bridge as hard error for ≤0.5 mm QFN pitch / via tents; or increase mask expansion only on RF trunks (not pad-local). |
+| `solder_mask_bridge` | `solder_mask_bridge` | F.Mask discrete pad bridge | 14 | Do not treat solder_mask_bridge as hard error for ≤0.5 mm QFN pitch / via tents; or increase mask expansion only on RF trunks (not pad-local). |
+| `track_width` | `RF_50_width_option_b` | neck-down at pad / short taper | 53 | RF_50/_LONG: allow min 0.25–0.40 mm for ≤3 mm pad neck-downs; require 1.20 mm only for runs >3 mm (or class those necks RF_LOCAL). |
+| `track_width` | `RF_50_LONG_width` | neck-down at pad / short taper | 32 | RF_50/_LONG: allow min 0.25–0.40 mm for ≤3 mm pad neck-downs; require 1.20 mm only for runs >3 mm (or class those necks RF_LOCAL). |
+| `track_width` | `high_power_track_width_PA_VCC` | neck-down at pad / short taper | 24 | high-power: allow 0.25–0.40 mm neck ≤2 mm into vias/pads; keep 0.65 mm opt on trunks. |
+| `track_width` | `RF_50_LONG_width` | long trunk below class width | 10 | RF_50/_LONG: allow min 0.25–0.40 mm for ≤3 mm pad neck-downs; require 1.20 mm only for runs >3 mm (or class those necks RF_LOCAL). |
+| `track_width` | `high_power_track_width_PA_VCC` | long trunk below class width | 5 | high-power: allow 0.25–0.40 mm neck ≤2 mm into vias/pads; keep 0.65 mm opt on trunks. |
+| `track_width` | `RF_LOCAL_width_min` | long trunk below class width | 4 | RF_LOCAL min width 0.20 mm to match 0402 fanout (opt stay 0.30). |
+| `track_width` | `RF_LOCAL_width_min` | neck-down at pad / short taper | 4 | RF_LOCAL min width 0.20 mm to match 0402 fanout (opt stay 0.30). |
+| `track_width` | `PA_MATCH_width` | neck-down at pad / short taper | 2 | Review rule threshold vs local geometry; prefer location-scoped DRU exception. |
+| `track_width` | `RF_50_width_option_b` | long trunk below class width | 1 | RF_50/_LONG: allow min 0.25–0.40 mm for ≤3 mm pad neck-downs; require 1.20 mm only for runs >3 mm (or class those necks RF_LOCAL). |
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 5 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `RF_OUT` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(Q1-D)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `+1V8` |
+| 2 | `Net-(U2-V_{EN2})` |
+| 2 | `Net-(D1-A)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 1 | (54 nets) |
+
+GND **17**; +3V3 **13**.
+
+Script: `PCB/sdr-repeater/scripts/fix_u5rfc_stubs_v1.py`.
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
