@@ -41,6 +41,8 @@
 
 **RF hardware:** [docs/RF-modules.md](docs/RF-modules.md) — RFIC, module PCB, backplane, daemon integration.
 
+**Method of operation:** [docs/method-of-operation.md](docs/method-of-operation.md) — backplane slots, attenuators, TX/RX sequencing, SWR and temperature sense, buses, EEPROM programming, and J5 supply ferrite.
+
 **Module schematic (Design C):** [docs/schematic-change-log.md](docs/schematic-change-log.md) · PDF [docs/img/design-c-schematic.pdf](docs/img/design-c-schematic.pdf) · KiCad `PCB/sdr-repeater/`. Digi-Key / engineering BOM: [docs/bom.md](docs/bom.md).
 
 **RF module README:** [PCB/README.md](PCB/README.md) — RF paths, controls, SWR monitoring, and TX/RX sequencing.
