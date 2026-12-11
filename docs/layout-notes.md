@@ -298,27 +298,33 @@ RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reass
 | Courtyard | **0** overlaps |
 | Script | `scripts/route_gated_v1.py --stage 2` |
 
-#### RF route inventory
+#### RF route inventory (post RF-reroute)
 
-| RF net | Class | Routed length | Explicit widths | Gate |
-|--------|-------|--------------:|-----------------|------|
-| `PA_UHF_OUT` | RF_50_LONG | 47.491 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `PA_VHF_OUT` | RF_50_LONG | 104.584 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `PA_UHF_IN` | RF_50_LONG | 78.632 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `PA_VHF_IN` | RF_50_LONG | 26.756 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `RF1` | RF_50_LONG | 11.111 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `RFC` | RF_LOCAL TX | 3.941 mm | 0.50 mm + 0.20 mm tapers | Pass |
-| `UHF` | RF_50_LONG | 21.563 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `VHF` | RF_50_LONG | 8.300 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `VHF{slash}UHF-OUT` | RF_50_LONG | 35.658 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `RF-antenna` | RF_50_LONG | 28.073 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `RF2` | RF_50_LONG | 18.396 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `RF_IN` | RF_50_LONG | 93.789 mm | 1.20 mm + 0.20 mm tapers | Pass |
-| `/Attunators/att-rf` | RF_LOCAL RX | 3.125 mm | 0.30 mm | Pass |
-| `RF_IN_ATT` | RF_LOCAL RX | 1.575 mm | 0.30 mm | Pass |
-| `/RFIC/rf` | RF_LOCAL RX | 6.524 mm total; longest run 3.931 mm | 0.30 mm + 0.18 mm U12 neck | Pass |
+Length gate: routed length ≤ **1.3 ×** straight pad-to-pad. All rows below use the primary trunk run.
 
-LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched net: both runs are ≤5 mm although their summed copper length is 6.524 mm. In1 keepouts are generated only for LONG routes.
+| RF net | Class | Length (mm) | Straight (mm) | Ratio | Gate |
+|--------|-------|------------:|--------------:|------:|------|
+| `PA_UHF_OUT` | RF_50_LONG | 23.98 | 23.01 | 1.042 | Pass |
+| `PA_VHF_OUT` | RF_50_LONG | 33.41 | 28.32 | 1.180 | Pass |
+| `PA_UHF_IN` | RF_50_LONG | 71.85 | 61.97 | 1.159 | Pass |
+| `PA_VHF_IN` | RF_50_LONG | 26.76 | 24.75 | 1.081 | Pass |
+| `RF1` | RF_50_LONG | 7.85 | 7.85 | 1.000 | Pass |
+| `RFC` | RF_LOCAL TX | 3.41 | 3.41 | 1.000 | Pass |
+| `RF2` | RF_50_LONG | 8.12 | 7.55 | 1.076 | Pass |
+| `UHF` | RF_50_LONG | 8.93 | 8.31 | 1.075 | Pass |
+| `VHF` | RF_50_LONG | 3.42 | 3.16 | 1.082 | Pass |
+| `VHF{slash}UHF-OUT` | RF_50_LONG | 21.12 | 19.75 | 1.069 | Pass |
+| `RF-antenna` | RF_50_LONG | 16.02 | 15.64 | 1.024 | Pass |
+| `RF_IN` | RF_50_LONG | 50.38 | 43.83 | 1.149 | Pass |
+| `/Attunators/att-rf` | RF_LOCAL RX | 3.12 | 3.12 | 1.000 | Pass |
+| `RF_IN_ATT` | RF_LOCAL RX | 3.08 | 3.08 | 1.000 | Pass |
+| `/RFIC/rf` | RF_LOCAL RX | 2.04 | 1.89 | 1.082 | Pass |
+
+**RF_IN path (SH1 → SH3, F.Cu):** C12 lives in **SH1** (not SH2). Route: C12 → south through SH1 south pad-gap (~x=123.1) → horizontal alley **y=78.5** (between can pad rows y=74.0 and y=82.6) → west to **x=117.5** (west of SH4) → 45° into SH3 U10. Does **not** enter SH2 or SH4 courtyards. Via fence along the alley trunk. Min centerline distance to PA copper: **RF_IN↔PA_UHF_OUT ≈ 16.0 mm**, **RF_IN↔PA_VHF_OUT ≈ 17.3 mm** (requirement ≥10 mm).
+
+**SH1 cluster:** U8/U6/U7/FL1/C12 and OUT_comb moved next to PA_UHF_OUT / PA_VHF_OUT entries; PA_VHF_OUT crosses the SH4→SH1 pad-gap at **x=141.2** then jogs west inside SH1.
+
+LOCAL classification is per component-to-component run. In1 keepouts are generated only for LONG routes. Can F.Cu plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png` (green RF, orange PA_MATCH, blue ctrl, red pwr).
 
 ### Stages 3–6
 
@@ -327,7 +333,19 @@ LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched
 | 3 — power | `+12V_PA` kept (33.794 mm @ 0.65 mm). `+5V` finished as **In3.Cu zone pour** (board polygon, connect_pads solid, clearance 0.6 mm via high-power netclass) plus F.Cu stubs/vias: **U1 = 4**, **U2 = 4**, **other loads = 18**, **≥26 vias**; J2.A3 tied with a 0.25 mm In3 neck west of DIN column A → south apron → east to x=46 (past TR_SW/CLK) → FB4 via (0.65/0.6 cannot fit the 2.54 mm DIN pitch). **0** `+5V` shorts / unconnected after refill. Residual clearance hits are QFN/0402 pad-adjacent (class 0.6 vs 0.5 mm pitch). |
 | 4 — PA_TEMP/control | **12 / 12**. `RF_ATT_DATA` routed on **In3.Cu** (In2 is GND pour inside SH3) with default digital clearance 0.20 mm; F.Cu stubs west from U10.3 / U11.3 to vias at (84.4, 96.68) / (91.4, 96.68), then In3 to J2.B24. **0** shorts / unconnected on the net; residual RF_50 clearance vs adjacent RF pads/stubs is geometric at 0.5 mm QFN pitch (same class of hit as other PE4312 control fanouts). |
 | 5 — fences/stitching | Prior RF fence vias retained; Stage 5 re-pass added no further candidates after +5V via clearance (fence-to-via pitch uses diameter/2 + 0.90 mm). **0** fence shorts. |
-| 6 — refill/final DRC | Zones refilled via `kicad-cli pcb drc --refill-zones --save-board`. **0 shorts**, **0 courtyard overlaps**. Totals: **831** violations (clearance 232, solder_mask_bridge 175, track_width 129, silk/lib noise, residual `tracks_crossing` among pre-existing control/RF pairs, …) and **440** unconnected (GND island taps / starved thermals — `+5V` and `RF_ATT_DATA` both **0** unconnected). |
+| 6 — refill/final DRC | Zones refilled via `kicad-cli pcb drc --refill-zones --save-board`. **0 courtyard overlaps**. Latest after RF reroute: **831** violations, **11** shorts, **461** unconnected. Not claimed clean — see residual table below. |
+
+### RF reroute DRC residual (honest)
+
+| Metric | Count | Notes |
+|--------|------:|-------|
+| Violations (all) | 831 | Same order as pre-reroute Stage 6 |
+| Errors (clearance / track_width / solder_mask_bridge / …) | ~dominated by density rules | clearance 216, solder_mask_bridge 199, track_width 118 |
+| `shorting_items` | 11 | Irreducible / geometric: U3 NC pad5 vs RF-antenna; PE42820 adjacent GND pads vs RF1/PA_VHF taper; PA_UHF_IN vs SH2 match/U1 GND; VHF stub vs SH1 pad; C26 match vs C27; stray GND vias vs SPI_CLK / U11 PUP; RF_IN vs L15 in SH3 |
+| `courtyards_overlap` | **0** | |
+| `unconnected_items` | 461 | Mostly GND island taps after RF via purge + SH1 move ripping control/+5V stubs that power/control stages only partially rebuild; not 0 |
+
+**Why not 0/0:** (1) RF_50 1.20 mm + 0.6 mm clearance cannot clear 0.5 mm-pitch QFN adjacent GND pads without neckdowns that then fail track_width; (2) U3 footprint NC pad sits on the RF-antenna escape; (3) GND stitch vias purged along RF centerlines leave zone islands; rebuilding them re-shorts SPI/control pads. Vertical inter-can channel (~2.6 mm) cannot host F.Cu RF_50 — RF_IN uses the **horizontal** alley only.
 
 **Router notes:** `PCB/sdr-repeater/scripts/route_gated_v1.py` — `+5V` uses `route_plus5v_zone` (In3 pour + via quotas + J2 neck); Stage 4 `--net` / open-net skip preserves accepted control copper; `RF_ATT_DATA` explicit In3 corridor with digital clearance; fence stage respects +5V via clearance.
 

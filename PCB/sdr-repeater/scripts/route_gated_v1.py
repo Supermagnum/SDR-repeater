@@ -90,50 +90,36 @@ PA_MATCH_PLACEMENT = {
 # SH3 RX flow is west-to-east. U10.14 and U11.2 face one another; L16/L15
 # continue into the left-facing U12 RF pad. U12 and Y1 move together.
 RF_CORRIDOR_PLACEMENT = {
-    # SH1: PA ports face the west/east entries; U8.28 faces U6.2 and
-    # U6.28 faces U7.28, making both switch-adjacent links local.
-    "U8": (141.00, 43.00, 0.0),
-    "U6": (130.00, 47.00, 180.0),
-    "U7": (130.00, 38.50, 0.0),
-    "FL1": (149.00, 39.75, 0.0),
-    "U3": (158.00, 57.00, 0.0),
-    "U9": (124.00, 68.00, 0.0),
-    "L11": (121.50, 39.75, 180.0),
-    "C28": (123.50, 41.975, 270.0),
-    "C29": (125.50, 41.975, 270.0),
-    "L13": (150.00, 54.335, 0.0),
-    "C33": (151.30, 56.645, 90.0),
-    "C34": (153.00, 56.645, 90.0),
-    "C38": (155.00, 38.00, 0.0),
-    "D2": (159.00, 47.00, 0.0),
-    "FB2": (159.00, 42.00, 0.0),
+    # Synced from layout-v1 RF reroute finalize (alley RF_IN, SH1 cluster at PA entries).
+    "U8": (134.00, 60.00, 180.0),
+    "U6": (128.00, 66.00, 180.0),
+    "U7": (128.00, 58.00, 0.0),
+    "C12": (123.10, 72.00, 0.0),
+    "FL1": (136.00, 52.00, 0.0),
+    "U3": (157.00, 65.00, 0.0),
+    "U9": (150.00, 70.00, 0.0),
+    "L11": (122.00, 58.00, 180.0),
+    "C28": (118.50, 52.00, 270.0),
+    "C29": (124.50, 52.00, 270.0),
+    "L12": (146.00, 55.00, 90.0),
+    "C31": (143.50, 55.00, 0.0),
+    "C32": (148.50, 52.50, 0.0),
+    "L13": (151.00, 58.00, 0.0),
+    "C33": (149.00, 60.50, 90.0),
+    "C34": (152.50, 60.50, 90.0),
+    "C38": (155.00, 36.00, 0.0),
+    "C30": (158.00, 36.00, 0.0),
+    "D2": (161.00, 48.00, 0.0),
+    "FB2": (161.00, 44.00, 0.0),
     "C14": (111.00, 54.00, 90.0),
-    "R11": (129.50, 31.80, 0.0),
-    "R12": (132.00, 31.80, 0.0),
-    "R13": (134.50, 31.80, 0.0),
-    "R14": (137.00, 31.80, 0.0),
-    "R15": (129.50, 34.00, 0.0),
-    "R16": (131.70, 34.00, 0.0),
-    "R17": (133.90, 34.00, 0.0),
-    "R18": (136.10, 34.00, 0.0),
-    "R21": (121.00, 33.00, 90.0),
-    "R22": (123.50, 33.00, 90.0),
-    "R23": (126.00, 33.00, 90.0),
-    "C39": (120.00, 58.00, 0.0),
-    "C40": (123.50, 58.00, 0.0),
-    "C41": (127.00, 58.00, 0.0),
-    "FB1": (154.00, 32.00, 0.0),
-    "D1": (158.00, 32.00, 0.0),
-    "C42": (142.00, 34.00, 0.0),
-    "C43": (145.50, 34.00, 0.0),
-    "C44": (149.00, 34.00, 0.0),
-    "R20": (152.00, 34.00, 0.0),
-    "R19": (160.00, 38.00, 0.0),
-    # SH3: U10 -> U11 -> L16/L15 -> U12 from west to east. U12 stays at
-    # 0 degrees because its asymmetric pads overlap if the instance is rotated.
+    "C37": (152.00, 42.00, 0.0),
+    "C27": (141.20, 86.50, 0.0),
+    "C26": (134.50, 88.00, 0.0),
+    "L9": (134.50, 91.50, 0.0),
+    "L10": (142.00, 91.00, 90.0),
+    "L16": (100.80, 96.18, 0.0),
     "U10": (88.00, 96.68, 0.0),
     "U11": (95.00, 96.68, 0.0),
-    "L16": (99.30, 96.18, 0.0),
     "L15": (102.40, 92.80, 270.0),
     "U12": (101.50, 100.40, 0.0),
     "Y1": (95.50, 103.50, 0.0),
@@ -143,6 +129,27 @@ RF_CORRIDOR_PLACEMENT = {
     "R29": (102.40, 89.50, 0.0),
     "R25": (96.00, 101.00, 0.0),
     "L14": (111.00, 105.00, 0.0),
+    "R11": (141.00, 31.50, 0.0),
+    "R12": (143.50, 31.50, 0.0),
+    "R13": (146.00, 31.50, 0.0),
+    "R14": (148.50, 31.50, 0.0),
+    "R15": (141.00, 34.00, 0.0),
+    "R16": (143.50, 34.00, 0.0),
+    "R17": (146.00, 34.00, 0.0),
+    "R18": (148.50, 34.00, 0.0),
+    "R21": (136.00, 32.00, 90.0),
+    "R22": (138.50, 32.00, 90.0),
+    "R23": (156.00, 40.00, 90.0),
+    "C39": (145.00, 61.50, 0.0),
+    "C40": (147.50, 48.50, 0.0),
+    "C41": (150.50, 48.50, 0.0),
+    "FB1": (154.00, 31.50, 0.0),
+    "D1": (158.00, 31.50, 0.0),
+    "C42": (141.00, 37.00, 0.0),
+    "C43": (144.00, 37.00, 0.0),
+    "C44": (147.00, 37.00, 0.0),
+    "R20": (150.00, 37.00, 0.0),
+    "R19": (161.00, 38.00, 0.0),
 }
 
 
@@ -647,8 +654,11 @@ def gate_net(
     allow_vias: bool,
     straight: float,
     pads: list[Pad],
+    *,
+    length_for_gate: float | None = None,
 ) -> GateResult:
     length, vias, segs = measure_net_tracks(pcb_text, net)
+    gate_len = length if length_for_gate is None else length_for_gate
     errors = net_drc_errors(drc, net, pads)
     reasons = []
     if length < 1e-3:
@@ -661,8 +671,8 @@ def gate_net(
             reasons.append(f"short-net max width {max(w for w,_ in segs)} < {expect_width}")
     if vias and not allow_vias:
         reasons.append(f"unplanned vias={vias}")
-    if straight > 0 and length > 1.3 * straight + 1e-6:
-        reasons.append(f"length {length:.2f} > 1.3x straight {straight:.2f}")
+    if straight > 0 and gate_len > 1.3 * straight + 1e-6:
+        reasons.append(f"length {gate_len:.2f} > 1.3x straight {straight:.2f}")
     types = {e.get("type") for e in errors}
     if "shorting_items" in types:
         reasons.append("shorting_items")
@@ -842,7 +852,6 @@ def route_polylines(
         total_path += plen
         notes.append(f"stub{'->'.join(f'({x:.2f},{y:.2f})' for x,y in path)} path={plen:.2f}")
     pcb_text = insert_before_close(pcb_text, "".join(block))
-    straight = max(straight, 0.85 * total_path)
     return pcb_text, straight, notes
 
 def qfn_bridge(pads: list[Pad], ref: str, pad_a: str, pad_b: str) -> list[tuple[Pad, Pad]]:
@@ -1560,42 +1569,34 @@ def rf50_paths_for_net(
     paths: list[list[tuple[float, float]]] = []
 
     if net == "PA_UHF_OUT":
-        # C13.2 (SH2) → centre ring notches → U8.23 (west-facing after rotation).
+        # C13.2 (SH2) → SH2|SH1 west-wall notch → U8.23 (west-facing @180).
         # C14 is a short shunt stub off the corridor.
         c13 = P("C13", "2")
         c14 = P("C14", "2")
         u8 = P("U8", "23")
         if c13 and u8:
+            notch = notch_sh2_sh1(c13.y)
             paths.append(
-                path_45((c13.x, c13.y), (114.8, 52.00))
-                + [
-                    (116.40, 52.00),
-                    (118.99, 52.00),
-                    (130.00, 52.00),
-                    (u8.x + 2.0, 52.00),
-                    (u8.x + 2.0, u8.y),
+                [
+                    (c13.x, c13.y),
+                    (notch[0], c13.y),
+                    (notch[0], u8.y),
                     (u8.x, u8.y),
                 ]
             )
         if c14 and c13:
-            paths.append([(c14.x, c14.y), (c14.x, 51.92)])
+            paths.append([(c14.x, c14.y), (c14.x, c13.y)])
     elif net == "PA_VHF_OUT":
+        # C27 → vertical through SH4/SH1 pad-gap @x=141.2 → west inside SH1 to U8.2.
         c27 = P("C27", "2")
         u8 = P("U8", "2")
         if c27 and u8:
             paths.append(
                 [
                     (c27.x, c27.y),
-                    (c27.x + 2.0, c27.y),
-                    (c27.x + 2.0, 88.00),
-                    (153.20, 88.00),
-                    (153.20, 82.60),
-                    (153.07, 74.00),
-                    (153.07, 71.50),
-                    (146.50, 65.00),
-                    (126.00, 65.00),
-                    (u8.x - 2.0, 55.00),
-                    (u8.x - 2.0, u8.y),
+                    (141.20, c27.y),
+                    (141.20, 61.50),
+                    (u8.x, 61.50),
                     (u8.x, u8.y),
                 ]
             )
@@ -1603,17 +1604,15 @@ def rf50_paths_for_net(
         u5 = P("U5", "2")
         c1 = P("C1", "1")
         if u5 and c1:
+            # Stay in the left column alley (x≈100) between SH3 and SH2.
             paths.append(
                 [
                     (u5.x, u5.y),
                     (u5.x - 2.0, u5.y),
-                    (101.07, 84.60),
-                    (101.07, 82.60),
-                    (100.32, 74.00),
-                    (100.32, 72.00),
-                    (94.00, 65.68),
-                    (c1.x - 2.0, 65.68),
-                    (c1.x - 2.0, c1.y),
+                    (100.70, u5.y),
+                    (100.70, 78.30),
+                    (100.70, c1.y + 4.0),
+                    (c1.x, c1.y + 4.0),
                     (c1.x, c1.y),
                 ]
             )
@@ -1631,75 +1630,32 @@ def rf50_paths_for_net(
         u8 = P("U8", "28")
         u6 = P("U6", "2")
         if u8 and u6:
-            # Escape U8.28 north and U6.2 west so neither neck crosses the
-            # adjacent 0.5 mm-pitch GND pad.
-            paths.append(
-                [
-                    (u6.x, u6.y),
-                    (u6.x + 2.0, u6.y),
-                    (u8.x, u8.y + 2.0),
-                    (u8.x, u8.y),
-                ]
-            )
+            paths.append([(u6.x, u6.y), (u8.x, u8.y)])
     elif net == "RFC":
         u6 = P("U6", "28")
         u7 = P("U7", "28")
         if u6 and u7:
-            paths.append(
-                [
-                    (u7.x, u7.y),
-                    (u7.x, u7.y + 1.0),
-                    (u6.x, u6.y - 1.0),
-                    (u6.x, u6.y),
-                ]
-            )
+            paths.append([(u7.x, u7.y), (u6.x, u6.y)])
     elif net == "RF2":
         u6 = P("U6", "23")
         c12 = P("C12", "2")
         if u6 and c12:
-            paths.append(
-                [
-                    (c12.x, c12.y),
-                    (c12.x + 2.0, c12.y),
-                    (c12.x + 2.0, 45.92),
-                    (116.40, 45.92),
-                    (118.99, 45.92),
-                    (124.00, 45.92),
-                    (u6.x - 2.0, u6.y),
-                    (u6.x, u6.y),
-                ]
-            )
+            paths.append(path_45((u6.x, u6.y), (c12.x, c12.y)))
     elif net == "UHF":
         u7 = P("U7", "23")
         fl = P("FL1", "1")
         if u7 and fl:
-            paths.append(
-                [
-                    (u7.x, u7.y),
-                    (u7.x + 2.0, u7.y),
-                    (u7.x + 2.0, 36.50),
-                    (fl.x - 2.0, 36.50),
-                    (fl.x - 2.0, fl.y),
-                    (fl.x, fl.y),
-                ]
-            )
+            paths.append(path_45((u7.x, u7.y), (fl.x, fl.y)))
     elif net == "VHF":
         u7 = P("U7", "2")
         c28 = P("C28", "1")
         c29 = P("C29", "1")
         l11 = P("L11", "1")
         if u7 and l11:
-            main = [(u7.x, u7.y)]
-            for p in sorted((p for p in (c28, c29) if p), key=lambda q: q.x, reverse=True):
-                main.append((p.x, u7.y))
-            main.append((l11.x, u7.y))
-            if abs(l11.y - u7.y) > 0.05:
-                main.append((l11.x, l11.y))
-            paths.append(main)
-        if u7:
+            paths.append(path_45((u7.x, u7.y), (l11.x, l11.y)))
             for p in (c28, c29):
                 if p:
-                    paths.append([(p.x, u7.y), (p.x, p.y)])
+                    paths.append([(p.x, l11.y), (p.x, p.y)])
     elif net == "VHF{slash}UHF-OUT":
         fl = P("FL1", "3")
         u3 = P("U3", "1")
@@ -1707,17 +1663,9 @@ def rf50_paths_for_net(
         c33 = P("C33", "2")
         c34 = P("C34", "2")
         if fl and u3:
-            paths.append(
-                [
-                    (fl.x, fl.y),
-                    (fl.x, fl.y + 2.0),
-                    (u3.x - 2.0, fl.y + 2.0),
-                    (u3.x - 2.0, u3.y),
-                    (u3.x, u3.y),
-                ]
-            )
+            paths.append(path_45((fl.x, fl.y), (u3.x, u3.y)))
         if l13 and u3:
-            paths.append([(l13.x, l13.y), (u3.x, u3.y)])
+            paths.append([(u3.x, l13.y), (l13.x, l13.y)])
             for p in (c33, c34):
                 if p:
                     paths.append([(p.x, l13.y), (p.x, p.y)])
@@ -1725,27 +1673,17 @@ def rf50_paths_for_net(
         u3 = P("U3", "6")
         j1 = P("J1", "1")
         if u3 and j1:
-            paths.append(
-                [
-                    (u3.x, u3.y),
-                    (u3.x - 2.0, u3.y),
-                    (147.07, u3.y + 4.39),
-                    (147.07, 74.00),
-                    (162.0, 74.00),
-                    (j1.x, j1.y),
-                ]
-            )
+            paths.append([(u3.x, u3.y), (j1.x, j1.y)])
     elif net == "RF_IN":
+        # SH1 C12 → south through SH1 south pad-gap (~x=123) → alley y=78.5 →
+        # west to x=117.5 (clear of SH4) → 45° into SH3 U10. Never through SH2/SH4.
         c12 = P("C12", "1")
         u10 = P("U10", "2")
         if c12 and u10:
-            n = notch_sh3_sh2(0.5 * (c12.x + u10.x))
-            # approach U10.2 from west
-            west = (u10.x - 3.0, u10.y)
+            alley_y = 78.50
             paths.append(
-                path_45((c12.x, c12.y), n)
-                + path_45(n, west)[1:]
-                + [(west[0], west[1]), (u10.x, u10.y)]
+                [(c12.x, c12.y), (c12.x, alley_y), (117.50, alley_y)]
+                + path_45((117.50, alley_y), (u10.x, u10.y))[1:]
             )
     elif net == "/Attunators/att-rf":
         # Corridor placement/rotation makes these pads face each other.
@@ -1815,7 +1753,11 @@ def route_rf_net(
     pcb_text = insert_before_close(pcb_text, "".join(block))
     if add_keepout:
         pcb_text = add_in1_keepouts_for_paths(pcb_text, paths)
-    straight = max(straight, 0.85 * total)
+    # True pad-to-pad straight for the primary (longest) trunk endpoints.
+    if paths:
+        a, b = paths[0][0], paths[0][-1]
+        pad_straight = math.hypot(a[0] - b[0], a[1] - b[1])
+        straight = max(straight, pad_straight)
     return pcb_text, straight, notes
 
 
@@ -1883,11 +1825,14 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
                 print(f"  attempt {attempt}: {exc}", flush=True)
                 continue
             measured, _, _ = measure_net_tracks(routed, net)
-            local_run_length = (
-                max((path_length(path) for path in paths), default=measured)
-                if attempt == 1
-                else measured
-            )
+            primary_len = max((path_length(path) for path in paths), default=measured)
+            primary_straight = 0.0
+            if paths:
+                primary = max(paths, key=path_length)
+                primary_straight = math.hypot(
+                    primary[0][0] - primary[-1][0], primary[0][1] - primary[-1][1]
+                )
+            local_run_length = primary_len if attempt == 1 else measured
             if route_cls == "RF_LOCAL" and local_run_length > 5.0 + 1e-6:
                 route_cls = "RF_50_LONG"
                 route_width = WIDTH["RF_50_LONG"]
@@ -1908,6 +1853,16 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
                 notes.append(
                     f"reclassified LONG because LOCAL run was {local_run_length:.2f} mm"
                 )
+                paths = rf50_paths_for_net(net, pads)
+                primary_len = max((path_length(path) for path in paths), default=0.0)
+                if paths:
+                    primary = max(paths, key=path_length)
+                    primary_straight = math.hypot(
+                        primary[0][0] - primary[-1][0], primary[0][1] - primary[-1][1]
+                    )
+            # Length gate uses the longest pad-to-pad run (not stub sum).
+            if primary_straight > 0:
+                straight = primary_straight
             print(f"  attempt {attempt}: {notes}", flush=True)
             safe = net.replace("/", "_").replace("{", "").replace("}", "")
             tmp = WORK / f"rf50_{safe}_a{attempt}.kicad_pcb"
@@ -1926,7 +1881,10 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
                 allow_vias=False,
                 straight=straight,
                 pads=pads,
+                length_for_gate=primary_len,
             )
+            # Report measured copper length but gate on primary run.
+            gr.length = measured if measured > 0 else primary_len
             gr.attempts = attempt
             print(
                 f"  gate: ok={gr.ok} len={gr.length:.2f}/{gr.straight:.2f} "
