@@ -617,3 +617,77 @@ No design-rule edits.
 
 `PCB/sdr-repeater/scripts/fix_3v3_gnd_vias_v1.py`. Can F.Cu: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
 
+---
+
+## In2 RF reference + unconnected signals (from `b82999f`)
+
+Goal: solid **In2 GND** under RF outside cans (option b); **In4 GND** under `PA_UHF_IN` In3 stripline; route remaining signal/RF unconnected (excl. GND/+3V3); widen thin SH1 RF below coupler; add SH1 via fences. **Shorts must stay 0** (revert any step that raises shorts).
+
+### In2 / In4
+
+| Item | Result |
+|------|--------|
+| Corridor width | **≥ 2.9 mm** (= In1 RF keepout; also ≥ W_In3+1.2 for `PA_UHF_IN` 0.21→1.41) |
+| `RF_IN` outside cans | In2 GND zones `IN2_RFREF_RF_IN_{H,V_E,V_W}` along alley ~y=78.5 and vertical stubs |
+| `PA_UHF_IN` outside + strip | In2 `IN2_RFREF_PA_UHF_IN_{GAP,STRIP}`; In4 priority strips `IN4_PA_UHF_IN_{STRIP,JOG}` |
+| Control off In2 strip | **8** `SPI_MISO` segments moved In2→In3 in corridors; layer-transition vias at (128.50, 69.80) and (111.00, 76.80). **0** remaining In2 control in those corridors |
+| Can In2 GND pours | Unchanged (pri 1 inside SH1–SH4) |
+
+### Before → after
+
+| Type | Before (`b82999f`) | After |
+|------|-------------------:|------:|
+| **shorting_items** | **0** | **0** |
+| unconnected_items | 202 | 198 |
+| clearance | 246 | 254 |
+| track_width | 131 | 127 |
+| solder_mask_bridge | 199 | 199 |
+| tracks_crossing | 0 | 0 |
+
+### What landed
+
+1. **In2/In4 RF reference** as above (keep-if-better; shorts stayed 0).
+2. **`RF-antenna` widened to 1.20 mm** (U3.6 → J1; necks ≤2 mm at pads). Was 0.20–0.25 mm leaving SH1 bottom-right below coupler.
+3. **SH1 GND fence vias:** +5 kept one-by-one along 1.20 mm RF trunks (pitch target ≤3 mm, offset ~1.6–1.75 mm); many candidates reverted on shorts. SH1 GND via count **90 → 95**.
+4. **Local QFN ties:** `Net-(U10-C1)` pad pair, `Net-(U10-PUP_{1})`, `Net-(U11-PUP_{1})` short F.Cu links.
+5. **Partial SH4 PA_MATCH:** `Net-(C20-Pad2)` U2→C20 trunk and `Net-(C24-Pad2)` L8→L9 west corridor kept; further hops to C21/L7/L10/C24 reverted (GND pad / PA_VHF_IN / match collisions).
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 6 | `Net-(U11-C1)` |
+| 5 | `Net-(U10-C1)` |
+| 4 | `Net-(C31-Pad2)` |
+| 4 | `Net-(C20-Pad2)` |
+| 4 | `Net-(C29-Pad2)` |
+| 3 | `BAND_SEL` |
+| 3 | `RF_PA_ENABLE_VHF` |
+| 3 | `Net-(D1-K)` |
+| 3 | `Net-(D2-K)` |
+| 2 | `Net-(R11-Pad2)`, `RF_OUT`, `Net-(U1-V_{EN1})`, `Net-(JP1-B)`, `Net-(Q2-D)`, `Net-(Q3-D)`, `Net-(Q5-D)`, `Net-(Q6-D)`, `Net-(U5-RFC)`, `Net-(C37-Pad1)`, `Net-(U9-AIN2)`, `Net-(C35-Pad1)`, `Net-(C24-Pad2)`, `Net-(U9-AIN1)`, `VHF/UHF-OUT`, `Net-(Q1-D)`, `RF_ATT_DATA`, `Net-(D2-A)`, `Net-(U1-V_{EN2})`, `Net-(U2-V_{EN1})`, `Net-(Q4-D)`, `+1V8`, `RF_PA_ENABLE_UHF`, `Net-(U2-V_{EN2})`, `Net-(D1-A)`, `SPI_MOSI` |
+| 1 | (remainder: bus/control/`+5V`/SWR/RFIC stubs — see DRC JSON) |
+
+GND unconnected **37**; +3V3 **28** (excluded from table intent).
+
+### Attempted / reverted (shorts raised)
+
+| Attempt | Why reverted |
+|---------|----------------|
+| SH1 VHF LPF `Net-(C29/C31-Pad2)` F.Cu @ y≈55 / In3 underpass | Hits `UHF` / `VHF/UHF-OUT` / GND vias / C31 adjacent pad |
+| `VHF/UHF-OUT` L13→C34 east stub @ 1.20 | C34 GND pad / SH1 wall |
+| Full `Net-(C20-Pad2)` to C21/L7/L8 | C21 GND pad1; L7 body |
+| Full `Net-(C24-Pad2)` to L10/C24 | Crosses `PA_VHF_IN` / C15–C17 match / +5V vias |
+| Bulk SH1 fence batch | RF_IN / VHF clearance shorts |
+
+### Gates preserved
+
+| Check | Status |
+|-------|--------|
+| shorting_items | **0** |
+| RF_IN out of SH2/SH4 | yes |
+| `PA_UHF_OUT` / `PA_VHF_OUT` vias | **0** |
+| RF_50_LONG ≤1.3× primary trunks | unchanged |
+
+Scripts: `PCB/sdr-repeater/scripts/fix_in2_unconnected_v1.py` (In2/In4 + widen), `fix_in2_unconnected_v2.py` / `v3.py` (incremental keep-if-better). Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
