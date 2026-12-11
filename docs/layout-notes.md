@@ -691,3 +691,105 @@ GND unconnected **37**; +3V3 **28** (excluded from table intent).
 
 Scripts: `PCB/sdr-repeater/scripts/fix_in2_unconnected_v1.py` (In2/In4 + widen), `fix_in2_unconnected_v2.py` / `v3.py` (incremental keep-if-better). Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
 
+## SH1/SH4 re-place + route (from `7af9d26`)
+
+Goal: re-place SH4 VHF PA match tight around U2 (mirror SH2 UHF), SH1 VHF LPF + FL1 as
+straight chains, clear RF corridors, route PA_VHF_OUT north (no vias), then remaining
+signal stubs. **Shorts must stay 0** (revert any step that raises shorts).
+
+### Placement
+
+| Can | Change |
+|-----|--------|
+| **SH4** | Out match C20/C21/L8/C24/L9/L10/C26/C27 north of U2; L6/L7 choke south; bias/Q/R/NTC to edges |
+| **SH1** | VHF LPF C28–L11–C29/C30–L12–C31/C32–L13–C33/C34 chain; FL1 north of ladder |
+
+Inductor **90°**: L6@0/L7@90, L8@90/L9@0/L10@90, L11@0/L12@90/L13@0.
+
+### PA_MATCH ≤ 5 mm (U2 RF → first hop)
+
+| Check | Value |
+|-------|------:|
+| Max first-hop | **4.87 mm** |
+| U2 → C20 | 1.89 mm |
+| U2 → C21 | 4.34 mm |
+| U2 → L8 | 2.57 mm |
+| U2 → L7 | 4.87 mm |
+
+### Before → after
+
+| Type | Before (`7af9d26`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | 0 |
+| unconnected_items | 198 | 199 |
+| courtyards_overlap | 1 | 0 |
+| clearance | 254 | 239 |
+| track_width | 127 | 109 |
+| solder_mask_bridge | 199 | 199 |
+| tracks_crossing | 0 | 0 |
+
+### Routes kept
+
+- `SH4 place`
+- `SH1 place`
+- `rip`
+- `PA_MATCH C20/C21/L7/C24/C26/L6`
+- `PA_VHF_OUT`
+- `PA_UHF_OUT`
+- `Net-(D2-K) partial`
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 7 | `+5V` |
+| 6 | `Net-(U11-C1)` |
+| 5 | `Net-(U10-C1)` |
+| 4 | `Net-(C31-Pad2)` |
+| 4 | `VHF/UHF-OUT` |
+| 4 | `Net-(C29-Pad2)` |
+| 3 | `BAND_SEL` |
+| 3 | `VHF` |
+| 3 | `RF_PA_ENABLE_VHF` |
+| 3 | `Net-(D1-K)` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `RF_OUT` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q2-D)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(Q5-D)` |
+| 2 | `Net-(Q6-D)` |
+| 2 | `Net-(U5-RFC)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(U9-AIN2)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(U9-AIN1)` |
+| 2 | `Net-(Q1-D)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(U1-V_{EN2})` |
+| 2 | `Net-(U2-V_{EN1})` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `RF_PA_ENABLE_UHF` |
+| 2 | `Net-(U2-V_{EN2})` |
+| 2 | `Net-(D1-A)` |
+| 2 | `Net-(D2-K)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 1 | (46 nets — see DRC JSON) |
+
+GND unconnected **31**; +3V3 **28**.
+
+### Gates
+
+| Check | Status |
+|-------|--------|
+| shorting_items | **0** |
+| courtyards_overlap | **0** |
+| PA_VHF_OUT / PA_UHF_OUT vias | **0** (policy) |
+| PA_MATCH first hop ≤5 mm | yes |
+
+Script: `PCB/sdr-repeater/scripts/fix_sh1_sh4_replace_route_v1.py`.
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
