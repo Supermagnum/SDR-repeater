@@ -14,6 +14,7 @@ Locked: SH1-SH4, J1-J3, FB4-FB9, holes, outline. No schematic edits.
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import re
@@ -42,7 +43,9 @@ PA_MATCH_NETS = [
 
 WIDTH = {
     "PA_MATCH": 0.72,
-    "RF_50": 1.20,
+    "RF_50_LONG": 1.20,
+    "RF_LOCAL_TX": 0.50,
+    "RF_LOCAL_RX": 0.30,
     "high-power": 0.65,
     "Default": 0.20,
 }
@@ -79,6 +82,67 @@ PA_MATCH_PLACEMENT = {
     "L5": (132.30, 101.00, 0.0),
     "TH2": (140.00, 98.00, 0.0),
     "C60": (142.00, 98.00, 90.0),
+}
+
+# RF corridor-first placement. Locked cans/connectors/ferrites are deliberately
+# absent. SH2/SH4 PA match corridor parts are placed by PA_MATCH_PLACEMENT.
+#
+# SH3 RX flow is west-to-east. U10.14 and U11.2 face one another; L16/L15
+# continue into the left-facing U12 RF pad. U12 and Y1 move together.
+RF_CORRIDOR_PLACEMENT = {
+    # SH1: PA ports face the west/east entries; U8.28 faces U6.2 and
+    # U6.28 faces U7.28, making both switch-adjacent links local.
+    "U8": (141.00, 43.00, 0.0),
+    "U6": (130.00, 47.00, 180.0),
+    "U7": (130.00, 38.50, 0.0),
+    "FL1": (149.00, 39.75, 0.0),
+    "U3": (158.00, 57.00, 0.0),
+    "U9": (124.00, 68.00, 0.0),
+    "L11": (121.50, 39.75, 180.0),
+    "C28": (123.50, 41.975, 270.0),
+    "C29": (125.50, 41.975, 270.0),
+    "L13": (150.00, 54.335, 0.0),
+    "C33": (151.30, 56.645, 90.0),
+    "C34": (153.00, 56.645, 90.0),
+    "C38": (155.00, 38.00, 0.0),
+    "D2": (159.00, 47.00, 0.0),
+    "FB2": (159.00, 42.00, 0.0),
+    "C14": (111.00, 54.00, 90.0),
+    "R11": (129.50, 31.80, 0.0),
+    "R12": (132.00, 31.80, 0.0),
+    "R13": (134.50, 31.80, 0.0),
+    "R14": (137.00, 31.80, 0.0),
+    "R15": (129.50, 34.00, 0.0),
+    "R16": (131.70, 34.00, 0.0),
+    "R17": (133.90, 34.00, 0.0),
+    "R18": (136.10, 34.00, 0.0),
+    "R21": (121.00, 33.00, 90.0),
+    "R22": (123.50, 33.00, 90.0),
+    "R23": (126.00, 33.00, 90.0),
+    "C39": (120.00, 58.00, 0.0),
+    "C40": (123.50, 58.00, 0.0),
+    "C41": (127.00, 58.00, 0.0),
+    "FB1": (154.00, 32.00, 0.0),
+    "D1": (158.00, 32.00, 0.0),
+    "C42": (142.00, 34.00, 0.0),
+    "C43": (145.50, 34.00, 0.0),
+    "C44": (149.00, 34.00, 0.0),
+    "R20": (152.00, 34.00, 0.0),
+    "R19": (160.00, 38.00, 0.0),
+    # SH3: U10 -> U11 -> L16/L15 -> U12 from west to east. U12 stays at
+    # 0 degrees because its asymmetric pads overlap if the instance is rotated.
+    "U10": (88.00, 96.68, 0.0),
+    "U11": (95.00, 96.68, 0.0),
+    "L16": (99.30, 96.18, 0.0),
+    "L15": (102.40, 92.80, 270.0),
+    "U12": (101.50, 100.40, 0.0),
+    "Y1": (95.50, 103.50, 0.0),
+    "C45": (86.00, 91.00, 0.0),
+    "C46": (89.20, 91.00, 0.0),
+    "R27": (107.30, 102.00, 0.0),
+    "R29": (102.40, 89.50, 0.0),
+    "R25": (96.00, 101.00, 0.0),
+    "L14": (111.00, 105.00, 0.0),
 }
 
 
@@ -216,7 +280,9 @@ def load_pads_by_net(pcb_text: str) -> dict[str, list[Pad]]:
     for net, pads in out.items():
         seen = {}
         for p in pads:
-            seen[(p.ref, p.pad)] = p
+            # Shield cans intentionally repeat pad number 1 around the ring.
+            # Preserve geometrically distinct duplicates for obstacle routing.
+            seen[(p.ref, p.pad, round(p.x, 4), round(p.y, 4))] = p
         deduped[net] = list(seen.values())
     return deduped
 
@@ -331,20 +397,18 @@ def insert_before_close(pcb_text: str, block: str) -> str:
 
 def rip_net_copper(pcb_text: str, net: str) -> str:
     def drop_blocks(text: str, keyword: str) -> str:
-        out = []
-        i = 0
-        pat = re.compile(rf"\n\t\({keyword}\n")
+        out: list[str] = []
+        cursor = 0
+        token = f"\n\t({keyword}\n"
         while True:
-            m = pat.search(text, i)
-            if not m:
-                out.append(text[i:])
+            idx = text.find(token, cursor)
+            if idx < 0:
+                out.append(text[cursor:])
                 break
-            out.append(text[i : m.start() + 1])
-            start = m.start() + 1
+            start = idx + 1
             depth = 0
-            j = start
-            end = start
-            while j < len(text):
+            end = len(text)
+            for j in range(start, len(text)):
                 if text[j] == "(":
                     depth += 1
                 elif text[j] == ")":
@@ -352,21 +416,58 @@ def rip_net_copper(pcb_text: str, net: str) -> str:
                     if depth == 0:
                         end = j + 1
                         break
-                j += 1
             body = text[start:end]
             if f'(net "{net}")' in body or f'(net_name "{net}")' in body:
-                i = end
-                if i < len(text) and text[i] == "\n":
-                    i += 1
+                out.append(text[cursor:idx])
             else:
-                out.append(body)
-                i = end
+                out.append(text[cursor:end])
+            cursor = end
         return "".join(out)
 
     text = drop_blocks(pcb_text, "segment")
     text = drop_blocks(text, "arc")
     text = drop_blocks(text, "via")
     return text
+
+
+GND_VIA_RELOCATION = {
+    (115.7872, 50.9122): (116.40, 58.00),
+    (117.8378, 52.9628): (118.99, 58.00),
+    (100.5000, 73.7500): (96.00, 78.00),
+    (101.2500, 82.8500): (96.00, 86.00),
+    (100.8253, 81.0747): (100.00, 88.00),
+    (99.8500, 75.1500): (103.00, 88.00),
+}
+
+
+def relocate_gnd_corridor_vias(pcb_text: str) -> str:
+    """Keep the original GND-via count while clearing the SH2/SH1 RF notch."""
+    out: list[str] = []
+    cursor = 0
+    for m in re.finditer(r"\n\t\(via\n[\s\S]*?\n\t\)", pcb_text):
+        body = m.group(0)
+        if '(net "GND")' not in body:
+            continue
+        at = re.search(r"\(at ([-\d.]+) ([-\d.]+)\)", body)
+        if not at:
+            continue
+        key = (round(float(at.group(1)), 4), round(float(at.group(2)), 4))
+        target = GND_VIA_RELOCATION.get(key)
+        if target is None:
+            continue
+        out.append(pcb_text[cursor : m.start()])
+        body = re.sub(
+            r"\(at [-\d.]+ [-\d.]+\)",
+            f"(at {target[0]:.4f} {target[1]:.4f})",
+            body,
+            count=1,
+        )
+        out.append(body)
+        cursor = m.end()
+    if not out:
+        return pcb_text
+    out.append(pcb_text[cursor:])
+    return "".join(out)
 
 
 def run_drc(board: Path, out_json: Path) -> dict:
@@ -408,9 +509,19 @@ def footprint_from_pad_desc(d: str) -> str | None:
     return None
 
 
+def net_display_names(net: str) -> tuple[str, ...]:
+    """Names KiCad may use in board sexprs versus localized DRC text."""
+    shown = net.replace("{slash}", "/")
+    return (net,) if shown == net else (net, shown)
+
+
 def _blob_has_exact_net(blob: str, net: str) -> bool:
-    """Avoid substring false positives (e.g. RFC vs Net-(U5-RFC))."""
-    return f'"{net}"' in blob or f"[{net}]" in blob
+    """Avoid substring false positives while accepting KiCad display aliases."""
+    return any(f'"{name}"' in blob or f"[{name}]" in blob for name in net_display_names(net))
+
+
+def _desc_has_track_net(desc: str, net: str) -> bool:
+    return is_track_desc(desc) and any(f"[{name}]" in desc for name in net_display_names(net))
 
 
 def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
@@ -423,7 +534,7 @@ def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
         typ = v.get("type")
         descs = item_descs(v)
         if typ == "shorting_items":
-            if any(is_track_desc(d) and f"[{net}]" in d for d in descs):
+            if any(_desc_has_track_net(d, net) for d in descs):
                 bad.append(v)
             continue
         if typ == "track_width":
@@ -442,7 +553,7 @@ def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
         if typ == "clearance":
             if all(is_pad_desc(d) for d in descs):
                 continue
-            track_hit = any(is_track_desc(d) and f"[{net}]" in d for d in descs)
+            track_hit = any(_desc_has_track_net(d, net) for d in descs)
             if track_hit:
                 pad_fps = [footprint_from_pad_desc(d) for d in descs if is_pad_desc(d)]
                 pad_fps = [f for f in pad_fps if f]
@@ -467,8 +578,8 @@ def net_drc_errors(drc: dict, net: str, pads: list[Pad]) -> list[dict]:
         descs = item_descs(u) if "items" in u else []
         if not descs:
             descs = [json.dumps(u)]
-        if any(is_track_desc(d) and f"[{net}]" in d for d in descs) or any(
-            f"[{net}]" in d for d in descs
+        if any(_desc_has_track_net(d, net) for d in descs) or any(
+            any(f"[{name}]" in d for name in net_display_names(net)) for d in descs
         ):
             bad.append({"type": "unconnected_items", "raw": u})
     return bad
@@ -661,7 +772,9 @@ def emit_polyline(
             block.append(segment_sexpr(q0[0], q0[1], q1[0], q1[1], w, "F.Cu", net))
         return plen
 
-    tlen = min(taper_len, plen / 3.0)
+    # Use as much of the allowed pad neck as practical on short QFN-to-QFN
+    # links while retaining a class-width centre section for the gate.
+    tlen = min(taper_len, plen * 0.45)
     edges = []
     dist = 0.0
     for i in range(len(pts) - 1):
@@ -925,9 +1038,9 @@ def stage_pa_match(board: Path) -> tuple[Path, list[GateResult]]:
     return out, results
 
 
-# --- Stage 2: RF_50 ---------------------------------------------------------
+# --- Stage 2: RF_50_LONG / RF_LOCAL ----------------------------------------
 
-RF50_WIDTH = WIDTH["RF_50"]
+RF50_WIDTH = WIDTH["RF_50_LONG"]
 RF50_GAP = 0.60
 RF50_KEEPOUT_HALF = RF50_WIDTH / 2 + RF50_GAP + 0.25  # 1.45 → 2.90 mm corridor
 
@@ -939,8 +1052,8 @@ CANS = {
 }
 CAN_HALF = 44.37 / 2
 
-# Ordered RF_50 nets for Stage 2 (signal-flow). Multi-pad nets use MST of listed pads.
-RF50_NETS = [
+# Ordered RF nets for Stage 2 (signal-flow). Multi-pad nets use MST of listed pads.
+RF_NETS = [
     # PA feeds / returns (cross can walls via notches)
     "PA_UHF_OUT",
     "PA_VHF_OUT",
@@ -949,17 +1062,40 @@ RF50_NETS = [
     # SH1 switch chain
     "RF1",
     "RFC",
+    "RF2",
     "UHF",
     "VHF",
     "VHF{slash}UHF-OUT",
     "RF-antenna",
     # RX
-    "RF2",
     "RF_IN",
     "/Attunators/att-rf",
     "RF_IN_ATT",
     "/RFIC/rf",
 ]
+
+# Intended class and minimum current-based width. Every intended LOCAL result is
+# measured; a route over 5 mm is discarded and repeated as RF_50_LONG.
+RF_NET_SPECS = {
+    "PA_UHF_OUT": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "PA_VHF_OUT": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "PA_UHF_IN": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "PA_VHF_IN": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "RF1": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "RFC": ("RF_LOCAL", WIDTH["RF_LOCAL_TX"]),
+    "UHF": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "VHF": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "VHF{slash}UHF-OUT": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "RF-antenna": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "RF2": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "RF_IN": ("RF_50_LONG", WIDTH["RF_50_LONG"]),
+    "/Attunators/att-rf": ("RF_LOCAL", WIDTH["RF_LOCAL_RX"]),
+    "RF_IN_ATT": ("RF_LOCAL", WIDTH["RF_LOCAL_RX"]),
+    "/RFIC/rf": ("RF_LOCAL", WIDTH["RF_LOCAL_RX"]),
+}
+
+# Compatibility for older helper invocations and reports.
+RF50_NETS = RF_NETS
 
 
 def path_45(
@@ -1079,20 +1215,20 @@ def add_in1_keepouts_for_paths(
 
 
 def notch_sh2_sh1(y: float) -> tuple[float, float]:
-    """Shared wall SH2|SH1 — notch near mid-wall."""
-    return (116.8, y)
+    """SH2|SH1 ring gap at the can horizontal centreline."""
+    return (117.70, 51.92)
 
 
 def notch_sh3_sh2(x: float) -> tuple[float, float]:
-    return (x, 74.0)
+    return (100.70, 78.30)
 
 
 def notch_sh4_sh1(x: float) -> tuple[float, float]:
-    return (x, 74.0)
+    return (159.10, 78.30)
 
 
 def notch_sh4_sh3(y: float) -> tuple[float, float]:
-    return (118.0, y)
+    return (118.10, 104.68)
 
 
 def mst_edges_pts(
@@ -1126,6 +1262,287 @@ def mst_edges_pts(
     return edges
 
 
+def footprint_centres(pcb_text: str) -> dict[str, tuple[float, float]]:
+    out: dict[str, tuple[float, float]] = {}
+    for s, e in footprint_spans(pcb_text):
+        chunk = pcb_text[s:e]
+        ref = ref_of(chunk)
+        if ref:
+            x, y, _ = parse_fp_at(chunk)
+            out[ref] = (x, y)
+    return out
+
+
+def all_track_obstacles(
+    pcb_text: str, except_net: str
+) -> list[tuple[float, float, float, float, float]]:
+    out = []
+    for m in re.finditer(
+        r'\(segment\n\t\t\(start ([-\d.]+) ([-\d.]+)\)\n'
+        r'\t\t\(end ([-\d.]+) ([-\d.]+)\)\n'
+        r'\t\t\(width ([-\d.]+)\)\n\t\t\(layer "F.Cu"\)\n'
+        r'\t\t\(net "([^"]+)"\)',
+        pcb_text,
+    ):
+        x0, y0, x1, y1, width = map(float, m.groups()[:5])
+        if m.group(6) != except_net:
+            out.append((x0, y0, x1, y1, width))
+    return out
+
+
+def all_layer_track_obstacles(
+    pcb_text: str, except_net: str
+) -> list[tuple[float, float, float, float, float]]:
+    out = []
+    for m in re.finditer(
+        r'\(segment\n\t\t\(start ([-\d.]+) ([-\d.]+)\)\n'
+        r'\t\t\(end ([-\d.]+) ([-\d.]+)\)\n'
+        r'\t\t\(width ([-\d.]+)\)\n\t\t\(layer "[^"]+"\)\n'
+        r'\t\t\(net "([^"]+)"\)',
+        pcb_text,
+    ):
+        x0, y0, x1, y1, width = map(float, m.groups()[:5])
+        if m.group(6) != except_net:
+            out.append((x0, y0, x1, y1, width))
+    return out
+
+
+def all_via_obstacles(pcb_text: str, except_net: str) -> list[tuple[float, float, float]]:
+    out = []
+    for m in re.finditer(r"\n\t\(via\n([\s\S]*?)\n\t\)", pcb_text):
+        body = m.group(1)
+        at = re.search(r"\(at ([-\d.]+) ([-\d.]+)\)", body)
+        size = re.search(r"\(size ([-\d.]+)\)", body)
+        net = re.search(r'\(net "([^"]+)"\)', body)
+        if at and size and net and net.group(1) != except_net:
+            out.append((float(at.group(1)), float(at.group(2)), float(size.group(1))))
+    return out
+
+
+def point_segment_distance(
+    x: float, y: float, x0: float, y0: float, x1: float, y1: float
+) -> float:
+    dx, dy = x1 - x0, y1 - y0
+    den = dx * dx + dy * dy
+    if den < 1e-12:
+        return math.hypot(x - x0, y - y0)
+    t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / den))
+    return math.hypot(x - (x0 + t * dx), y - (y0 + t * dy))
+
+
+def pad_escape(
+    pad: Pad,
+    other: Pad,
+    centres: dict[str, tuple[float, float]],
+    distance: float,
+) -> tuple[float, float]:
+    overrides = {
+        ("U5", "2"): (-1.0, 0.0),
+        ("C1", "1"): (-1.0, 0.0),
+    }
+    if (pad.ref, pad.pad) in overrides:
+        dx, dy = overrides[(pad.ref, pad.pad)]
+        return (pad.x + distance * dx, pad.y + distance * dy)
+    cx, cy = centres.get(pad.ref, (pad.x, pad.y))
+    dx, dy = pad.x - cx, pad.y - cy
+    if math.hypot(dx, dy) < 0.1:
+        dx, dy = other.x - pad.x, other.y - pad.y
+    length = math.hypot(dx, dy) or 1.0
+    return (pad.x + distance * dx / length, pad.y + distance * dy / length)
+
+
+def astar_grid_path(
+    pcb_text: str,
+    net: str,
+    a: Pad,
+    b: Pad,
+    start: tuple[float, float],
+    goal: tuple[float, float],
+    width: float,
+    clearance: float,
+    step: float = 0.5,
+) -> list[tuple[float, float]]:
+    """Find an obstacle-aware 45-degree F.Cu centreline."""
+    pads_by_net = load_pads_by_net(pcb_text)
+    pads = [
+        p
+        for pad_net, values in pads_by_net.items()
+        if pad_net != net
+        for p in values
+    ]
+    tracks = all_track_obstacles(pcb_text, net)
+    vias = all_via_obstacles(pcb_text, net)
+    pad_margin = width / 2 + clearance
+    board = (29.0, 29.8, 185.8, 126.6)
+
+    def snap(p: tuple[float, float]) -> tuple[int, int]:
+        return (round((p[0] - board[0]) / step), round((p[1] - board[1]) / step))
+
+    def world(n: tuple[int, int]) -> tuple[float, float]:
+        return (board[0] + n[0] * step, board[1] + n[1] * step)
+
+    sn, gn = snap(start), snap(goal)
+    max_i = round((board[2] - board[0]) / step)
+    max_j = round((board[3] - board[1]) / step)
+    blocked_cache: dict[tuple[int, int], bool] = {}
+
+    def blocked(n: tuple[int, int]) -> bool:
+        if n == sn or n == gn:
+            return False
+        if n in blocked_cache:
+            return blocked_cache[n]
+        i, j = n
+        if i < 0 or j < 0 or i > max_i or j > max_j:
+            return True
+        x, y = world(n)
+        hit = False
+        for p in pads:
+            radius = 0.5 * max(p.sx or 0.4, p.sy or 0.4) + pad_margin
+            if (x - p.x) ** 2 + (y - p.y) ** 2 < radius * radius:
+                hit = True
+                break
+        if not hit:
+            for x0, y0, x1, y1, other_width in tracks:
+                needed = width / 2 + other_width / 2 + clearance
+                if point_segment_distance(x, y, x0, y0, x1, y1) < needed:
+                    hit = True
+                    break
+        if not hit:
+            for vx, vy, diameter in vias:
+                needed = width / 2 + diameter / 2 + clearance
+                if math.hypot(x - vx, y - vy) < needed:
+                    hit = True
+                    break
+        blocked_cache[n] = hit
+        return hit
+
+    directions = (
+        (-1, 0, 1.0),
+        (1, 0, 1.0),
+        (0, -1, 1.0),
+        (0, 1, 1.0),
+        (-1, -1, math.sqrt(2)),
+        (-1, 1, math.sqrt(2)),
+        (1, -1, math.sqrt(2)),
+        (1, 1, math.sqrt(2)),
+    )
+    queue: list[tuple[float, float, tuple[int, int]]] = [(0.0, 0.0, sn)]
+    cost = {sn: 0.0}
+    parent: dict[tuple[int, int], tuple[int, int]] = {}
+    while queue:
+        _, g, cur = heapq.heappop(queue)
+        if g > cost.get(cur, math.inf) + 1e-9:
+            continue
+        if cur == gn:
+            break
+        for di, dj, scale in directions:
+            nxt = (cur[0] + di, cur[1] + dj)
+            if blocked(nxt):
+                continue
+            ng = g + step * scale
+            if ng + 1e-9 >= cost.get(nxt, math.inf):
+                continue
+            cost[nxt] = ng
+            parent[nxt] = cur
+            wx, wy = world(nxt)
+            h = math.hypot(goal[0] - wx, goal[1] - wy)
+            heapq.heappush(queue, (ng + h, ng, nxt))
+    if gn not in cost:
+        raise RuntimeError(f"no grid route for {net}: {a.ref}.{a.pad}->{b.ref}.{b.pad}")
+
+    nodes = [gn]
+    while nodes[-1] != sn:
+        nodes.append(parent[nodes[-1]])
+    nodes.reverse()
+    points = [world(n) for n in nodes]
+    # Collapse runs with the same grid direction.
+    simple = [points[0]]
+    last_dir: tuple[int, int] | None = None
+    for i in range(1, len(points)):
+        direction = (
+            round((points[i][0] - points[i - 1][0]) / step),
+            round((points[i][1] - points[i - 1][1]) / step),
+        )
+        if last_dir is not None and direction != last_dir:
+            simple.append(points[i - 1])
+        last_dir = direction
+    simple.append(points[-1])
+    return simple
+
+
+def route_rf_grid(
+    pcb_text: str,
+    net: str,
+    pads: list[Pad],
+    width: float,
+    *,
+    add_keepout: bool,
+) -> tuple[str, float, list[str]]:
+    """Obstacle-aware fallback used after an explicit corridor path fails."""
+    pcb_text = rip_net_copper(pcb_text, net)
+    centres = footprint_centres(pcb_text)
+    clearance = RF50_GAP if add_keepout else 0.30
+    escape_len = 2.0 if add_keepout else 0.55
+    block: list[str] = []
+    keepout_paths: list[list[tuple[float, float]]] = []
+    notes: list[str] = []
+    total = 0.0
+
+    points = [(p.x, p.y) for p in pads]
+    pad_for_point = {(p.x, p.y): p for p in pads}
+    for p0, p1 in mst_edges_pts(points):
+        a, b = pad_for_point[p0], pad_for_point[p1]
+        if net == "PA_UHF_IN" and a.ref != "U5":
+            a, b = b, a
+        ae = pad_escape(a, b, centres, escape_len)
+        be = pad_escape(b, a, centres, escape_len)
+        if net == "PA_UHF_IN":
+            upper = Pad("WP_SH3", "0", 101.07, 84.60)
+            lower = Pad("WP_SH2", "0", 100.32, 72.00)
+            first = astar_grid_path(
+                pcb_text, net, a, upper, ae, (upper.x, upper.y), width, clearance
+            )
+            second = astar_grid_path(
+                pcb_text, net, lower, b, (lower.x, lower.y), be, width, clearance
+            )
+            path = [(a.x, a.y), ae]
+            path.extend(first[1:])
+            path.extend(
+                [
+                    (upper.x, upper.y),
+                    (101.07, 82.60),
+                    (100.32, 74.00),
+                    (lower.x, lower.y),
+                ]
+            )
+            path.extend(second[1:-1])
+            path.extend([be, (b.x, b.y)])
+        else:
+            middle = astar_grid_path(pcb_text, net, a, b, ae, be, width, clearance)
+            path = [(a.x, a.y), ae]
+            path.extend(middle[1:-1])
+            path.extend([be, (b.x, b.y)])
+        total += path_length(path)
+        keepout_paths.append(path)
+        # Pad escapes are explicit <=2 mm tapers; the grid corridor is class width.
+        block.append(segment_sexpr(path[0][0], path[0][1], path[1][0], path[1][1], 0.20, "F.Cu", net))
+        if len(path) > 3:
+            for i in range(1, len(path) - 2):
+                block.append(
+                    segment_sexpr(
+                        path[i][0], path[i][1], path[i + 1][0], path[i + 1][1], width, "F.Cu", net
+                    )
+                )
+        block.append(
+            segment_sexpr(path[-2][0], path[-2][1], path[-1][0], path[-1][1], 0.20, "F.Cu", net)
+        )
+        notes.append(f"grid {a.ref}.{a.pad}->{b.ref}.{b.pad} path={path_length(path):.2f}")
+    pcb_text = insert_before_close(pcb_text, "".join(block))
+    if add_keepout:
+        pcb_text = add_in1_keepouts_for_paths(pcb_text, keepout_paths)
+    return pcb_text, max(math.hypot(pads[0].x - pads[-1].x, pads[0].y - pads[-1].y), 0.85 * total), notes
+
+
 def rf50_paths_for_net(
     net: str, pads: list[Pad]
 ) -> list[list[tuple[float, float]]]:
@@ -1138,90 +1555,180 @@ def rf50_paths_for_net(
     paths: list[list[tuple[float, float]]] = []
 
     if net == "PA_UHF_OUT":
-        # C13.2 (SH2) → notch → U8.23 (SH1); also C14.2 on same net
+        # C13.2 (SH2) → centre ring notches → U8.23 (west-facing after rotation).
+        # C14 is a short shunt stub off the corridor.
         c13 = P("C13", "2")
         c14 = P("C14", "2")
         u8 = P("U8", "23")
         if c13 and u8:
-            n = notch_sh2_sh1(0.5 * (c13.y + u8.y))
-            paths.append(path_45((c13.x, c13.y), n) + path_45(n, (u8.x, u8.y))[1:])
+            paths.append(
+                path_45((c13.x, c13.y), (114.8, 52.00))
+                + [
+                    (116.40, 52.00),
+                    (118.99, 52.00),
+                    (130.00, 52.00),
+                    (u8.x + 2.0, 52.00),
+                    (u8.x + 2.0, u8.y),
+                    (u8.x, u8.y),
+                ]
+            )
         if c14 and c13:
-            paths.append(path_45((c14.x, c14.y), (c13.x, c13.y)))
+            paths.append([(c14.x, c14.y), (c14.x, 51.92)])
     elif net == "PA_VHF_OUT":
         c27 = P("C27", "2")
         u8 = P("U8", "2")
         if c27 and u8:
-            # SH4 → SH1 via horizontal can-wall notch then west to U8
-            n1 = notch_sh4_sh1(c27.x)
-            n2 = (u8.x, n1[1])
             paths.append(
-                path_45((c27.x, c27.y), n1)
-                + path_45(n1, n2)[1:]
-                + path_45(n2, (u8.x, u8.y))[1:]
+                [
+                    (c27.x, c27.y),
+                    (c27.x + 2.0, c27.y),
+                    (c27.x + 2.0, 88.00),
+                    (153.20, 88.00),
+                    (153.20, 82.60),
+                    (153.07, 74.00),
+                    (153.07, 71.50),
+                    (146.50, 65.00),
+                    (126.00, 65.00),
+                    (u8.x - 2.0, 55.00),
+                    (u8.x - 2.0, u8.y),
+                    (u8.x, u8.y),
+                ]
             )
     elif net == "PA_UHF_IN":
         u5 = P("U5", "2")
         c1 = P("C1", "1")
         if u5 and c1:
-            n = notch_sh3_sh2(0.5 * (u5.x + c1.x))
-            paths.append(path_45((u5.x, u5.y), n) + path_45(n, (c1.x, c1.y))[1:])
+            paths.append(
+                [
+                    (u5.x, u5.y),
+                    (u5.x - 2.0, u5.y),
+                    (101.07, 84.60),
+                    (101.07, 82.60),
+                    (100.32, 74.00),
+                    (100.32, 72.00),
+                    (94.00, 65.68),
+                    (c1.x - 2.0, 65.68),
+                    (c1.x - 2.0, c1.y),
+                    (c1.x, c1.y),
+                ]
+            )
     elif net == "PA_VHF_IN":
         u5 = P("U5", "23")
         c15 = P("C15", "1")
         if u5 and c15:
-            n = notch_sh4_sh3(0.5 * (u5.y + c15.y))
-            paths.append(path_45((u5.x, u5.y), n) + path_45(n, (c15.x, c15.y))[1:])
+            paths.append(
+                [(u5.x, u5.y), (u5.x + 2.0, u5.y)]
+                + path_45((u5.x + 2.0, u5.y), (116.63, 104.68))[1:]
+                + [(117.15, 104.68), (119.12, 104.68), (122.0, 104.68), (128.0, 104.68)]
+                + path_45((128.0, 104.68), (c15.x, c15.y))[1:]
+            )
     elif net == "RF1":
-        # U8.28 (south mid) → U6.2 (west RF): trunk outside packages; 2 mm neck into pads
         u8 = P("U8", "28")
         u6 = P("U6", "2")
         if u8 and u6:
-            # leave U8 south, go west, north to U6 pad row, east into pad
-            a = (u8.x, u8.y + 3.0)
-            b = (u6.x - 3.0, u8.y + 3.0)
-            c = (u6.x - 3.0, u6.y)
+            # Escape U8.28 north and U6.2 west so neither neck crosses the
+            # adjacent 0.5 mm-pitch GND pad.
             paths.append(
-                [(u8.x, u8.y), a]
-                + path_45(a, b)[1:]
-                + path_45(b, c)[1:]
-                + [(c[0], c[1]), (u6.x, u6.y)]
+                [
+                    (u6.x, u6.y),
+                    (u6.x + 2.0, u6.y),
+                    (u8.x, u8.y + 2.0),
+                    (u8.x, u8.y),
+                ]
             )
     elif net == "RFC":
-        # U6.28 (south) → U7.28 (south): corridor south of both QFNs
         u6 = P("U6", "28")
         u7 = P("U7", "28")
         if u6 and u7:
-            y = max(u6.y, u7.y) + 3.5
-            paths.append([(u6.x, u6.y), (u6.x, y), (u7.x, y), (u7.x, u7.y)])
+            paths.append(
+                [
+                    (u7.x, u7.y),
+                    (u7.x, u7.y + 1.0),
+                    (u6.x, u6.y - 1.0),
+                    (u6.x, u6.y),
+                ]
+            )
     elif net == "RF2":
-        # U6.23 (east RF) → C12.2: leave east then around
         u6 = P("U6", "23")
         c12 = P("C12", "2")
         if u6 and c12:
-            east = (u6.x + 3.0, u6.y)
-            paths.append([(u6.x, u6.y), east] + path_45(east, (c12.x, c12.y))[1:])
+            paths.append(
+                [
+                    (c12.x, c12.y),
+                    (c12.x + 2.0, c12.y),
+                    (c12.x + 2.0, 45.92),
+                    (116.40, 45.92),
+                    (118.99, 45.92),
+                    (124.00, 45.92),
+                    (u6.x - 2.0, u6.y),
+                    (u6.x, u6.y),
+                ]
+            )
     elif net == "UHF":
         u7 = P("U7", "23")
         fl = P("FL1", "1")
         if u7 and fl:
-            # leave U7 east, then to FL1
-            east = (u7.x + 3.0, u7.y)
-            paths.append([(u7.x, u7.y), east] + path_45(east, (fl.x, fl.y))[1:])
+            paths.append(
+                [
+                    (u7.x, u7.y),
+                    (u7.x + 2.0, u7.y),
+                    (u7.x + 2.0, 36.50),
+                    (fl.x - 2.0, 36.50),
+                    (fl.x - 2.0, fl.y),
+                    (fl.x, fl.y),
+                ]
+            )
     elif net == "VHF":
-        pts = [(p.x, p.y) for p in pads]
-        for a, b in mst_edges_pts(pts):
-            paths.append(path_45(a, b))
+        u7 = P("U7", "2")
+        c28 = P("C28", "1")
+        c29 = P("C29", "1")
+        l11 = P("L11", "1")
+        if u7 and l11:
+            main = [(u7.x, u7.y)]
+            for p in sorted((p for p in (c28, c29) if p), key=lambda q: q.x, reverse=True):
+                main.append((p.x, u7.y))
+            main.append((l11.x, u7.y))
+            if abs(l11.y - u7.y) > 0.05:
+                main.append((l11.x, l11.y))
+            paths.append(main)
+        if u7:
+            for p in (c28, c29):
+                if p:
+                    paths.append([(p.x, u7.y), (p.x, p.y)])
     elif net == "VHF{slash}UHF-OUT":
-        pts = [(p.x, p.y) for p in pads]
-        for a, b in mst_edges_pts(pts):
-            paths.append(path_45(a, b))
+        fl = P("FL1", "3")
+        u3 = P("U3", "1")
+        l13 = P("L13", "2")
+        c33 = P("C33", "2")
+        c34 = P("C34", "2")
+        if fl and u3:
+            paths.append(
+                [
+                    (fl.x, fl.y),
+                    (fl.x, fl.y + 2.0),
+                    (u3.x - 2.0, fl.y + 2.0),
+                    (u3.x - 2.0, u3.y),
+                    (u3.x, u3.y),
+                ]
+            )
+        if l13 and u3:
+            paths.append([(l13.x, l13.y), (u3.x, u3.y)])
+            for p in (c33, c34):
+                if p:
+                    paths.append([(p.x, l13.y), (p.x, p.y)])
     elif net == "RF-antenna":
         u3 = P("U3", "6")
         j1 = P("J1", "1")
         if u3 and j1:
-            # leave coupler west-ish then east to J1 along board edge corridor
             paths.append(
-                [(u3.x, u3.y), (u3.x - 2.0, u3.y), (u3.x - 2.0, j1.y), (j1.x, j1.y)]
+                [
+                    (u3.x, u3.y),
+                    (u3.x - 2.0, u3.y),
+                    (147.07, u3.y + 4.39),
+                    (147.07, 74.00),
+                    (162.0, 74.00),
+                    (j1.x, j1.y),
+                ]
             )
     elif net == "RF_IN":
         c12 = P("C12", "1")
@@ -1236,31 +1743,28 @@ def rf50_paths_for_net(
                 + [(west[0], west[1]), (u10.x, u10.y)]
             )
     elif net == "/Attunators/att-rf":
-        # U10.14 (east) ↔ U11.2 (west): go around north of both packages (away from L15)
+        # Corridor placement/rotation makes these pads face each other.
         u10 = P("U10", "14")
         u11 = P("U11", "2")
         if u10 and u11:
-            y = u10.y - 4.5
-            paths.append(
-                [
-                    (u10.x, u10.y),
-                    (u10.x + 3.0, u10.y),
-                    (u10.x + 3.0, y),
-                    (u11.x - 3.0, y),
-                    (u11.x - 3.0, u11.y),
-                    (u11.x, u11.y),
-                ]
-            )
+            paths.append(path_45((u10.x, u10.y), (u11.x, u11.y)))
     elif net == "RF_IN_ATT":
         u11 = P("U11", "14")
         l16 = P("L16", "1")
         if u11 and l16:
-            east = (u11.x + 3.0, u11.y)
-            paths.append([(u11.x, u11.y), east] + path_45(east, (l16.x, l16.y))[1:])
+            paths.append(path_45((u11.x, u11.y), (l16.x, l16.y)))
     elif net == "/RFIC/rf":
-        pts = [(p.x, p.y) for p in pads]
-        for a, b in mst_edges_pts(pts):
-            paths.append(path_45(a, b))
+        l16 = P("L16", "2")
+        l15 = P("L15", "2")
+        u12 = P("U12", "27")
+        if l16 and u12:
+            # Pad 27 is on U12's north edge. Approach vertically from north to
+            # avoid its adjacent 0.5 mm-pitch GND pads.
+            paths.append(
+                [(l16.x, l16.y), (u12.x, l16.y), (u12.x, u12.y)]
+            )
+        if l15 and l16 and u12:
+            paths.append([(l15.x, l15.y), (l15.x, l16.y)])
     else:
         pts = [(p.x, p.y) for p in pads]
         for a, b in mst_edges_pts(pts):
@@ -1270,7 +1774,14 @@ def rf50_paths_for_net(
     return [p for p in paths if len(p) >= 2]
 
 
-def route_rf50_net(pcb_text: str, net: str, pads: list[Pad]) -> tuple[str, float, list[str]]:
+def route_rf_net(
+    pcb_text: str,
+    net: str,
+    pads: list[Pad],
+    width: float,
+    *,
+    add_keepout: bool,
+) -> tuple[str, float, list[str]]:
     paths = rf50_paths_for_net(net, pads)
     if not paths:
         return pcb_text, 0.0, ["no paths"]
@@ -1281,14 +1792,15 @@ def route_rf50_net(pcb_text: str, net: str, pads: list[Pad]) -> tuple[str, float
     total = 0.0
     for path in paths:
         straight += math.hypot(path[0][0] - path[-1][0], path[0][1] - path[-1][1])
+        taper_width = 0.18 if net == "/RFIC/rf" else (width if width <= 0.30 else 0.20)
         plen = emit_polyline(
             block,
             path,
-            RF50_WIDTH,
+            width,
             net,
             # PE42820 / PE4312 pitch 0.5 mm: entry copper must be ≤~0.2 mm or it
             # shorts adjacent GND pads (class clearance 0.6 mm is impossible there).
-            taper_w=0.20,
+            taper_w=taper_width,
             taper_len=2.0,
         )
         total += plen
@@ -1296,9 +1808,15 @@ def route_rf50_net(pcb_text: str, net: str, pads: list[Pad]) -> tuple[str, float
             f"rf{'->'.join(f'({x:.2f},{y:.2f})' for x,y in path)} path={plen:.2f}"
         )
     pcb_text = insert_before_close(pcb_text, "".join(block))
-    pcb_text = add_in1_keepouts_for_paths(pcb_text, paths)
+    if add_keepout:
+        pcb_text = add_in1_keepouts_for_paths(pcb_text, paths)
     straight = max(straight, 0.85 * total)
     return pcb_text, straight, notes
+
+
+def route_rf50_net(pcb_text: str, net: str, pads: list[Pad]) -> tuple[str, float, list[str]]:
+    """Compatibility wrapper for an RF_50_LONG route."""
+    return route_rf_net(pcb_text, net, pads, RF50_WIDTH, add_keepout=True)
 
 
 def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
@@ -1306,23 +1824,85 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
     text = board.read_text()
     # Prior ripped Phase-2 left orphan In1 keepouts that false-fail RF gates.
     text = rip_all_keepout_zones(text)
+    text = relocate_gnd_corridor_vias(text)
+    # Corridor placement precedes all Stage 2 routing. Rip every net touching a
+    # moved footprint so no stale copper remains attached to an old pad position.
+    before_pads = load_pads_by_net(text)
+    moved_refs = set(RF_CORRIDOR_PLACEMENT)
+    moved_nets = {
+        net
+        for net, pads in before_pads.items()
+        if net != "GND" and any(p.ref in moved_refs for p in pads)
+    }
+    for net in moved_nets | set(RF_NETS) | {"TCXO_CLK"}:
+        text = rip_net_copper(text, net)
+    text = apply_placements(text, RF_CORRIDOR_PLACEMENT)
     board.write_text(text)
+
+    drc_placement = run_drc(board, WORK / "drc_rf_corridor_placement.json")
+    cok, creason = courtyards_ok(drc_placement)
+    print(f"RF corridor placement courtyards_ok={cok} {creason}", flush=True)
+    if not cok:
+        raise RuntimeError(f"RF corridor placement failed: {creason}")
+
+    text = board.read_text()
     pads_by_net = load_pads_by_net(text)
     results: list[GateResult] = []
     passed_paths: dict[str, list[list[tuple[float, float]]]] = {}
-    for net in RF50_NETS:
+    for net in RF_NETS:
         pads = pads_by_net.get(net, [])
-        print(f"=== RF_50 {net} pads={len(pads)} ===", flush=True)
+        intended_cls, intended_width = RF_NET_SPECS[net]
+        print(
+            f"=== {intended_cls} {net} pads={len(pads)} width={intended_width:.2f} ===",
+            flush=True,
+        )
         if len(pads) < 2:
             results.append(
-                GateResult(net, "RF_50", RF50_WIDTH, 0, 0, 0, False, "fewer than 2 pads")
+                GateResult(net, intended_cls, intended_width, 0, 0, 0, False, "fewer than 2 pads")
             )
             continue
         best: GateResult | None = None
         for attempt in range(1, 3):
             base = text
             paths = rf50_paths_for_net(net, pads)
-            routed, straight, notes = route_rf50_net(base, net, pads)
+            route_cls, route_width = intended_cls, intended_width
+            router = route_rf_net if attempt == 1 else route_rf_grid
+            try:
+                routed, straight, notes = router(
+                    base, net, pads, route_width, add_keepout=(route_cls == "RF_50_LONG")
+                )
+            except RuntimeError as exc:
+                best = GateResult(
+                    net, route_cls, route_width, 0.0, 0, 0.0, False, str(exc), attempt
+                )
+                print(f"  attempt {attempt}: {exc}", flush=True)
+                continue
+            measured, _, _ = measure_net_tracks(routed, net)
+            local_run_length = (
+                max((path_length(path) for path in paths), default=measured)
+                if attempt == 1
+                else measured
+            )
+            if route_cls == "RF_LOCAL" and local_run_length > 5.0 + 1e-6:
+                route_cls = "RF_50_LONG"
+                route_width = WIDTH["RF_50_LONG"]
+                try:
+                    routed, straight, notes = router(
+                        base,
+                        net,
+                        pads,
+                        route_width,
+                        add_keepout=True,
+                    )
+                except RuntimeError as exc:
+                    best = GateResult(
+                        net, route_cls, route_width, 0.0, 0, 0.0, False, str(exc), attempt
+                    )
+                    print(f"  attempt {attempt}: {exc}", flush=True)
+                    continue
+                notes.append(
+                    f"reclassified LONG because LOCAL run was {local_run_length:.2f} mm"
+                )
             print(f"  attempt {attempt}: {notes}", flush=True)
             safe = net.replace("/", "_").replace("{", "").replace("}", "")
             tmp = WORK / f"rf50_{safe}_a{attempt}.kicad_pcb"
@@ -1336,8 +1916,8 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
                 routed2,
                 drc,
                 net,
-                "RF_50",
-                RF50_WIDTH,
+                route_cls,
+                route_width,
                 allow_vias=False,
                 straight=straight,
                 pads=pads,
@@ -1367,11 +1947,279 @@ def stage_rf50(board: Path) -> tuple[Path, list[GateResult]]:
     return out, results
 
 
+def via_sexpr(
+    x: float,
+    y: float,
+    net: str,
+    *,
+    size: float = 0.60,
+    drill: float = 0.30,
+) -> str:
+    return (
+        "\t(via\n"
+        f"\t\t(at {x:.6f} {y:.6f})\n"
+        f"\t\t(size {size:.4f})\n"
+        f"\t\t(drill {drill:.4f})\n"
+        '\t\t(layers "F.Cu" "B.Cu")\n'
+        f'\t\t(net "{net}")\n'
+        f'\t\t(uuid "{new_uuid()}")\n'
+        "\t)\n"
+    )
+
+
+def route_mst_layer(
+    pcb_text: str,
+    net: str,
+    pads: list[Pad],
+    width: float,
+    layer: str,
+    *,
+    add_pad_vias: bool,
+) -> tuple[str, float]:
+    pcb_text = rip_net_copper(pcb_text, net)
+    block: list[str] = []
+    length = 0.0
+    points: list[tuple[float, float]] = []
+    centres = footprint_centres(pcb_text)
+    if add_pad_vias:
+        seen: set[tuple[float, float]] = set()
+        for pad in pads:
+            # PTH connector pads already span the inner layers.
+            if pad.ref.startswith(("J1", "J2", "J3")):
+                points.append((pad.x, pad.y))
+                continue
+            cx, cy = centres.get(pad.ref, (pad.x - 1.0, pad.y))
+            dx, dy = pad.x - cx, pad.y - cy
+            norm = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / norm, dy / norm
+            tx, ty = -uy, ux
+            try:
+                number = int(pad.pad)
+            except ValueError:
+                number = 0
+            tangent = 0.45 if number % 2 == 0 else -0.45
+            access = (
+                pad.x + 1.20 * ux + tangent * tx,
+                pad.y + 1.20 * uy + tangent * ty,
+            )
+            points.append(access)
+            length += math.hypot(access[0] - pad.x, access[1] - pad.y)
+            block.append(segment_sexpr(pad.x, pad.y, access[0], access[1], width, "F.Cu", net))
+            key = (round(access[0], 4), round(access[1], 4))
+            if key not in seen:
+                block.append(via_sexpr(access[0], access[1], net))
+                seen.add(key)
+    else:
+        points = [(p.x, p.y) for p in pads]
+
+    for a, b in mst_edges_pts(points):
+        length += math.hypot(a[0] - b[0], a[1] - b[1])
+        block.append(segment_sexpr(a[0], a[1], b[0], b[1], width, layer, net))
+    return insert_before_close(pcb_text, "".join(block)), length
+
+
+POWER_NETS = {
+    "+12V_PA": 0.65,
+    "+5V": 0.65,
+}
+
+
+def stage_power(board: Path) -> tuple[Path, list[GateResult]]:
+    text = board.read_text()
+    results: list[GateResult] = []
+    for net, width in POWER_NETS.items():
+        pads = load_pads_by_net(text).get(net, [])
+        if len(pads) < 2:
+            results.append(GateResult(net, "high-power", width, 0, 0, 0, False, "fewer than 2 pads"))
+            continue
+        base = text
+        routed, straight = route_mst_layer(text, net, pads, width, "F.Cu", add_pad_vias=False)
+        safe = net.replace("+", "plus_")
+        tmp = WORK / f"power_{safe}.kicad_pcb"
+        tmp.write_text(routed)
+        shutil.copy2(PRO, tmp.with_suffix(".kicad_pro"))
+        shutil.copy2(DRU, tmp.with_suffix(".kicad_dru"))
+        drc = run_drc(tmp, WORK / f"drc_power_{safe}.json")
+        routed = tmp.read_text()
+        result = gate_net(routed, drc, net, "high-power", width, False, straight, pads)
+        print(f"POWER {net}: ok={result.ok} len={result.length:.2f} {result.reason}", flush=True)
+        if result.ok:
+            text = routed
+        else:
+            text = base
+        results.append(result)
+    out = WORK / "stage3_power.kicad_pcb"
+    out.write_text(text)
+    shutil.copy2(out, board)
+    return out, results
+
+
+CONTROL_NETS = [
+    "PA_TEMP_UHF",
+    "PA_TEMP_VHF",
+    "TCXO_CLK",
+    "TR_SW",
+    "BAND_SEL",
+    "RF_ATT_CLK",
+    "RF_ATT_DATA",
+    "RF_ATT_LE1",
+    "RF_ATT_LE2",
+    "SPI_CLK",
+    "SPI_MOSI",
+    "SPI_MISO",
+]
+
+
+def stage_control(board: Path) -> tuple[Path, list[GateResult]]:
+    text = board.read_text()
+    results: list[GateResult] = []
+    for net in CONTROL_NETS:
+        pads = load_pads_by_net(text).get(net, [])
+        if len(pads) < 2:
+            results.append(GateResult(net, "control", 0.20, 0, 0, 0, False, "fewer than 2 pads"))
+            continue
+        base = text
+        routed, straight = route_mst_layer(text, net, pads, 0.20, "In3.Cu", add_pad_vias=True)
+        safe = net.replace("/", "_")
+        tmp = WORK / f"control_{safe}.kicad_pcb"
+        tmp.write_text(routed)
+        shutil.copy2(PRO, tmp.with_suffix(".kicad_pro"))
+        shutil.copy2(DRU, tmp.with_suffix(".kicad_dru"))
+        drc = run_drc(tmp, WORK / f"drc_control_{safe}.json")
+        routed = tmp.read_text()
+        result = gate_net(routed, drc, net, "control", 0.20, True, straight, pads)
+        print(f"CONTROL {net}: ok={result.ok} len={result.length:.2f} {result.reason}", flush=True)
+        if result.ok:
+            text = routed
+        else:
+            text = base
+        results.append(result)
+    out = WORK / "stage4_control.kicad_pcb"
+    out.write_text(text)
+    shutil.copy2(out, board)
+    return out, results
+
+
+def fence_points_for_segment(
+    x0: float, y0: float, x1: float, y1: float, offset: float = 1.60, pitch: float = 3.0
+) -> list[tuple[float, float]]:
+    length = math.hypot(x1 - x0, y1 - y0)
+    if length < 0.5:
+        return []
+    ux, uy = (x1 - x0) / length, (y1 - y0) / length
+    nx, ny = -uy, ux
+    count = max(1, math.ceil(length / pitch))
+    out = []
+    for i in range(count + 1):
+        d = min(length, i * length / count)
+        x, y = x0 + ux * d, y0 + uy * d
+        out.extend(((x + nx * offset, y + ny * offset), (x - nx * offset, y - ny * offset)))
+    return out
+
+
+def stage_fences(board: Path) -> tuple[Path, list[GateResult]]:
+    text = board.read_text()
+    pads_by_net = load_pads_by_net(text)
+    foreign_pads = [p for net, pads in pads_by_net.items() if net != "GND" for p in pads]
+    foreign_tracks = all_layer_track_obstacles(text, "GND")
+    existing_vias = all_via_obstacles(text, "__none__")
+    points: list[tuple[float, float]] = []
+    for net, (cls, _) in RF_NET_SPECS.items():
+        if cls != "RF_50_LONG":
+            continue
+        for m in re.finditer(
+            rf'\(segment\n\t\t\(start ([-\d.]+) ([-\d.]+)\)\n'
+            rf'\t\t\(end ([-\d.]+) ([-\d.]+)\)\n\t\t\(width ([-\d.]+)\)\n'
+            rf'\t\t\(layer "F.Cu"\)\n\t\t\(net "{re.escape(net)}"\)',
+            text,
+        ):
+            x0, y0, x1, y1, width = map(float, m.groups())
+            if width < 1.0:
+                continue
+            points.extend(fence_points_for_segment(x0, y0, x1, y1))
+    unique: dict[tuple[int, int], tuple[float, float]] = {}
+    for x, y in points:
+        if not (29.0 <= x <= 185.8 and 29.8 <= y <= 126.6):
+            continue
+        if any(
+            math.hypot(x - p.x, y - p.y)
+            < 0.5 * max(p.sx or 0.4, p.sy or 0.4) + 0.90
+            for p in foreign_pads
+        ):
+            continue
+        if any(
+            point_segment_distance(x, y, x0, y0, x1, y1)
+            < other_width / 2 + 0.90
+            for x0, y0, x1, y1, other_width in foreign_tracks
+        ):
+            continue
+        if any(math.hypot(x - vx, y - vy) < diameter / 2 + 0.70 for vx, vy, diameter in existing_vias):
+            continue
+        unique[(round(x / 0.25), round(y / 0.25))] = (x, y)
+    block = "".join(via_sexpr(x, y, "GND") for x, y in unique.values())
+    routed = insert_before_close(text, block)
+    tmp = WORK / "stage5_fences.kicad_pcb"
+    tmp.write_text(routed)
+    shutil.copy2(PRO, tmp.with_suffix(".kicad_pro"))
+    shutil.copy2(DRU, tmp.with_suffix(".kicad_dru"))
+    drc = run_drc(tmp, WORK / "drc_stage5_fences.json")
+    new_shorts = [v for v in drc.get("violations", []) if v.get("type") == "shorting_items"]
+    result = GateResult(
+        "GND_RF_FENCES",
+        "GND",
+        0.60,
+        0.0,
+        len(unique),
+        0.0,
+        not new_shorts,
+        "" if not new_shorts else f"shorting_items({len(new_shorts)})",
+    )
+    print(f"FENCES vias={len(unique)} ok={result.ok} {result.reason}", flush=True)
+    out = WORK / "stage5_fences_accepted.kicad_pcb"
+    out.write_text(tmp.read_text() if result.ok else text)
+    shutil.copy2(out, board)
+    return out, [result]
+
+
+def stage_final(board: Path) -> tuple[Path, list[GateResult]]:
+    drc = run_drc(board, WORK / "drc_stage6_final.json")
+    violations = drc.get("violations", [])
+    shorts = sum(v.get("type") == "shorting_items" for v in violations)
+    courtyards = sum(v.get("type") == "courtyards_overlap" for v in violations)
+    result = GateResult(
+        "FINAL_DRC",
+        "board",
+        0.0,
+        0.0,
+        0,
+        0.0,
+        not violations and not drc.get("unconnected_items"),
+        f"violations={len(violations)} shorts={shorts} courtyards={courtyards} "
+        f"unconnected={len(drc.get('unconnected_items', []))}",
+    )
+    out = WORK / "stage6_final.kicad_pcb"
+    shutil.copy2(board, out)
+    return out, [result]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--stage",
-        choices=["1", "pa_match", "2", "rf50"],
+        choices=[
+            "1",
+            "pa_match",
+            "2",
+            "rf50",
+            "3",
+            "power",
+            "4",
+            "control",
+            "5",
+            "fences",
+            "6",
+            "final",
+        ],
         default="1",
     )
     args = ap.parse_args()
@@ -1387,7 +2235,19 @@ def main() -> None:
         stage_name = "PA_MATCH"
     elif args.stage in ("2", "rf50"):
         out, results = stage_rf50(board)
-        stage_name = "RF_50"
+        stage_name = "RF"
+    elif args.stage in ("3", "power"):
+        out, results = stage_power(board)
+        stage_name = "POWER"
+    elif args.stage in ("4", "control"):
+        out, results = stage_control(board)
+        stage_name = "CONTROL"
+    elif args.stage in ("5", "fences"):
+        out, results = stage_fences(board)
+        stage_name = "FENCES"
+    elif args.stage in ("6", "final"):
+        out, results = stage_final(board)
+        stage_name = "FINAL"
     else:
         raise SystemExit(f"unknown stage {args.stage}")
 

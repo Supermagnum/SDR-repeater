@@ -284,17 +284,50 @@ RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reass
 | Courtyard | **0** overlaps after placement |
 | Note | VHF out match nets `Net-(C20/C24/C26-Pad2)` are not yet in the PA_MATCH netclass list — add + route before treating Stage 1 as board-complete |
 
-### Stage 2 — RF_50 (in progress)
+### Stage 2 — RF_50_LONG / RF_LOCAL (done)
 
 | Item | Result |
 |------|--------|
 | Cleanup | Removed **191** orphan In1 keepouts left from the ripped prior Phase 2 (they false-failed RF gates) |
 | Pad math | KiCad **Y-down** CCW rotation in `pad_world` (was Y-up; swapped L4 pad1/pad2) |
-| QFN entry | Trunk **1.20 mm**; last **≤2 mm** neck **0.20 mm** into PE42820/PE4312 pads (0.5 mm pitch vs 0.6 mm clearance) |
-| Gates passed | `RF1`, `RFC`, `VHF{slash}UHF-OUT` (**3 / 15** attempted) |
-| Gates failed | PA_UHF/VHF_IN/OUT, UHF, VHF, RF-antenna, RF2, RF_IN, attenuator chain, `/RFIC/rf` — track shorts through foreign pads / dense cans; needs obstacle-aware / part-nudged paths |
-| Gate bugfix | Exact net match so `RFC` no longer inherits `Net-(U5-RFC)` unconnected noise |
+| QFN entry | LONG trunk **1.20 mm**; LOCAL TX **0.50 mm**; LOCAL RX **0.30 mm**; last **≤2 mm** neck **0.18–0.20 mm** where required |
+| Gates passed | **15 / 15** |
+| Gates failed / left unrouted | None |
+| Gate fixes | KiCad display alias `VHF/UHF-OUT` is matched to sexpr name `VHF{slash}UHF-OUT`; copper rip now removes every segment after KiCad reformat |
+| Placement | SH1 switch stack rebuilt: U7 above U6, U8 east, RFC vertical LOCAL corridor, RF2 west corridor and RF1 inter-switch LONG corridor; filter/coupler and bias parts moved off those corridors; SH3 remains U10 → U11 → L16/L15 → U12 |
+| Courtyard | **0** overlaps |
 | Script | `scripts/route_gated_v1.py --stage 2` |
+
+#### RF route inventory
+
+| RF net | Class | Routed length | Explicit widths | Gate |
+|--------|-------|--------------:|-----------------|------|
+| `PA_UHF_OUT` | RF_50_LONG | 47.491 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `PA_VHF_OUT` | RF_50_LONG | 104.584 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `PA_UHF_IN` | RF_50_LONG | 78.632 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `PA_VHF_IN` | RF_50_LONG | 26.756 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `RF1` | RF_50_LONG | 11.111 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `RFC` | RF_LOCAL TX | 3.941 mm | 0.50 mm + 0.20 mm tapers | Pass |
+| `UHF` | RF_50_LONG | 21.563 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `VHF` | RF_50_LONG | 8.300 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `VHF{slash}UHF-OUT` | RF_50_LONG | 35.658 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `RF-antenna` | RF_50_LONG | 28.073 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `RF2` | RF_50_LONG | 18.396 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `RF_IN` | RF_50_LONG | 93.789 mm | 1.20 mm + 0.20 mm tapers | Pass |
+| `/Attunators/att-rf` | RF_LOCAL RX | 3.125 mm | 0.30 mm | Pass |
+| `RF_IN_ATT` | RF_LOCAL RX | 1.575 mm | 0.30 mm | Pass |
+| `/RFIC/rf` | RF_LOCAL RX | 6.524 mm total; longest run 3.931 mm | 0.30 mm + 0.18 mm U12 neck | Pass |
+
+LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched net: both runs are ≤5 mm although their summed copper length is 6.524 mm. In1 keepouts are generated only for LONG routes.
+
+### Stages 3–6 (partial)
+
+| Stage | Passed | Remaining |
+|-------|--------|-----------|
+| 3 — power | `+12V_PA`, 33.794 mm at 0.65 mm | `+5V` obstacle-aware decoupling tree |
+| 4 — PA_TEMP/control | `PA_TEMP_UHF`, `TCXO_CLK`, `TR_SW`, `RF_ATT_LE1`, `RF_ATT_LE2` | `PA_TEMP_VHF`, `BAND_SEL`, `RF_ATT_CLK/DATA`, SPI |
+| 5 — fences/stitching | Multilayer-aware generator implemented; 292-via candidate checked | Candidate rejected by short gate; no new fence vias installed |
+| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | 537 violations and 494 unconnected items; final gate not passed |
 
 ### Phase 2 status (option b) — superseded by routing reset
 

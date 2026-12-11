@@ -519,19 +519,6 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.25,
-        "name": "RF",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "tuning_profile": "",
-        "via_diameter": 1.6,
-        "via_drill": 0.4,
-        "wire_width": 12
-      },
-      {
-        "bus_width": 12,
         "clearance": 0.6,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
@@ -539,11 +526,24 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "high-power",
+        "name": "PA_MATCH",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.65,
+        "track_width": 0.72,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "name": "RF",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 1.6,
         "via_drill": 0.4,
@@ -577,14 +577,52 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "PA_MATCH",
+        "name": "RF_50_LONG",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.72,
+        "track_width": 1.2,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF_LOCAL",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "high-power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.65,
+        "tuning_profile": "",
+        "via_diameter": 1.6,
+        "via_drill": 0.4,
         "wire_width": 12
       }
     ],
@@ -606,25 +644,25 @@
         "RF_50"
       ],
       "Net-(C1-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C10-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C15-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C17-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C3-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C36-Pad2)": [
         "RF_50"
       ],
       "Net-(C6-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(L14-Pad2)": [
         "RF_50"
@@ -680,56 +718,72 @@
     },
     "netclass_patterns": [
       {
-        "netclass": "RF_50",
-        "pattern": "RF_IN.*"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "RF_OUT"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "RF_IN_ATT"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "RF[12]"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "RFC"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "PA_[UV]HF_(IN|OUT)"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "UHF"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "VHF.*"
-      },
-      {
-        "netclass": "RF_50",
-        "pattern": "RF-antenna"
-      },
-      {
-        "netclass": "RF_50",
+        "netclass": "RF_LOCAL",
         "pattern": "/Attunators/att-rf"
       },
       {
-        "netclass": "RF_50",
+        "netclass": "RF_LOCAL",
         "pattern": "/RFIC/rf"
       },
       {
-        "netclass": "high-power",
-        "pattern": "\\\\+12V_PA.*"
+        "netclass": "RF_LOCAL",
+        "pattern": "RF_IN_ATT"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "RF_IN.*"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "RF_OUT"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "RF2"
+      },
+      {
+        "netclass": "RF_LOCAL",
+        "pattern": "RFC"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "PA_[UV]HF_(IN|OUT)"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "UHF"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "VHF.*"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "RF-antenna"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "Net-\\(U5-RFC\\)"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "Net-\\(L14-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C6-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C20-Pad2\\)"
       },
       {
         "netclass": "high-power",
-        "pattern": "\\\\+5V"
+        "pattern": "\\+12V_PA.*"
+      },
+      {
+        "netclass": "high-power",
+        "pattern": "\\+5V"
       },
       {
         "netclass": "high-power",
