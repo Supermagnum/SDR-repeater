@@ -1124,3 +1124,72 @@ A Stage 4 re-pass on `BAND_SEL` / `RF_ATT_DATA` / `SPI_MOSI` / `PA_TEMP_VHF` was
 | 4 Control | Mostly done; residual long nets above |
 | 5 Fences | Done (prior RF fences retained) |
 | 6 Final | Zones refilled; **0** courtyards / **0** shorts; **118** unconnected remain |
+
+## DRU + RF_OUT + stubs (from `530c8cd`)
+
+DRU: 0.20 mm clearance inside `U*` courtyards (class rules exclude U* pairs; courtyard rule applies).
+Neck width floor only inside `U*`; trunks outside require class width. No RF-via clearance exception.
+QFN footprints: `allow_soldermask_bridges` (board per-footprint enable, not global demotion).
+Vias tented both sides. Long thin trunks widened where keep-if-better.
+RF_OUT: In3 corridors blocked by RF_IN_ATT / `/RFIC/rf` / SH1 pad row / via field without shorts;
+left unconnected. SH1 3.6 mm / GND fence blocked by U7 (residual centerline dy≈1.58 mm).
+
+### Before → after
+
+| Type | Before (`530c8cd`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | 0 |
+| unconnected_items | 122 | 126 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 309 | 175 |
+| track_width | 135 | 92 |
+| solder_mask_bridge | 199 | 199 |
+| tracks_crossing | 10 | 14 |
+
+### Routes / fixes kept
+
+- `QFN allow_soldermask_bridges + via tenting`
+- `via move (104.381,87.2)->(103.28,87.20)`
+- `via move (91.5,49.85)->(91.50,48.75)`
+- `via move (85.131,94.169)->(85.13,95.27)`
+- `via move (162.611,78.187)->(162.61,79.29)`
+- `via move (146.912,44.25)->(145.81,44.25)`
+- `via move (135.104,50.4)->(135.10,49.30)`
+- `via move (98.05,110.75)->(99.15,110.75)`
+- `via move (132.5,48.775)->(132.50,47.67)`
+- `via move (154.67,71.5)->(154.67,72.60)`
+- `via move (90.45,50.2)->(90.45,49.10)`
+- `via move (91.5,50.92)->(91.50,52.02)`
+- `via move (92.55,50.2)->(92.55,51.30)`
+- `via move (97.0,110.55)->(97.00,111.65)`
+- `widen VHF/UHF-OUT`
+- `widen RF_IN_ATT`
+- `Net-(U2-V_{EN2})`
+- `Net-(Q1-D)`
+- `Net-(D1-A)`
+- `widen RF-antenna`
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 5 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `RF_OUT` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `+1V8` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 1 | (57 nets) |
+
+GND **24**; +3V3 **13**.
+
+Scripts: `PCB/sdr-repeater/scripts/fix_dru_rfout_stubs_v1.py`, `fix_dru_rfout_stubs_v2.py`.
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
