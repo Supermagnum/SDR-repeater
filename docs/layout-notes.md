@@ -473,3 +473,57 @@ Generated with `kicad-cli` after placement:
 | [docs/img/layout/placement_In2.svg](img/layout/placement_In2.svg) | In2.Cu (can GND pours) |
 | [docs/img/layout/placement_BCu.svg](img/layout/placement_BCu.svg) | B.Cu + mask/fab (mirrored) |
 | [docs/img/layout/placement_3d_top.png](img/layout/placement_3d_top.png) | 3D top render |
+
+---
+
+## Shorts cleared (layout-v1 continuation from e04525f)
+
+Three remaining F.Cu shorts were cleared; related latent shorts that appeared after zone refill were fixed in the same pass. **Final `shorting_items` = 0.**
+
+### Per-net routing
+
+| Net | Approach | Layers / vias | Length / straight | Ratio |
+|-----|----------|---------------|-------------------|------:|
+| **RF1** | Avoid U8 EP: In3 under package; enter pad28 from outside | F stubs + vias (131.20, 64.50) / (133.55, 57.20); In3 w=0.20 | 9.12 / 7.85 mm | **1.16** |
+| **RF_IN** | Wall gap at x≈113 (SH3 north pads); F.Cu to U10.pad2 from west/outside; stay out of SH2/SH4 | F.Cu only (1.20 / 0.25 necks); no RF vias on this final path | 56.25 / 43.83 mm | **1.28** |
+| **PA_UHF_IN** | Immediate drop south of SH3 entry (avoid Y1/U11); In3 around U1; enter C1 from west | F→via (97.0, 111.5) → In3 w=**0.21** → via (91.5, 50.92) → F to C1; GND stitches near both RF vias | 79.69 / 61.97 mm | **1.29** |
+
+`RF_50_LONG` gate **≤1.3×** met for all three. No vias on `PA_UHF_OUT` / `PA_VHF_OUT`.
+
+### In3 stripline width (PA_UHF_IN)
+
+Stackup option (b): In3 between In2 and In4 GND. Dielectric In2→In3 = **0.1 mm** prepreg; In3→In4 = **0.535 mm** core; **b = h1+h2 = 0.635 mm**; εr=4.5; t=0.035 mm.
+
+IPC-2141 symmetric stripline approx: Z = 60/sqrt(εr) * ln(1.9*b/(0.8W+t)).
+
+| W (mm) | Z (Ω) |
+|-------:|------:|
+| 0.20 | ≈51.6 |
+| **0.21** | **≈50.4** |
+| 0.22 | ≈49.3 |
+
+**Used W50_In3 = 0.21 mm** on PA_UHF_IN.
+
+### Collateral clears (same DRC pass)
+
+- `PA_VHF_OUT`: enter U8.pad2 from the **east** (not down the GND pad column).
+- `VHF`→C29: jog so the vertical does not cross the capacitor pad2.
+- C28 moved inside SH1 to (123.4, 59.5, −90°), clear of `PA_UHF_OUT`.
+- C39 moved south (y=64.5) clear of `VHF/UHF-OUT`.
+- GND vias near L16 / RF_IN diagonal nudged off RF copper.
+- RF_IN_ATT flattened on y=96.18 (U11.pad14 → L16.pad1).
+
+### DRC after shorts fix
+
+| Type | Count |
+|------|------:|
+| **shorting_items** | **0** |
+| unconnected_items | 212 |
+| clearance | 242 |
+| solder_mask_bridge | 199 |
+| track_width | 129 |
+| silk_over_copper | 98 |
+| other | (remainder) |
+
+Unconnected are mostly GND island / zone taps and a few control stubs — left for further cleanup without undoing the short fixes. Can plots regenerated: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
