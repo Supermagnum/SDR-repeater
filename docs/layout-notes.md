@@ -793,3 +793,74 @@ GND unconnected **31**; +3V3 **28**.
 
 Script: `PCB/sdr-repeater/scripts/fix_sh1_sh4_replace_route_v1.py`.
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## SH1 ladder + stubs (from `f2ef1dd`)
+
+Finish SH1 VHF LPF / FL1 copper and high-count signal stubs after SH1/SH4 re-place.
+Shunt stubs at signal-pad Y; U10/U11 C1 islands split around pad18; R22/C42 micro-nudges for D1.
+Keep-if-better with refill confirmation; shorts stayed 0.
+
+### Before → after
+
+| Type | Before (`f2ef1dd`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | 0 |
+| unconnected_items | 199 | 171 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 239 | 254 |
+| track_width | 0 | 129 |
+| tracks_crossing | 0 | 6 |
+
+### Routes kept
+
+- `ladder C29/C31/C33/C30/C32`
+- `VHF/UHF-OUT+FL1+C34`
+- `UHF`
+- `VHF+C28`
+- `D1-FB1-R22`
+- `D2-R23-C43`
+- `U10/U11 islands`
+- `U11-R29`
+- `R22_rot0`
+- `C42_rot180`
+- `D1-C42`
+- `U10-R26`
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 7 | `+5V` |
+| 3 | `BAND_SEL` |
+| 3 | `RF_PA_ENABLE_VHF` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `RF_OUT` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q2-D)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(Q5-D)` |
+| 2 | `Net-(Q6-D)` |
+| 2 | `Net-(U5-RFC)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(U9-AIN2)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(U9-AIN1)` |
+| 2 | `Net-(Q1-D)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(U1-V_{EN2})` |
+| 2 | `Net-(U2-V_{EN1})` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `RF_PA_ENABLE_UHF` |
+| 2 | `Net-(U2-V_{EN2})` |
+| 2 | `Net-(D1-A)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 1 | (47 nets) |
+
+GND **33**; +3V3 **28**.
+
+Scripts: `fix_sh1_ladder_stubs_v{1,2,3}.py` (+ follow-up passes).
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
