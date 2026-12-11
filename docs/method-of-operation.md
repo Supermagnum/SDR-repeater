@@ -2,6 +2,8 @@
 
 How the 3U backplane and RF modules are meant to be used. Schematic references below match the live Design C module project (`PCB/sdr-repeater/`).
 
+If you are new to radio, read [radio-repeaters-for-dummies.md](radio-repeaters-for-dummies.md) first, then §2 below for services inside 130–175 MHz and 400–480 MHz.
+
 ---
 
 ## 1. System overview
@@ -30,7 +32,54 @@ The backplane FPGA **U1** (Lattice **LFE5UM-25F**, sheet `fpga-pcie-power`) talk
 
 ---
 
-## 2. Slot / module mapping
+## 2. Radio bands and services
+
+Each RF module tunes one of two hardware ranges at a time:
+
+| Hardware range | Common name | Project default channels |
+|----------------|-------------|--------------------------|
+| **130–175 MHz** | VHF | Amateur **2 metre** (about **144–146 MHz** in ITU Region 1) |
+| **400–480 MHz** | UHF | Amateur **70 cm** (about **432–438 MHz** in this design’s Norway-oriented plan; wider amateur 70 cm exists elsewhere) |
+
+A **repeater** receives on one frequency and retransmits on another so handhelds and mobiles that cannot hear each other directly can still talk through a hilltop or tall site. Which exact channels are legal depends on the country; the lists below are the usual **services that live inside these two spans**, written for readers who are not radio specialists.
+
+**Important:** most of these services need a licence or an assigned channel. The hardware can tune the range; the operator must stay inside the local rules. Allocations also vary by ITU region and national plan.
+
+### 130–175 MHz (VHF)
+
+| Approx. slice | Service | What it is used for |
+|---------------|---------|---------------------|
+| ~138–144 MHz | Land mobile / government (varies by country) | Business, utility, and some public-service voice and data |
+| **144–146 MHz** (Region 1; 144–148 MHz in Regions 2/3) | **Amateur radio (2 m)** | Hobby and emergency-volunteer voice, digital voice, packet/data; many **amateur voice repeaters** sit here |
+| ~146–156 MHz | Land mobile / PMR | Company radios, site security, industrial fleets |
+| **156–162 MHz** | **Maritime VHF** | Ship-to-ship and ship-to-shore; distress/calling (e.g. channel 16); harbour and coastal traffic |
+| ~161.975 / 162.025 MHz | **AIS** | Automatic vessel identity and position broadcasts |
+| ~162–174 MHz | Land mobile | More private and public land-mobile channels (country-specific) |
+
+This design’s **default VHF use** is the amateur **2 m** repeater band. The wider **130–175 MHz** RFIC span also covers marine VHF and many VHF land-mobile assignments where the site is licensed for them.
+
+### 400–480 MHz (UHF)
+
+| Approx. slice | Service | What it is used for |
+|---------------|---------|---------------------|
+| ~400–430 MHz | Land mobile / fixed / radiolocation (mix) | Professional mobile radio and related services; exact use is national |
+| **430–440 MHz** (Region 1; wider in Regions 2/3) | **Amateur radio (70 cm)** | Same roles as 2 m, often for city and portable coverage; many **amateur UHF repeaters** |
+| **446.0–446.2 MHz** (Europe / Region 1) | **PMR446** | Short-range licence-exempt “walkie-talkie” style radios (low power, no individual licence) |
+| **450–470 MHz** | Land mobile / business radio | Commercial fleets, utilities, municipal and industrial radio |
+| Parts of ~380–470 MHz | Public safety / TETRA-class systems (national) | Police, fire, ambulance digital trunked radio in many European plans (often licensed and encrypted) |
+
+This design’s **default UHF use** is the amateur **70 cm** repeater band. The wider **400–480 MHz** span also reaches **PMR446** and common **450–470 MHz** business / land-mobile channels where permitted.
+
+### How this repeater fits those services
+
+- **Primary target in this project:** amateur **2 m** and **70 cm** voice and digital repeaters (and linked networks), as in the main [README](../README.md).
+- **Same hardware ranges** can support other narrowband voice/data modes in VHF/UHF land mobile or PMR446-style operation if the software, filters, power, and **licence** match the service.
+- Modes the software stack is aimed at (FM, M17, DMR, and related digital voice) are listed in the README software sections; the RF module only provides the tunable front end and PA in these two bands.
+- **23 cm** (~1.2 GHz) is a separate, deferred module and is outside these two ranges.
+
+---
+
+## 3. Slot / module mapping
 
 | Module project | Backplane slot | Attenuator LE pins | Backplane nets |
 |----------------|----------------|--------------------|----------------|
@@ -43,7 +92,7 @@ On every module board the two local nets remain `RF_ATT_LE1` and `RF_ATT_LE2` (o
 
 ---
 
-## 3. RX step attenuators (PE4312)
+## 4. RX step attenuators (PE4312)
 
 Each module has **two PE4312** digital step attenuators in the **RX** path only (incoming signal). They are **not** in the TX path.
 
@@ -90,7 +139,7 @@ The PE4312 datasheet specifies safe attenuation state transitions: with RF input
 
 ---
 
-## 4. TX / RX chain and band switching (module 1)
+## 5. TX / RX chain and band switching (module 1)
 
 Design C uses four **PE42820** SPDT switches (**U5–U8**), dual **GRF5604** PAs (**U1** UHF, **U2** VHF), and Heimdall **U12**. Optional GALI-6+ driver is **U4** (DNP by default; TX uses the R30 bypass into the PA-select switch).
 
@@ -130,7 +179,7 @@ Enable the matching `RF_PA_ENABLE_*` line for the selected band only.
 
 ---
 
-## 5. No hot switching (RF switches)
+## 6. No hot switching (RF switches)
 
 The PE42820 devices must **never** change state while TX RF is present. Module TX is about **+37 dBm** (5 W); the PE42820 hot-switch rating is far below that. CW power handling is fine; hot-switching is not.
 
@@ -146,11 +195,11 @@ This applies to **TX→RX**, **RX→TX**, and **band change** (`TR_SW` and `BAND
 
 Typical datasheet-order waits used elsewhere in this repo: PA off margin on the order of **10 µs**, PE42820 settle about **45 µs**. Prefer conservative margins in firmware.
 
-RX PE4312 attenuation changes are exempt from this blanking rule (see §3).
+RX PE4312 attenuation changes are exempt from this blanking rule (see §4).
 
 ---
 
-## 6. SWR and output power detection
+## 7. SWR and output power detection
 
 Sheet `swrfilters` / `swr-volts`. Coupler annotation on the filters sheet: **19 dB**.
 
@@ -204,7 +253,7 @@ Allow ≥ **500 µs** (5τ) after RF is present before trusting a sample; prefer
 
 ---
 
-## 7. Temperature detection
+## 8. Temperature detection
 
 Sheet `swr-volts`, same ADS1118 **U9**.
 
@@ -219,7 +268,7 @@ Read-out: SPI transaction to U9 with `SPI_CS_ADC_N` asserted; select AIN1 or AIN
 
 ---
 
-## 8. Bus formats
+## 9. Bus formats
 
 Pin numbers below are from the module edge connector **J2** nets as laid out on `PCB/sdr-repeater`. Voltage is the rail that powers that bus’s on-module device, or the labelled connector rail for GPIOs.
 
@@ -230,7 +279,7 @@ Pin numbers below are from the module edge connector **J2** nets as laid out on 
 | **SPI** (shared) | `SPI_CLK` B1, `SPI_MOSI` B2, `SPI_MISO` B3, `SPI_CS_N` B4, `SPI_CS_ADC_N` B5 | SPI mode as required by the selected slave | CLK/MOSI/CS: host → module; MISO: module → host | Host / backplane FPGA | **+3V3** (U9 VDD; RFIC SPI also on this connector family via `SPI_SCK` B18 / `NSS` B17) |
 | **I2S** | `I2S_BCLK` B14, `I2S_LRCLK` B15, `I2S_DOUT` C9, `I2S_DIN` C10 | I2S IQ clocks/data | Wired on sheet `rfic` to Heimdall **U12** (`I2S_BCLK`, `I2S_LRCLK`, `I2S_DOUT`; `I2S_DIN` on the bus) | Host FPGA and RFIC share this link over the backplane | Module digital rails present on **J2** (**+3V3**, **+1V8**) |
 | **I2C** | `I2C_SCL` A10, `I2C_SDA` A11 | I²C | SCL: host → module; SDA: bidirectional | Host / backplane FPGA | **+3V3** (EEPROM **U13** VCC) |
-| **Serial attenuator** | `RF_ATT_DATA` B24, `RF_ATT_CLK` B25, plus per-slot LE (see §2) | PE4312 serial (DATA/CLK + LE) | Host → module | Host / backplane FPGA | Same digital rail as other 3.3 V controls |
+| **Serial attenuator** | `RF_ATT_DATA` B24, `RF_ATT_CLK` B25, plus per-slot LE (see §3) | PE4312 serial (DATA/CLK + LE) | Host → module | Host / backplane FPGA | Same digital rail as other 3.3 V controls |
 | **Control GPIO** | `PTT` C2, `TR_SW` C3, `PA_EN` C4, `ANT_SW` C5, `BAND_SEL` C11, `RF_PA_ENABLE_VHF` C12, `RFIC_IRQ_N` C1, `RFIC_RESET_N` B7, `MOD_*` C6–C8, etc. | CMOS GPIO | Mostly host → module; `RFIC_IRQ_N` / `MOD_*` are module → host | Host / FPGA drives outputs; module drives presence/ID/IRQ | Connector rails **+3V3** / **+1V8** as applicable to each net’s drivers |
 
 ### Backplane host link
@@ -243,7 +292,7 @@ Power pins on the module connector (for context): **+5V** A3, **+3V3** A4/A6, **
 
 ---
 
-## 9. Module EEPROM and slot identity
+## 10. Module EEPROM and slot identity
 
 ### EEPROM
 
@@ -306,8 +355,9 @@ Consequence with more than one module fitted: the EEPROMs collide on **0x50** an
 
 ---
 
-## 10. Related documents
+## 11. Related documents
 
+- [radio-repeaters-for-dummies.md](radio-repeaters-for-dummies.md) — beginner intro to repeaters  
 - [PCB/README.md](../PCB/README.md) — module block diagram and longer control tables  
 - [docs/schematic-change-log.md](schematic-change-log.md) — Design C history  
 - [docs/layout-notes.md](layout-notes.md) — layout and reference designator notes  

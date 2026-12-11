@@ -37,12 +37,15 @@
 12. [System Integration Summary](#12-system-integration-summary)
 13. [ZeroMQ transport security (general reference)](docs/ZMQ_TRANSPORT_SECURITY.md)
 14. [Method of operation](docs/method-of-operation.md)
+15. [Radio repeaters for dummies](docs/radio-repeaters-for-dummies.md)
 
 **Wire formats:** [docs/zeromq-messages.md](docs/zeromq-messages.md) — canonical ZeroMQ message reference (repeater IQ/control, gr-ident, LinHT).
 
 **RF hardware:** [docs/RF-modules.md](docs/RF-modules.md) — RFIC, module PCB, backplane, daemon integration.
 
-**Method of operation:** [docs/method-of-operation.md](docs/method-of-operation.md) — backplane slots, attenuators, TX/RX sequencing, SWR and temperature sense, buses, EEPROM programming, and J5 supply ferrite.
+**Method of operation:** [docs/method-of-operation.md](docs/method-of-operation.md) — what the 130–175 MHz and 400–480 MHz bands are used for, backplane slots, attenuators, TX/RX sequencing, SWR and temperature sense, buses, EEPROM programming, and J5 supply ferrite.
+
+**Radio repeaters for dummies:** [docs/radio-repeaters-for-dummies.md](docs/radio-repeaters-for-dummies.md) — plain-language intro (what a repeater is, duplex/offset, 2 m / 70 cm, who uses them).
 
 **Module schematic (Design C):** [docs/schematic-change-log.md](docs/schematic-change-log.md) · PDF [docs/img/design-c-schematic.pdf](docs/img/design-c-schematic.pdf) · KiCad `PCB/sdr-repeater/`. Digi-Key / engineering BOM: [docs/bom.md](docs/bom.md).
 
@@ -74,6 +77,8 @@ The same RFIC is a drop-in replacement for the SX1255 in the [LinHT](https://lin
 ### What is a repeater?
 
 A radio repeater receives a signal on one frequency and simultaneously retransmits it on another, typically from an elevated location such as a hilltop or tall building. This extends the usable range of radio communications far beyond what a handheld or mobile radio could achieve on its own — a portable radio may reach a few kilometres directly, but through a well-sited repeater it can cover tens or hundreds of kilometres.
+
+New to radio? Start with **[Radio repeaters for dummies](docs/radio-repeaters-for-dummies.md)**.
 
 ### What is a repeater network?
 
