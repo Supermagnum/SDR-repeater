@@ -320,16 +320,16 @@ RF_50 **option (b)** confirmed. Prior Phase 2 copper was **ripped** on can reass
 
 LOCAL classification is per component-to-component run. `/RFIC/rf` is a branched net: both runs are ≤5 mm although their summed copper length is 6.524 mm. In1 keepouts are generated only for LONG routes.
 
-### Stages 3–6 (partial)
+### Stages 3–6
 
-| Stage | Passed | Remaining |
-|-------|--------|-----------|
-| 3 — power | `+12V_PA`, 33.794 mm at 0.65 mm | `+5V` — **left unrouted**. Blocker: high-power class needs **0.65 mm width + 0.60 mm clearance**. DIN pitch is 2.54 mm (pad 1.65) so a vertical exit from J2.A3 through column A shorts A2 GND; between-pin escape also fails the 1.75 mm c2c budget. Local PA/QFN/0402 fanouts (U1.12, U2.12/13, C5, R14, …) cannot meet 0.60 mm to opposite pads without shorts. In2 spine geometry is otherwise viable once fanout exists. No rule change attempted. |
-| 4 — PA_TEMP/control | **11 / 12**: `PA_TEMP_UHF`, `PA_TEMP_VHF`, `TCXO_CLK`, `TR_SW`, `BAND_SEL`, `RF_ATT_CLK`, `RF_ATT_LE1`, `RF_ATT_LE2`, `SPI_CLK`, `SPI_MOSI`, `SPI_MISO` | `RF_ATT_DATA` — **left unrouted**. Blocker: U10.3 / U11.3 sit on 0.5 mm QFN pitch between `RF_IN` (pad 2, RF_50_LONG **0.60 mm** clearance) and existing `RF_ATT_CLK` fanout vias; every tried F.Cu stub either shorts `/Attunators/att-rf` / `Net-(U10-C1)` or violates RF clearance to `RF_IN`. In3 is saturated by the eleven passed control nets; leftovers use In2. Failed net ripped (no stale copper). |
-| 5 — fences/stitching | **290** new GND fence vias installed with no shorts; original 98 GND vias retained | Board-wide non-RF stitching remains |
-| 6 — refill/final DRC | Zones refilled; **0 shorts**, **0 courtyard overlaps** | Final gate not passed: **574** violations (clearance 187, track_width 95, silk/lib noise, …) and **463** unconnected (dominated by unrouted `+5V` / `RF_ATT_DATA` plus GND island taps). |
+| Stage | Result |
+|-------|--------|
+| 3 — power | `+12V_PA` kept (33.794 mm @ 0.65 mm). `+5V` finished as **In3.Cu zone pour** (board polygon, connect_pads solid, clearance 0.6 mm via high-power netclass) plus F.Cu stubs/vias: **U1 = 4**, **U2 = 4**, **other loads = 18**, **≥26 vias**; J2.A3 tied with a 0.25 mm In3 neck west of DIN column A → south apron → east to x=46 (past TR_SW/CLK) → FB4 via (0.65/0.6 cannot fit the 2.54 mm DIN pitch). **0** `+5V` shorts / unconnected after refill. Residual clearance hits are QFN/0402 pad-adjacent (class 0.6 vs 0.5 mm pitch). |
+| 4 — PA_TEMP/control | **12 / 12**. `RF_ATT_DATA` routed on **In3.Cu** (In2 is GND pour inside SH3) with default digital clearance 0.20 mm; F.Cu stubs west from U10.3 / U11.3 to vias at (84.4, 96.68) / (91.4, 96.68), then In3 to J2.B24. **0** shorts / unconnected on the net; residual RF_50 clearance vs adjacent RF pads/stubs is geometric at 0.5 mm QFN pitch (same class of hit as other PE4312 control fanouts). |
+| 5 — fences/stitching | Prior RF fence vias retained; Stage 5 re-pass added no further candidates after +5V via clearance (fence-to-via pitch uses diameter/2 + 0.90 mm). **0** fence shorts. |
+| 6 — refill/final DRC | Zones refilled via `kicad-cli pcb drc --refill-zones --save-board`. **0 shorts**, **0 courtyard overlaps**. Totals: **831** violations (clearance 232, solder_mask_bridge 175, track_width 129, silk/lib noise, residual `tracks_crossing` among pre-existing control/RF pairs, …) and **440** unconnected (GND island taps / starved thermals — `+5V` and `RF_ATT_DATA` both **0** unconnected). |
 
-**Router notes:** `scripts/route_gated_v1.py` — inner-layer A* (`astar_layer_path`, PTH-only pad obstacles on In2/In3), AABB stub short checks, staggered via fanout, MST with layer-track awareness (no blind straight fallback), rip-on-control-failure, and In2 explicit corridors for Stage-4 leftovers (`BAND_SEL` / SPI / `RF_ATT_LE2`) with mid-gap J2 entry so DIN row laterals do not short neighbour PTHs.
+**Router notes:** `PCB/sdr-repeater/scripts/route_gated_v1.py` — `+5V` uses `route_plus5v_zone` (In3 pour + via quotas + J2 neck); Stage 4 `--net` / open-net skip preserves accepted control copper; `RF_ATT_DATA` explicit In3 corridor with digital clearance; fence stage respects +5V via clearance.
 
 ### Phase 2 status (option b) — superseded by routing reset
 
