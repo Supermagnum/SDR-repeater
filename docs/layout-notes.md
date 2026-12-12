@@ -1449,3 +1449,59 @@ GND **18**; +3V3 **10**.
 
 Script: `PCB/sdr-repeater/scripts/fix_freeroute_stubs_v2.py`.
 Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.
+
+## Freerouting SES salvage (from `6bab0ab`)
+
+Salvage of `/tmp/sdr-freeroute/board.ses` (prior `-mp 30`, ~55 min). Full
+`ImportSpecctraSES` was unsafe (re-imported `(type protect)` duplicates → 3 shorts,
+and replace-style import wiped nets). This pass **merges** new SES copper only.
+
+### Prior shorts (reverted import)
+
+1. `+5V` C25.1 @ (134.025, 116) × `Net-(U2-V_{EN2})` F.Cu @ x=133.55 — duplicate protect stub
+2–3. `UHF` via/track @ ~(131.15, 59.5) × `VHF` F.Cu @ x=131.25 — SES replace side-effect
+
+### Method
+
+- Mode: **merge-new-copper** (pcbnew merge; skip protect items; skip RF/GND/+3V3)
+- SES nets kept (improved unconnected, no shorts): **26**
+- Rejected: **27**
+- Kept: `+1V8`, `Net-(C35-Pad1)`, `Net-(Q3-D)`, `I2C_SCL`, `I2C_SDA`, `I2S_DOUT`, `I2S_LRCLK`, `NSS`, `Net-(C35-Pad2)`, `Net-(C40-Pad2)`, `Net-(D1-A)`, `Net-(U10-PUP_{1})`, `Net-(U12-MOSI)`, `Net-(U2-V_{EN2})`, `Net-(U6-GND-Pad14)`, `Net-(U7-GND-Pad14)`, `Net-(U8-GND-Pad14)`, `RESET`, `Reverse_vswr`, `SPI_CLK`, `SPI_SCK`, `TCXO_CLK`, `VR_ANA1`, `VR_DIG`, `Net-(L6-Pad2)`, `Net-(U2-V_{EN1})`
+
+### Power vias kept: GND=17 +3V3=2
+
+### DRC
+
+| Type | Before | After |
+|------|-------:|------:|
+| shorting_items | 0 | 0 |
+| tracks_crossing | 0 | 0 |
+| unconnected_items | 120 | 107 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 207 | 236 |
+| track_width | 110 | 110 |
+| solder_mask_bridge | 199 | 199 |
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 4 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(U10-C1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 2 | `Net-(U11-C1)` |
+| 1 | (50 nets) |
+
+GND **18**; +3V3 **10**.
+
+Script: `PCB/sdr-repeater/scripts/fix_freeroute_ses_salvage_v1.py`.
+Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.
