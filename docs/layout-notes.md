@@ -1291,3 +1291,81 @@ Re-routed earlier north of the UHF input match (y≈44.5); not removed.
 
 Scripts: ad-hoc keep-if-better under `/tmp/sdr-rfout*`; `PCB/sdr-repeater/scripts/fix_crossings_rfout_v2.py` (plot helper).
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## RF_OUT in-SH3 + freerouting stubs (from `733bbdc`)
+
+Goal: `RF_OUT` entirely inside **SH3**, length ≤1.3× straight; SH1 netclass audit;
+lock RF copper; Freerouting on non-RF stubs; shorts/`tracks_crossing` stay **0**.
+
+### RF_OUT
+
+Schematic: U12.30 `RF_OUT` → R17 (0R series) → `Net-(U5-RFC)` → U5.28; R15 is DNP
+alternate to `Net-(R11-Pad2)`. U12 and U5 already sit in SH3; R17 was outside at y≈34.
+
+- Moved **R17** into SH3 at **(100.75, 105.60)** orient **270°** (pad1 north / pad2 south)
+- Endpoints: U12.30 (100.749999, 97.9489) → R17.1 (100.75, 105.09)
+- F.Cu tap → via (100.749999, 97.2) → In3 W=**0.21 mm** → via (100.75, 104.54) → F.Cu to R17.1
+- `Net-(U5-RFC)`: R17.2 → F.Cu south/east to existing U5 south via/node (R16 long trunk kept)
+- R15 (DNP) left outside; RF_OUT copper stays in-can (R15 may remain unconnected)
+- Length **8.639 mm** / straight **7.141 mm** / ratio **1.210**
+  (PASS ≤1.3×)
+
+### Netclass audit (SH1 / filter / PA)
+
+- Restored `.kicad_pro` **assignments** from stale `RF_50` → **`RF_50_LONG`** for
+  `VHF`, `UHF`, `VHF{slash}UHF-OUT`, `RF1`/`RF2`, `RF-antenna`, `RF_IN`/`RF_OUT`,
+  `PA_*`, `Net-(U5-RFC)`, `Net-(L14-Pad2)`, …
+- **`RF_LOCAL`**: `/RFIC/rf`, `RF_IN_ATT`, `/Attunators/att-rf`, `RFC`
+- **`PA_MATCH`** (orange plots): `Net-(C1/C3/C6/C10/C15/C17/C20/C24/C26-Pad2)`
+- FL1 pads are on `UHF` / `VHF{slash}UHF-OUT` (already RF_50_LONG); ladder
+  `Net-(C29/C31-Pad2)` remain Default
+- Plot colours: green RF, **orange PA_MATCH**, blue ctrl, red pwr
+
+### Freerouting
+
+- Binary: `/home/haaken/.local/share/kicad/9.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-2.4.1.jar` via Java 25 `/home/haaken/.cursor/extensions/redhat.java-1.58.0-linux-x64/jre/25.0.4.1-linux-x86_64/bin/java`
+- Locked RF tracks/vias/zones before DSN export: (320, 34, 5)
+- Result: {'ok': False, 'reason': 'timeout mp=3'}
+- Fallback stubs (if any): ['Net-(U10-C1)', 'Net-(U11-C1)', 'Net-(Q2-D)', 'Net-(U5-GND-Pad14)', 'Net-(U9-AIN2)']
+- Layer policy after import: keep F.Cu + In3; In2 only outside cans; scrub others
+
+### Power vias kept: GND=15 +3V3=13
+
+### DRC (refill-zones --save-board)
+
+| Type | Before | After |
+|------|-------:|------:|
+| shorting_items | 0 | 0 |
+| tracks_crossing | 0 | 0 |
+| unconnected_items | 128 | 119 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 192 | 199 |
+| track_width | 98 | 98 |
+| solder_mask_bridge | 199 | 199 |
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 4 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(U10-C1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 2 | `Net-(U11-C1)` |
+| 1 | (57 nets) |
+
+GND **17**; +3V3 **10**.
+
+Script: `PCB/sdr-repeater/scripts/fix_rfout_freeroute_v1.py`.
+Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.

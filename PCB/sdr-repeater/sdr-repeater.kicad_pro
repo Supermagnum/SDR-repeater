@@ -638,10 +638,10 @@
         "high-power"
       ],
       "/Attunators/att-rf": [
-        "RF_50"
+        "RF_LOCAL"
       ],
       "/RFIC/rf": [
-        "RF_50"
+        "RF_LOCAL"
       ],
       "Net-(C1-Pad2)": [
         "PA_MATCH"
@@ -659,58 +659,58 @@
         "PA_MATCH"
       ],
       "Net-(C36-Pad2)": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "Net-(C6-Pad2)": [
         "PA_MATCH"
       ],
       "Net-(L14-Pad2)": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "Net-(R11-Pad2)": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "PA_UHF_IN": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "PA_UHF_OUT": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "PA_VHF_IN": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "PA_VHF_OUT": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "RF-antenna": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "RF1": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "RF2": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "RFC": [
-        "RF_50"
+        "RF_LOCAL"
       ],
       "RF_IN": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "RF_IN_ATT": [
-        "RF_50"
+        "RF_LOCAL"
       ],
       "RF_OUT": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "UHF": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "VHF": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "VHF{slash}UHF-OUT": [
-        "RF_50"
+        "RF_50_LONG"
       ],
       "VR_PA": [
         "high-power"
@@ -723,6 +723,9 @@
       ],
       "Net-(C26-Pad2)": [
         "PA_MATCH"
+      ],
+      "Net-(U5-RFC)": [
+        "RF_50_LONG"
       ]
     },
     "netclass_patterns": [
@@ -825,6 +828,10 @@
       {
         "netclass": "PA_MATCH",
         "pattern": "Net-\\(C3-Pad2\\)"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "RF1"
       }
     ]
   },
