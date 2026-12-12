@@ -1505,3 +1505,124 @@ GND **18**; +3V3 **10**.
 
 Script: `PCB/sdr-repeater/scripts/fix_freeroute_ses_salvage_v1.py`.
 Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.
+
+## Freerouting pass 2 (from `60f0d36`)
+
+Second Freerouting pass with **all existing copper fixed** (incl. 26 salvaged nets),
+fence vias, and all zones locked. GND/+3V3 excluded from autoroute network.
+Allowed layers: **F.Cu**, **In3**, **In2 outside cans**. SES merged new-only
+(skip protect/fix duplicates); shorts cleared by deleting only offending new copper.
+
+### Freerouting
+
+- Jar: `/home/haaken/.local/share/kicad/9.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-2.4.1.jar`
+- Java: `/home/haaken/.cursor/extensions/redhat.java-1.58.0-linux-x64/jre/25.0.4.1-linux-x86_64/bin/java`
+- Locked: {'tracks': 708, 'vias': 562, 'fence': 52, 'zones': 65}
+- Runtime: **3936.8 s** (~65.6 min)
+- SES size: 38838
+- Nets kept (new copper): **13**
+- Rejected: **28**
+- Kept: `Net-(D2-A)`, `Net-(Q4-D)`, `Forward_vswr`, `I2S_BCLK`, `Net-(C41-Pad2)`, `Net-(Q1-D)`, `Net-(Q2-D)`, `Net-(Q6-D)`, `Net-(U12-CLK_OUT)`, `Net-(U12-DIO2)`, `Net-(U12-SCK)`, `Net-(U9-AIN2)`, `SPI_CLK`
+- Shorts fixed: {'removed_items': 0, 'nets_partial': [], 'nets_full_reject': []}
+
+### Power: GND via=38 track=2; +3V3 via=0 track=0
+
+### DRC (refill-zones --save-board)
+
+| Type | Before | After |
+|------|-------:|------:|
+| shorting_items | 0 | 0 |
+| tracks_crossing | 0 | 0 |
+| unconnected_items | 107 | 103 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 236 | 251 |
+| track_width | 110 | 110 |
+| solder_mask_bridge | 199 | 199 |
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 4 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(U10-C1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 2 | `Net-(U11-C1)` |
+| 1 | (47 nets) |
+
+GND **15**; +3V3 **12**.
+
+### Remaining unconnected (net + blocker)
+
+- Net-(R11-Pad2): Pad 2 [Net-(R11-Pad2)] av R11 på F.Cu | Pad 1 [Net-(R11-Pad2)] av R15 på F.Cu
+- Net-(R11-Pad2): Pad 1 [Net-(R11-Pad2)] av R13 på F.Cu | Pad 2 [Net-(R11-Pad2)] av R11 på F.Cu
+- RF_OUT: Pad 2 [RF_OUT] av R15 på F.Cu | Spor [RF_OUT] på In3.Cu, lengde 7,3400 mm
+- Net-(U1-V_{EN1}): Pad 2 [Net-(U1-V_{EN1})] av R4 på F.Cu | Pad 16 [Net-(U1-V_{EN1})] av U1 på F.Cu
+- Net-(U1-V_{EN1}): Pad 16 [Net-(U1-V_{EN1})] av U1 på F.Cu | Pad 1 [Net-(U1-V_{EN1})] av C2 på F.Cu
+- GND: Via [GND] på F.Cu - B.Cu | Pad 2 [GND] av C45 på F.Cu
+- GND: Sone [GND] på F.Cu, prioritet 0 | Pad 11 [GND] av U1 på F.Cu
+- GND: Sone [GND] på F.Cu, prioritet 0 | Sone [GND] på F.Cu, prioritet 0
+- GND: Pad 3 [GND] av U5 på F.Cu | Sone [GND] på F.Cu, prioritet 0
+- GND: Pad 24 [GND] av U5 på F.Cu | Sone [GND] på F.Cu, prioritet 0
+- GND: Sone [GND] på F.Cu, prioritet 0 | Pad 3 [GND] av U6 på F.Cu
+- GND: Pad 24 [GND] av U8 på F.Cu | Sone [GND] på F.Cu, prioritet 0
+- GND: Pad 21 [GND] av U8 på F.Cu | Pad 22 [GND] av U8 på F.Cu
+- GND: Sone [GND] på F.Cu, prioritet 0 | Pad 27 [GND] av U8 på F.Cu
+- GND: Sone [GND] på F.Cu, prioritet 0 | Pad 29 [GND] av U8 på F.Cu
+- GND: Pad 14 [GND] av U2 på F.Cu | Sone [GND] på F.Cu, prioritet 0
+- GND: Pad 11 [GND] av U2 på F.Cu | Sone [GND] på F.Cu, prioritet 0
+- GND: Sone [GND] på F.Cu, prioritet 0 | Sone [GND] på In1.Cu, prioritet 0
+- GND: Sone [GND] på F.Cu, prioritet 0 | Sone [GND] på In1.Cu, prioritet 0
+- GND: Via [GND] på F.Cu - B.Cu | Via [GND] på F.Cu - B.Cu
+- Net-(JP1-B): Pad 2 [Net-(JP1-B)] av JP1 på F.Cu | Pad 7 [Net-(JP1-B)] av U13 på F.Cu
+- Net-(JP1-B): Pad 7 [Net-(JP1-B)] av U13 på F.Cu | Pad 1 [Net-(JP1-B)] av R36 på F.Cu
+- +5V: Spor [+5V] på In3.Cu, lengde 4,2000 mm | Spor [+5V] på F.Cu, lengde 0,4000 mm
+- +5V: Pad 1 [+5V] av R8 på F.Cu | Spor [+5V] på F.Cu, lengde 1,1825 mm
+- +5V: Spor [+5V] på F.Cu, lengde 17,0500 mm | Via [+5V] på F.Cu - B.Cu
+- +5V: Via [+5V] på F.Cu - B.Cu | Pad 2 [+5V] av C19 på F.Cu
+- Net-(Q2-D): Spor [Net-(Q2-D)] på F.Cu, lengde 2,1700 mm | Via [Net-(Q2-D)] på F.Cu - B.Cu
+- Net-(Q3-D): Spor [Net-(Q3-D)] på F.Cu, lengde 0,6358 mm | Spor [Net-(Q3-D)] på F.Cu, lengde 0,4636 mm
+- PA_UHF_IN: Spor [PA_UHF_IN] på F.Cu, lengde 0,4200 mm | Spor [PA_UHF_IN] på In3.Cu, lengde 3,5000 mm
+- BAND_SEL: PTH-pad C11 [BAND_SEL] av J2 | Pad 13 [BAND_SEL] av U5 på F.Cu
+- BAND_SEL: Pad 13 [BAND_SEL] av U5 på F.Cu | Pad 13 [BAND_SEL] av U8 på F.Cu
+- BAND_SEL: Pad 13 [BAND_SEL] av U8 på F.Cu | Pad 13 [BAND_SEL] av U7 på F.Cu
+- +3V3: Pad 1 [+3V3] av FB5 på F.Cu | PTH-pad A4 [+3V3] av J2
+- +3V3: Spor [+3V3] på F.Cu, lengde 0,9000 mm | Via [+3V3] på F.Cu - B.Cu
+- +3V3: Spor [+3V3] på F.Cu, lengde 0,7000 mm | Via [+3V3] på F.Cu - B.Cu
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Spor [+3V3] på F.Cu, lengde 1,0607 mm
+- +3V3: Pad 1 [+3V3] av C45 på F.Cu | Via [+3V3] på F.Cu - B.Cu
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Via [+3V3] på F.Cu - B.Cu
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Pad 2 [+3V3] av R7 på F.Cu
+- +3V3: Sone '+3V3_SH1_U6' [+3V3] på In3.Cu, prioritet 10 | Sone '+3V3_SH3_RPACK' [+3V3] på In3.Cu, prioritet 10
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Via [+3V3] på F.Cu - B.Cu
+- +3V3: Sone '+3V3_SH1_U7' [+3V3] på In3.Cu, prioritet 10 | Sone '+3V3_TOP_TEMP' [+3V3] på In3.Cu, prioritet 10
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Spor [+3V3] på F.Cu, lengde 0,9000 mm
+- +3V3: Via [+3V3] på F.Cu - B.Cu | Via [+3V3] på F.Cu - B.Cu
+- Net-(U5-RFC): Spor [Net-(U5-RFC)] på In3.Cu, lengde 27,9900 mm | Pad 2 [Net-(U5-RFC)] av R16 på F.Cu
+- Net-(C37-Pad1): Pad 1 [Net-(C37-Pad1)] av L14 på F.Cu | Pad 1 [Net-(C37-Pad1)] av C37 på F.Cu
+- Net-(C37-Pad1): Pad 1 [Net-(C37-Pad1)] av C37 på F.Cu | Pad 2 [Net-(C37-Pad1)] av R14 på F.Cu
+- Net-(C36-Pad2): Pad 2 [Net-(C36-Pad2)] av C36 på F.Cu | Pad 1 [Net-(C36-Pad2)] av R16 på F.Cu
+- Net-(U9-AIN2): Spor [Net-(U9-AIN2)] på F.Cu, lengde 0,2887 mm | Via [Net-(U9-AIN2)] på F.Cu - B.Cu
+- Net-(U10-P/S): Pad 13 [Net-(U10-P/S)] av U10 på F.Cu | Pad 2 [Net-(U10-P/S)] av R24 på F.Cu
+- Net-(U9-AIN1): Pad 5 [Net-(U9-AIN1)] av U9 på F.Cu | Spor [Net-(U9-AIN1)] på F.Cu, lengde 2,4800 mm
+- RF_PA_ENABLE_VHF: PTH-pad C12 [RF_PA_ENABLE_VHF] av J2 | Spor [RF_PA_ENABLE_VHF] på F.Cu, lengde 1,2500 mm
+- Net-(C20-Pad2): Pad 2 [Net-(C20-Pad2)] av L7 på F.Cu | Spor [Net-(C20-Pad2)] på F.Cu, lengde 2,4500 mm
+- Net-(Q1-D): Spor [Net-(Q1-D)] på F.Cu, lengde 5,6700 mm | Spor [Net-(Q1-D)] på F.Cu, lengde 0,6497 mm
+- Net-(U10-C1): Spor [Net-(U10-C1)] på F.Cu, lengde 0,5000 mm | Spor [Net-(U10-C1)] på F.Cu, lengde 0,5000 mm
+- Net-(U10-C1): Spor [Net-(U10-C1)] på F.Cu, lengde 0,9375 mm | Pad 2 [Net-(U10-C1)] av R26 på F.Cu
+- RF_ATT_DATA: PTH-pad B24 [RF_ATT_DATA] av J2 | Pad 3 [RF_ATT_DATA] av U10 på F.Cu
+- RF_ATT_DATA: Pad 3 [RF_ATT_DATA] av U10 på F.Cu | Pad 3 [RF_ATT_DATA] av U11 på F.Cu
+- Net-(U10-PUP_{1}): Spor [Net-(U10-PUP_{1})] på F.Cu, lengde 0,4728 mm | Spor [Net-(U10-PUP_{1})] på F.Cu, lengde 2,6095 mm
+- PA_UHF_OUT: Spor [PA_UHF_OUT] på F.Cu, lengde 11,8100 mm | Spor [PA_UHF_OUT] på F.Cu, lengde 4,9690 mm
+- … (20 more)
+
+Script: `PCB/sdr-repeater/scripts/fix_freeroute_pass2_v1.py`.
+Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.
