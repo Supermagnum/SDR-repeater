@@ -1,0 +1,18 @@
+(version 1)
+
+# Gate 2: fine rules only inside U5 courtyard (0.8 mm-pitch BGA fanout).
+# Board fab floors remain JLC 4-layer; Default netclass stays 0.2/0.2 outside.
+
+(rule "BGA_U5"
+	(condition "A.insideCourtyard('U5')")
+	(constraint clearance (min 0.1mm))
+	(constraint track_width (min 0.1mm))
+	(constraint via_diameter (min 0.45mm))
+	(constraint hole_size (min 0.2mm))
+)
+
+# Decoupling/coupling under BGA on B.Cu intentionally share U5 courtyard XY.
+(rule "BGA_U5_under_caps_courtyard"
+	(constraint courtyard_clearance (min -1.0mm))
+	(condition "A.Reference == 'U5' && (B.Reference == 'C18' || B.Reference == 'C19' || B.Reference == 'C20' || B.Reference == 'C21')")
+)
