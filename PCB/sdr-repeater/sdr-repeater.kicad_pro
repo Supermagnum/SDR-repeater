@@ -644,25 +644,25 @@
         "RF_50"
       ],
       "Net-(C1-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C10-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C15-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C17-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C3-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(C36-Pad2)": [
         "RF_50"
       ],
       "Net-(C6-Pad2)": [
-        "RF_50"
+        "PA_MATCH"
       ],
       "Net-(L14-Pad2)": [
         "RF_50"
@@ -714,6 +714,15 @@
       ],
       "VR_PA": [
         "high-power"
+      ],
+      "Net-(C20-Pad2)": [
+        "PA_MATCH"
+      ],
+      "Net-(C24-Pad2)": [
+        "PA_MATCH"
+      ],
+      "Net-(C26-Pad2)": [
+        "PA_MATCH"
       ]
     },
     "netclass_patterns": [
@@ -788,6 +797,34 @@
       {
         "netclass": "high-power",
         "pattern": "VR_PA"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C1-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C10-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C15-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C17-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C24-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C26-Pad2\\)"
+      },
+      {
+        "netclass": "PA_MATCH",
+        "pattern": "Net-\\(C3-Pad2\\)"
       }
     ]
   },

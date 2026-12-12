@@ -1193,3 +1193,101 @@ GND **24**; +3V3 **13**.
 
 Scripts: `PCB/sdr-repeater/scripts/fix_dru_rfout_stubs_v1.py`, `fix_dru_rfout_stubs_v2.py`.
 Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
+
+## Crossings + RF_OUT (from `4fafdb8`)
+
+Goal: `tracks_crossing` **0**, restore **PA_MATCH** (orange in plots), `RF_OUT` In3 W50,
+SH1 parallel RF **`VHF`** / **`UHF`** with ≥3.6 mm center-to-center on the parallel trunks.
+
+### Crossings fixed (14 → 0)
+
+Final blockers cleared after intermediate keep-if-better steps (PA_VHF_IN In3 underpass,
+C_narrow on PA_UHF_OUT, Q6-D jog, etc.):
+
+| # | Nets | Layer | Approx xy | Fix |
+|--:|------|-------|-----------|-----|
+| 1 | `Net-(U2-V_{EN2})` × `+5V` | F.Cu | ~(133.02,115) | `+5V` In2 hop under EN2 (vias at 132.45/134.025, y=115) |
+| 2–3 | `Net-(U2-V_{EN1})` × `Net-(Q5-D)` (×2) | F.Cu | ~(126.01,99) | EN1 In2 underpass: via near U2.16, In2 at x=131.2 to R9 (clears Q5-D column and Q4-D) |
+| — | latent `UHF` × `PA_UHF_OUT` | F.Cu | ~(131,58.75) | UHF In3 underpass x=131.15 (y=59.55→46) so PA stub can stay on F.Cu |
+| — | latent `VHF` × U7 GND pads | F.Cu | ~(126.25,55.7) | narrow VHF under U7 to w=0.35 mm |
+
+Earlier of the original 14 (Q1-D, U10/U11 C1 stubs, RF_IN_ATT, PA_VHF_IN×EN/Q5/Q6, D1, …)
+were cleared in prior keep-if-better steps on this branch before the final three.
+
+### Netclass audit
+
+Restored assignments to **PA_MATCH**: `Net-(C1-Pad2)`, `Net-(C3-Pad2)`, `Net-(C6-Pad2)`,
+`Net-(C10-Pad2)`, `Net-(C15-Pad2)`, `Net-(C17-Pad2)`, `Net-(C20-Pad2)`, `Net-(C24-Pad2)`,
+`Net-(C26-Pad2)`.
+SH1 ladder `Net-(C29/C31-Pad2)` remain Default (not PA_MATCH).
+`UHF` / `VHF` / PA RF trunks remain **RF_50**.
+Plot colouring: green RF, **orange PA_MATCH**, blue ctrl, red pwr.
+
+**SH2 thin track:** `Net-(Q1-D)` (Q1 drain → U1.p1). Control/bias — **kept** (not PA match).
+Re-routed earlier north of the UHF input match (y≈44.5); not removed.
+
+### RF_OUT (real net — not `Net-(U5-RFC)`)
+
+`Net-(U5-RFC)` is the R16/R17.2 side trunk (left alone). **RF_OUT** is U12.30 → R15.2 / R17.1.
+
+- F.Cu stub U12.30 (100.75,97.95) → via **(100.75,97.25)** just outside the package
+- In3 stripline W=**0.21 mm** (b=0.635 mm, εr=4.5 → Z≈50 Ω): west to x=99, north to y=90, east to x=141.51, north to y=32.8, east to x=145.49
+- F.Cu stubs via **(141.51,32.8)** → R15.2 and via **(145.49,32.8)** → R17.1
+- GND stitches at transitions: **(98.4,98.4)**, **(142.8,31.5)** (2–4 requested)
+- Length ≈ **115.8 mm** copper; RF_OUT unconnected **0**
+- Collateral to keep 0/0: C19 +1.2 mm (clear EN2), C41 +1.0 mm, C23 → (131.5,117.5) so Q6-D can run on pad-x 131.037; PAEN In2 hop; Q6-D re-route; RF-antenna SH1 exit via In3 under the can wall
+
+### SH1 parallel RF
+
+- Nets: **`VHF`** and **`UHF`**
+- Parallel trunks: VHF near C28 at y≈47.225; UHF F.Cu trunk moved to **y=42.4** (via still at 131.15,46 with In3 riser)
+- Center-to-center spacing: **≈4.83 mm** (≥3.6 mm)
+
+### Before → after
+
+| Type | Before (`4fafdb8`) | After |
+|------|-------------------:|------:|
+| shorting_items | 0 | **0** |
+| tracks_crossing | 14 | **0** |
+| unconnected_items | 126 | 128 |
+| courtyards_overlap | 0 | **0** |
+| clearance | 178 | (see latest DRC) |
+| track_width | 92 | (see latest DRC) |
+| solder_mask_bridge | 199 | 199 |
+
+### Routes / fixes kept
+
+- PA_VHF_IN In3 underpass; east via at x=130.5
+- PA_UHF_OUT C_narrow (horiz w=0.15 / approach w=0.2)
+- EN2 left on F.Cu; +5V In2 hop at y=115; C19 nudged east
+- EN1 fully on In2 between U2 and R9
+- UHF In3 underpass under PA_UHF_OUT; UHF F.Cu trunk at y=42.4
+- VHF narrowed under U7 (w=0.35)
+- RF_OUT In3 W50 U12.30 → R15/R17; Q6-D on x=131.037; C23 south; RF-antenna In3 can exit
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 4 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(U10-C1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 2 | `Net-(U11-C1)` |
+| 1 | (remaining signal nets) |
+
+`RF_OUT` unconnected: **0**. GND / +3V3 island taps remain in the unconnected total.
+
+Scripts: ad-hoc keep-if-better under `/tmp/sdr-rfout*`; `PCB/sdr-repeater/scripts/fix_crossings_rfout_v2.py` (plot helper).
+Plots: `docs/img/layout/can_SH{1,2,3,4}_FCu.png`.
