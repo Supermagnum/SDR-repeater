@@ -1369,3 +1369,83 @@ GND **17**; +3V3 **10**.
 
 Script: `PCB/sdr-repeater/scripts/fix_rfout_freeroute_v1.py`.
 Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.
+
+## Freerouting stubs (from `aae8ca3`)
+
+Goal: SH1 ladder netclass + plot colours; lock RF/fence/zones; real Freerouting
+`-mp 30` (nohup, no kill); GND/+3V3 out of autoroute; shorts/`tracks_crossing` stay **0**.
+
+### SH1 netclass table
+
+| Net | Board class | `.kicad_pro` |
+|-----|-------------|--------------|
+| `Net-(C29-Pad2)` | **RF_50_LONG** | RF_50_LONG |
+| `Net-(C31-Pad2)` | **RF_50_LONG** | RF_50_LONG |
+| `RF-antenna` | **RF_50_LONG** | RF_50_LONG |
+| `RF1` | **RF_50_LONG** | RF_50_LONG |
+| `RF2` | **RF_50_LONG** | RF_50_LONG |
+| `UHF` | **RF_50_LONG** | RF_50_LONG |
+| `VHF` | **RF_50_LONG** | RF_50_LONG |
+| `VHF{slash}UHF-OUT` | **RF_50_LONG** | RF_50_LONG |
+
+- Restored **`Net-(C29-Pad2)`** / **`Net-(C31-Pad2)`** (VHF LPF ladder) → **RF_50_LONG**
+  (were Default → blue in plots).
+- `VHF{slash}UHF-OUT`, `UHF`, `VHF`, FL1 RF pads already **RF_50_LONG**.
+- Plot colouring now prefers **netclass**: RF_50*/RF_LOCAL **green**, PA_MATCH **orange**,
+  ctrl blue, pwr red (name fallback retained).
+
+### Freerouting
+
+- Jar: `/home/haaken/.local/share/kicad/9.0/3rdparty/plugins/app_freerouting_kicad-plugin/jar/freerouting-2.4.1.jar`
+- Java: `/home/haaken/.cursor/extensions/redhat.java-1.58.0-linux-x64/jre/25.0.4.1-linux-x86_64/bin/java`
+  (system `java` 21 cannot load classfile 69)
+- Locked: RF tracks=336, RF/fence vias=81 (fence~47), zones=65, GND/+3V3 copper also locked
+- DSN: RF copper + fence vias + all zones fixed; **GND/+3V3 pins stripped** from network
+- Ran for real: `nohup … -mp 30` → COMPLETED in **3290 s** (~54m 43s), SES **84857** bytes
+  (`/tmp/sdr-freeroute/board.ses`); stopped early after pass 18 (no score improvement since #8;
+  67 items still unconnected inside Freerouting)
+- Import: tracks 1054 → 1470 (scrubbed 209 forbidden-layer segs) → DRC **shorting_items=3**
+  → **reverted** SES copper (shorts must stay 0). Final board = pre-SES + power vias.
+- Layer policy after import (before revert): keep F.Cu + In3; In2 only outside cans
+- Log: `/tmp/sdr-freeroute/freeroute.log`
+
+### Power vias kept: GND=25 +3V3=1
+
+### DRC (refill-zones --save-board)
+
+| Type | Before | After |
+|------|-------:|------:|
+| shorting_items | 0 | 0 |
+| tracks_crossing | 0 | 0 |
+| unconnected_items | 119 | 120 |
+| courtyards_overlap | 0 | 0 |
+| clearance | 199 | 207 |
+| track_width | 98 | 110 |
+| solder_mask_bridge | 199 | 199 |
+
+### Unconnected by net (excl. GND / +3V3)
+
+| Count | Net |
+|------:|-----|
+| 4 | `+5V` |
+| 3 | `BAND_SEL` |
+| 2 | `Net-(R11-Pad2)` |
+| 2 | `Net-(U1-V_{EN1})` |
+| 2 | `Net-(JP1-B)` |
+| 2 | `Net-(Q3-D)` |
+| 2 | `Net-(C37-Pad1)` |
+| 2 | `Net-(C35-Pad1)` |
+| 2 | `Net-(U10-C1)` |
+| 2 | `RF_ATT_DATA` |
+| 2 | `Net-(D2-A)` |
+| 2 | `Net-(Q4-D)` |
+| 2 | `+1V8` |
+| 2 | `SPI_MOSI` |
+| 2 | `PA_TEMP_VHF` |
+| 2 | `Net-(U11-C1)` |
+| 1 | (57 nets) |
+
+GND **18**; +3V3 **10**.
+
+Script: `PCB/sdr-repeater/scripts/fix_freeroute_stubs_v2.py`.
+Plots: `docs/img/layout/can_SH1_FCu.png`, `docs/img/layout/can_SH2_FCu.png`, `docs/img/layout/can_SH3_FCu.png`, `docs/img/layout/can_SH4_FCu.png`.

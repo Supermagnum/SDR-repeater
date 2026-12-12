@@ -726,6 +726,12 @@
       ],
       "Net-(U5-RFC)": [
         "RF_50_LONG"
+      ],
+      "Net-(C29-Pad2)": [
+        "RF_50_LONG"
+      ],
+      "Net-(C31-Pad2)": [
+        "RF_50_LONG"
       ]
     },
     "netclass_patterns": [
@@ -832,6 +838,18 @@
       {
         "netclass": "RF_50_LONG",
         "pattern": "RF1"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "Net-\\(C29-Pad2\\)"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "Net-\\(C31-Pad2\\)"
+      },
+      {
+        "netclass": "RF_50_LONG",
+        "pattern": "Net-\\(C36-Pad2\\)"
       }
     ]
   },
