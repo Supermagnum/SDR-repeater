@@ -69,6 +69,18 @@ The standard 5 W level is the default factory configuration. The 20 W level is s
 
 Higher power (for example 100 W) is an **external amplifier** after the module: about 250 W DC and 150 W of heat do not fit the 72 W slot budget or the module cooling. Switch and filter parts for that level are in [rf-switches-and-filters.md](rf-switches-and-filters.md) §3.
 
+#### Transmit power levels by mode
+
+Each mode has its own power level, set in its settings window (FM SET, M17 SET, TETRA SET, or with the * key in SSB):
+
+| Mode | Levels |
+|------|--------|
+| FM, M17 | 0.1, 0.2, 0.5, 1, 2, 5 W (5 W gives about 4.5 W) |
+| TETRA | 0.1, 0.2, 0.5, 1, 1.2 W average; adjacent channel power −53 to −56 dBc at every level |
+| SSB | 0.2, 0.4, 1, 2, 2.5 W PEP |
+
+These are the per-mode TX levels on the RF module (within the standard 5 W PA configuration above). They are not LinHT handheld settings.
+
 ### Key differences from the OpenHT-DB handheld design
 
 The repeater module context differs from a handheld transceiver in several important ways:

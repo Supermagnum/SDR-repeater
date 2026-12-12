@@ -182,6 +182,8 @@ The system supports up to five pluggable radio modules on the backplane. Three b
 | 23 cm | UHF/SHF | 1240–1258 MHz (RFIC deferred) | 500 kHz max | 5 W | RP-SMA (front panel) |
 | Expansion | — | User-defined | — | — | RP-SMA (front panel) |
 
+**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, 5 W (5 W ≈ 4.5 W); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
+
 Sample rates of 25 / 50 / 100 / 200 / 500 kHz are selectable per module via SPI register. At the maximum 500 kHz IQ bandwidth, the I2S bit clock is about 16 MHz (500 kHz × 2 channels × 16 bits). The RFIC is the I2S master; slot width per reference clock is defined in [spec/i2s-clocking.md](spec/i2s-clocking.md).
 
 ### The open RFIC
