@@ -3512,7 +3512,7 @@
 			)
 		)
 	)
-	(global_label "RF_PA_ENABLE_UHF"
+	(global_label "PA_EN"
 		(shape input)
 		(at 74.93 109.22 180)
 		(fields_autoplaced yes)
