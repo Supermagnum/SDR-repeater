@@ -5730,12 +5730,6 @@
 		(uuid "344ad28b-ace0-4c6f-a1e0-2d81400e9254")
 	)
 	(junction
-		(at 73.66 118.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "35162d6d-de96-48f1-8130-b5f5294baa7b")
-	)
-	(junction
 		(at 378.46 95.25)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -5878,12 +5872,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "71f7a9dc-3f66-4d85-8bf8-21c9eb183e59")
-	)
-	(junction
-		(at 73.66 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7537c580-ef4a-4a1c-b04e-3608046b80d3")
 	)
 	(junction
 		(at 378.46 97.79)
@@ -6190,12 +6178,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dfd8753e-d19c-4e2c-bfa1-e9cb3af6a892")
-	)
-	(junction
-		(at 73.66 115.57)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e17c04db-0d29-4096-9e37-02d2151d61f5")
 	)
 	(junction
 		(at 222.25 115.57)
@@ -6639,6 +6621,16 @@
 	)
 	(wire
 		(pts
+			(xy 67.31 115.57) (xy 73.66 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a33e175-4c26-42e0-b958-5a08c4069434")
+	)
+	(wire
+		(pts
 			(xy 48.26 49.53) (xy 73.66 49.53)
 		)
 		(stroke
@@ -6786,16 +6778,6 @@
 			(type default)
 		)
 		(uuid "1af1b12b-c673-4728-a41a-42f75ade56fb")
-	)
-	(wire
-		(pts
-			(xy 73.66 115.57) (xy 73.66 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1bce2bb8-e0a8-42f7-a779-00298bdbdec9")
 	)
 	(wire
 		(pts
@@ -7686,16 +7668,6 @@
 			(type default)
 		)
 		(uuid "7a0eb3e2-239d-49b9-8cd9-cfe8d2bbcbf0")
-	)
-	(wire
-		(pts
-			(xy 73.66 113.03) (xy 73.66 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a42c8ba-a854-4b85-aac3-894fb6523b21")
 	)
 	(wire
 		(pts
@@ -13444,6 +13416,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "I_IN"
+		(shape input)
+		(at 67.31 115.57 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b2b0931c-4fdf-4ee6-8da1-7b8542aeb90e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.8171 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
