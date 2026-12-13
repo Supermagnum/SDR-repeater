@@ -2135,14 +2135,6 @@
 		(uuid "cf832304-3a37-4b66-b3f4-fc49ecde891c")
 	)
 	(no_connect
-		(at 165.1 81.28)
-		(uuid "03815e84-cddd-4829-bcc2-f899aceef9b4")
-	)
-	(no_connect
-		(at 165.1 86.36)
-		(uuid "3472aad9-fa6e-473f-812b-6be5ba2b70a2")
-	)
-	(no_connect
 		(at 114.3 83.82)
 		(uuid "4ddf1e60-e43e-4eb5-a087-026b504e6887")
 	)
@@ -2151,16 +2143,8 @@
 		(uuid "a3c77751-44cc-4ceb-aff8-23570323d30a")
 	)
 	(no_connect
-		(at 114.3 88.9)
-		(uuid "b0bc3f81-a9f1-4c3a-9c2d-487a7a04a264")
-	)
-	(no_connect
 		(at 114.3 91.44)
 		(uuid "cf6e662a-a042-4c45-9fbc-1eb67e6d65ec")
-	)
-	(no_connect
-		(at 165.1 88.9)
-		(uuid "f7b69ba6-5384-4109-ba1d-1054a59b53be")
 	)
 	(no_connect
 		(at 114.3 71.12)
@@ -2428,6 +2412,16 @@
 	)
 	(wire
 		(pts
+			(xy 113.03 88.9) (xy 114.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bbd1d00-a7f9-4230-83d5-034518681bc4")
+	)
+	(wire
+		(pts
 			(xy 90.17 60.96) (xy 114.3 60.96)
 		)
 		(stroke
@@ -2495,6 +2489,16 @@
 			(type default)
 		)
 		(uuid "b2f95cbe-5cd3-4abf-b516-d4c7014ee79b")
+	)
+	(wire
+		(pts
+			(xy 96.52 88.9) (xy 105.41 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b34d786b-0e25-4bc1-85d2-fbb75a8ef4ee")
 	)
 	(wire
 		(pts
@@ -3107,6 +3111,132 @@
 		(uuid "b07a6062-20ae-4a04-9100-cff416a80c2e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 171.9557 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "I2S_DIN"
+		(shape input)
+		(at 96.52 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b48b3fcb-a4fe-4352-8438-e06bc8d671b6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 90.0271 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 88.9) (xy 181.61 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "996dfedc-b17d-41d5-8ebf-54639f25b0ee")
+	)
+	(global_label "DIO0"
+		(shape input)
+		(at 181.61 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "051b96d9-e6ef-42b3-a89f-6df531f8147c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 86.36) (xy 181.61 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "909b7c8e-86cc-4e1e-928b-dd6c9d7a39aa")
+	)
+	(global_label "RFIC_IRQ_N"
+		(shape input)
+		(at 181.61 86.36 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3ce39b84-99b2-47f4-90d6-8b71e30f8c7a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 81.28) (xy 181.61 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3805c399-62bf-4fc9-938f-8332203afb90")
+	)
+	(global_label "PTT"
+		(shape input)
+		(at 181.61 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c9cfbee5-3178-4521-b94b-b0855602a793")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5406,6 +5536,85 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/bfcfe95f-c7bd-43cd-86d7-8d937c10e62f"
 					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 109.22 88.9 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b32d265a-d704-4658-9f92-d8cac75130db")
+		(property "Reference" "R41"
+			(at 109.22 88.9 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100"
+			(at 104.14 87.884 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 109.22 90.678 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8702cf84-21af-46b5-838d-59dd532771af")
+		)
+		(pin "2"
+			(uuid "cbc7cd88-277d-4300-a405-a47459df3abe")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/bfcfe95f-c7bd-43cd-86d7-8d937c10e62f"
+					(reference "R41")
 					(unit 1)
 				)
 			)

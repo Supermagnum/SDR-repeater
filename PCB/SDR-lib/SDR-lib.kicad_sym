@@ -18566,8 +18566,8 @@
 					(type background)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18584,8 +18584,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18602,8 +18602,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18620,8 +18620,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18638,7 +18638,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 270)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -18656,8 +18656,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18674,8 +18674,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18692,8 +18692,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18710,8 +18710,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18728,7 +18728,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 270)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -18746,8 +18746,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18764,8 +18764,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18782,8 +18782,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18800,8 +18800,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18818,8 +18818,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18836,8 +18836,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18854,8 +18854,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18872,8 +18872,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18890,8 +18890,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18908,8 +18908,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18926,8 +18926,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18944,8 +18944,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -18962,8 +18962,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -18980,8 +18980,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -18998,8 +18998,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19016,8 +19016,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19034,8 +19034,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19052,8 +19052,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19070,8 +19070,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19088,8 +19088,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19106,8 +19106,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19124,8 +19124,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19142,8 +19142,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19160,8 +19160,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19178,8 +19178,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19196,8 +19196,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19214,8 +19214,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19232,8 +19232,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19250,8 +19250,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19268,8 +19268,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19286,8 +19286,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19304,8 +19304,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19322,8 +19322,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19340,8 +19340,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19358,8 +19358,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19376,8 +19376,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19394,8 +19394,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19412,8 +19412,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19430,8 +19430,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19448,8 +19448,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19466,8 +19466,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19484,8 +19484,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19502,8 +19502,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19520,8 +19520,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19538,8 +19538,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19556,8 +19556,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19574,8 +19574,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19592,8 +19592,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19610,8 +19610,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19628,8 +19628,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19646,8 +19646,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19664,8 +19664,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19682,8 +19682,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19700,8 +19700,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19718,8 +19718,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19736,8 +19736,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19754,8 +19754,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19772,8 +19772,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19790,8 +19790,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19808,8 +19808,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19826,8 +19826,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19844,8 +19844,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 15.24 270)
+			(pin power_in line
+				(at 2.54 15.24 270)
 				(length 5.08)
 				(name "+1V1"
 					(effects
@@ -19862,8 +19862,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19880,8 +19880,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19898,7 +19898,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 270)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -19916,8 +19916,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19934,8 +19934,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19952,8 +19952,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19970,8 +19970,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -19988,8 +19988,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20006,8 +20006,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20024,7 +20024,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 270)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -20042,8 +20042,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20060,7 +20060,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20078,7 +20078,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20096,7 +20096,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20114,7 +20114,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20132,7 +20132,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20150,8 +20150,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20169,8 +20169,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20188,8 +20188,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20207,8 +20207,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20226,8 +20226,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20245,7 +20245,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 5.08 15.24 90)
 				(length 5.08)
 				(name "+1V1_SERDES"
@@ -20263,8 +20263,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20281,8 +20281,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20299,8 +20299,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20317,8 +20317,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20335,8 +20335,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20353,8 +20353,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20371,8 +20371,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20389,8 +20389,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20407,8 +20407,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20426,8 +20426,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20444,8 +20444,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20462,8 +20462,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20480,8 +20480,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20498,8 +20498,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20516,7 +20516,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 90)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -20534,7 +20534,7 @@
 					)
 				)
 			)
-			(pin power_in line hide
+			(pin power_in line
 				(at 12.7 15.24 90)
 				(length 5.08)
 				(name "+2V5_AUX"
@@ -20552,8 +20552,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20570,8 +20570,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20588,8 +20588,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20606,8 +20606,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20624,8 +20624,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20642,8 +20642,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20661,8 +20661,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20680,8 +20680,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20698,8 +20698,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20752,8 +20752,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20770,8 +20770,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20824,8 +20824,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20842,7 +20842,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 25.4 -5.08 180)
 				(length 5.08)
 				(hide yes)
@@ -20861,7 +20861,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 25.4 -2.54 180)
 				(length 5.08)
 				(hide yes)
@@ -20880,8 +20880,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20898,8 +20898,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20916,7 +20916,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 25.4 0 180)
 				(length 5.08)
 				(hide yes)
@@ -20935,7 +20935,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 25.4 2.54 180)
 				(length 5.08)
 				(hide yes)
@@ -20954,8 +20954,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 -30.48 90)
+			(pin power_in line
+				(at 12.7 -25.4 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -20972,8 +20972,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -20992,7 +20992,7 @@
 				)
 			)
 			(pin input line
-				(at -7.62 -15.24 90)
+				(at -6.35 -15.24 90)
 				(length 5.08)
 				(name "HDRXP0_D0CH0"
 					(effects
@@ -21010,7 +21010,7 @@
 				)
 			)
 			(pin input line
-				(at -5.08 -15.24 90)
+				(at -3.81 -15.24 90)
 				(length 5.08)
 				(name "HDRXN0_D0CH0"
 					(effects
@@ -21028,7 +21028,7 @@
 				)
 			)
 			(pin input line
-				(at -2.54 -15.24 90)
+				(at -1.27 -15.24 90)
 				(length 5.08)
 				(name "HDRXP0_D0CH1"
 					(effects
@@ -21046,7 +21046,7 @@
 				)
 			)
 			(pin input line
-				(at 0 -15.24 90)
+				(at 1.27 -15.24 90)
 				(length 5.08)
 				(name "HDRXN0_D0CH1"
 					(effects
@@ -21064,7 +21064,7 @@
 				)
 			)
 			(pin input line
-				(at 2.54 -15.24 90)
+				(at 3.81 -15.24 90)
 				(length 5.08)
 				(name "REFCLKP_D0"
 					(effects
@@ -21082,7 +21082,7 @@
 				)
 			)
 			(pin input line
-				(at 5.08 -15.24 90)
+				(at 6.35 -15.24 90)
 				(length 5.08)
 				(name "REFCLKN_D0"
 					(effects
@@ -21099,8 +21099,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -21118,8 +21118,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -21137,8 +21137,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -21156,8 +21156,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -21175,8 +21175,8 @@
 					)
 				)
 			)
-			(pin no_connect line
-				(at 0 -15.24 90)
+			(pin passive line
+				(at -12.7 -20.32 90)
 				(length 5.08)
 				(hide yes)
 				(name "NC"
@@ -21225,7 +21225,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PT18A"
@@ -21243,7 +21243,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "PT18B"
@@ -21261,7 +21261,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PT24A/GR_PCLK0_1"
@@ -21297,7 +21297,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PT27B/PCLKC0_1"
@@ -21315,7 +21315,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 27.94 0)
 				(length 5.08)
 				(name "PT4B"
@@ -21333,7 +21333,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PT15B"
@@ -21351,7 +21351,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PT22A"
@@ -21369,7 +21369,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PT24B/GR_PCLK0_0"
@@ -21387,7 +21387,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PT29A/PCLKT0_0"
@@ -21405,7 +21405,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PT11A"
@@ -21423,7 +21423,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PT11B"
@@ -21441,7 +21441,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PT15A"
@@ -21459,7 +21459,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "NC"
@@ -21477,7 +21477,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PT22B"
@@ -21495,7 +21495,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PT29B/PCLKC0_0"
@@ -21513,7 +21513,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 22.86 0)
 				(length 5.08)
 				(name "PT6B"
@@ -21531,7 +21531,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 17.78 0)
 				(length 5.08)
 				(name "PT9B"
@@ -21549,7 +21549,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PT13B"
@@ -21567,7 +21567,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -5.08 0)
 				(length 5.08)
 				(name "PT20A"
@@ -21585,7 +21585,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "NC"
@@ -21603,7 +21603,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 25.4 0)
 				(length 5.08)
 				(name "PT6A"
@@ -21621,7 +21621,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 20.32 0)
 				(length 5.08)
 				(name "PT9A"
@@ -21639,7 +21639,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PT13A"
@@ -21657,7 +21657,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PT20B"
@@ -21675,7 +21675,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "NC"
@@ -21693,8 +21693,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 45.72 270)
+			(pin power_in line
+				(at 2.54 45.72 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -21711,8 +21711,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 45.72 270)
+			(pin power_in line
+				(at 2.54 45.72 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -21742,7 +21742,7 @@
 					(type background)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 22.86 0)
 				(length 5.08)
 				(name "PT40A"
@@ -21760,7 +21760,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 20.32 0)
 				(length 5.08)
 				(name "PT40B"
@@ -21778,7 +21778,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PT47A"
@@ -21796,7 +21796,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "NC"
@@ -21814,7 +21814,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PT56A"
@@ -21832,7 +21832,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PT62A"
@@ -21850,7 +21850,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PT65A"
@@ -21868,7 +21868,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -40.64 0)
 				(length 5.08)
 				(name "PT67A"
@@ -21886,7 +21886,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 33.02 0)
 				(length 5.08)
 				(name "PT35A/PCLKT1_0"
@@ -21904,7 +21904,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 17.78 0)
 				(length 5.08)
 				(name "PT42A"
@@ -21922,7 +21922,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -5.08 0)
 				(length 5.08)
 				(name "PT51A"
@@ -21940,7 +21940,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PT56B"
@@ -21958,7 +21958,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PT60A"
@@ -21976,7 +21976,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PT62B"
@@ -21994,7 +21994,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -38.1 0)
 				(length 5.08)
 				(name "PT65B"
@@ -22012,7 +22012,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -43.18 0)
 				(length 5.08)
 				(name "PT67B"
@@ -22030,7 +22030,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 30.48 0)
 				(length 5.08)
 				(name "PT35B/PCLKC1_0"
@@ -22048,7 +22048,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PT42B"
@@ -22066,7 +22066,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PT47B"
@@ -22084,7 +22084,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PT51B"
@@ -22102,7 +22102,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PT58A"
@@ -22120,7 +22120,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -27.94 0)
 				(length 5.08)
 				(name "PT60B"
@@ -22138,7 +22138,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 38.1 0)
 				(length 5.08)
 				(name "PT33A/PCLKT1_1"
@@ -22156,7 +22156,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 27.94 0)
 				(length 5.08)
 				(name "PT38A/GR_PCLK1_0"
@@ -22174,7 +22174,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PT44A"
@@ -22192,7 +22192,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PT49A"
@@ -22210,7 +22210,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PT53A"
@@ -22228,7 +22228,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PT58B"
@@ -22246,7 +22246,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 35.56 0)
 				(length 5.08)
 				(name "PT33B/PCLKC1_1"
@@ -22264,7 +22264,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 25.4 0)
 				(length 5.08)
 				(name "PT38B/GR_PCLK1_1"
@@ -22282,7 +22282,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PT44B"
@@ -22300,7 +22300,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PT49B"
@@ -22318,7 +22318,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "PT53B"
@@ -22336,8 +22336,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -22354,8 +22354,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -22385,7 +22385,7 @@
 					(type background)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 38.1 0)
 				(length 5.08)
 				(name "PR2A"
@@ -22403,7 +22403,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PR14A"
@@ -22421,7 +22421,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 35.56 0)
 				(length 5.08)
 				(name "PR2B/S0_IN"
@@ -22439,7 +22439,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 27.94 0)
 				(length 5.08)
 				(name "PR5A"
@@ -22457,7 +22457,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PR14B"
@@ -22475,7 +22475,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "PR14C/VREF1_2"
@@ -22493,7 +22493,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 33.02 0)
 				(length 5.08)
 				(name "PR2C"
@@ -22511,7 +22511,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 25.4 0)
 				(length 5.08)
 				(name "PR5B"
@@ -22529,7 +22529,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 22.86 0)
 				(length 5.08)
 				(name "PR5C"
@@ -22547,7 +22547,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PR14D"
@@ -22565,7 +22565,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PR17A"
@@ -22583,7 +22583,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 30.48 0)
 				(length 5.08)
 				(name "PR2D"
@@ -22601,7 +22601,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 17.78 0)
 				(length 5.08)
 				(name "PR8A"
@@ -22619,7 +22619,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 20.32 0)
 				(length 5.08)
 				(name "PR5D"
@@ -22637,7 +22637,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PR17B"
@@ -22655,7 +22655,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PR17C"
@@ -22673,7 +22673,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PR8C"
@@ -22691,7 +22691,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PR8B"
@@ -22709,7 +22709,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -27.94 0)
 				(length 5.08)
 				(name "PR20A/GR_PCLK2_1"
@@ -22727,7 +22727,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PR17D"
@@ -22745,8 +22745,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -22763,8 +22763,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -22781,7 +22781,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PR8D"
@@ -22799,7 +22799,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PR11B"
@@ -22817,7 +22817,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PR11A"
@@ -22835,7 +22835,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PR20B"
@@ -22853,8 +22853,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -22871,7 +22871,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PR11D"
@@ -22889,7 +22889,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PR11C"
@@ -22907,7 +22907,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PR20C/GR_PCLK2_0"
@@ -22925,7 +22925,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -38.1 0)
 				(length 5.08)
 				(name "PR23A/PCLKT2_1"
@@ -22943,7 +22943,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -43.18 0)
 				(length 5.08)
 				(name "PR23C/PCLKT2_0"
@@ -22961,7 +22961,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "NC"
@@ -22979,7 +22979,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -5.08 0)
 				(length 5.08)
 				(name "NC"
@@ -22997,7 +22997,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PR20D"
@@ -23015,7 +23015,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -40.64 0)
 				(length 5.08)
 				(name "PR23B/PCLKC2_1"
@@ -23033,7 +23033,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -45.72 0)
 				(length 5.08)
 				(name "PR23D/PCLKC2_0"
@@ -23064,8 +23064,8 @@
 					(type background)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -23082,8 +23082,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -23100,7 +23100,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 27.94 0)
 				(length 5.08)
 				(name "PR29A/GR_PCLK3_0"
@@ -23118,7 +23118,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 25.4 0)
 				(length 5.08)
 				(name "PR29B"
@@ -23136,7 +23136,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 22.86 0)
 				(length 5.08)
 				(name "PR29C/GR_PCLK3_1"
@@ -23154,7 +23154,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 33.02 0)
 				(length 5.08)
 				(name "PR26C/PCLKT3_0"
@@ -23172,7 +23172,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 38.1 0)
 				(length 5.08)
 				(name "PR26A/PCLKT3_1"
@@ -23190,8 +23190,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -23208,7 +23208,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PR32B"
@@ -23226,7 +23226,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 20.32 0)
 				(length 5.08)
 				(name "PR29D"
@@ -23244,7 +23244,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 30.48 0)
 				(length 5.08)
 				(name "PR26D/PCLKC3_0"
@@ -23262,7 +23262,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 35.56 0)
 				(length 5.08)
 				(name "PR26B/PCLKC3_1"
@@ -23280,7 +23280,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 17.78 0)
 				(length 5.08)
 				(name "PR32A"
@@ -23298,7 +23298,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PR35A"
@@ -23316,7 +23316,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PR32C"
@@ -23334,7 +23334,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -5.08 0)
 				(length 5.08)
 				(name "PR38A"
@@ -23352,7 +23352,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PR38B"
@@ -23370,7 +23370,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PR35B/VREF1_3"
@@ -23388,7 +23388,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PR32D"
@@ -23406,7 +23406,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "PR38D"
@@ -23424,7 +23424,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PR38C"
@@ -23442,7 +23442,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PR41A"
@@ -23460,7 +23460,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PR35C"
@@ -23478,7 +23478,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PR35D"
@@ -23496,7 +23496,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -27.94 0)
 				(length 5.08)
 				(name "PR44B"
@@ -23514,7 +23514,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PR41B"
@@ -23532,7 +23532,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "NC"
@@ -23550,7 +23550,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -43.18 0)
 				(length 5.08)
 				(name "PR47D/LRC_GPLL0C_IN"
@@ -23568,7 +23568,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PR44D"
@@ -23586,7 +23586,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PR44A"
@@ -23604,7 +23604,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PR41C"
@@ -23622,7 +23622,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -40.64 0)
 				(length 5.08)
 				(name "PR47C/LRC_GPLL0T_IN"
@@ -23640,7 +23640,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -38.1 0)
 				(length 5.08)
 				(name "PR47B"
@@ -23658,7 +23658,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PR47A"
@@ -23676,7 +23676,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PR44C"
@@ -23694,7 +23694,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PR41D"
@@ -23725,7 +23725,7 @@
 					(type background)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 35.56 0)
 				(length 5.08)
 				(name "PL26B/PCLKC6_1"
@@ -23743,7 +23743,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 30.48 0)
 				(length 5.08)
 				(name "PL26D/PCLKC6_0"
@@ -23761,7 +23761,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 38.1 0)
 				(length 5.08)
 				(name "PL26A/PCLKT6_1"
@@ -23779,7 +23779,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PL32C"
@@ -23797,7 +23797,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 33.02 0)
 				(length 5.08)
 				(name "PL26C/PCLKT6_0"
@@ -23815,7 +23815,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PL32B"
@@ -23833,7 +23833,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 22.86 0)
 				(length 5.08)
 				(name "PL29C/GR_PCLK6_1"
@@ -23851,7 +23851,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 27.94 0)
 				(length 5.08)
 				(name "PL29A/GR_PCLK6_0"
@@ -23869,7 +23869,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 25.4 0)
 				(length 5.08)
 				(name "PL29B"
@@ -23887,7 +23887,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PL32D"
@@ -23905,7 +23905,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 17.78 0)
 				(length 5.08)
 				(name "PL32A"
@@ -23923,7 +23923,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 20.32 0)
 				(length 5.08)
 				(name "PL29D"
@@ -23941,7 +23941,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PL35A"
@@ -23959,7 +23959,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PL35B/VREF1_6"
@@ -23977,7 +23977,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PL44C"
@@ -23995,7 +23995,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PL41D"
@@ -24013,7 +24013,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PL41C"
@@ -24031,7 +24031,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PL35C"
@@ -24049,7 +24049,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PL35D"
@@ -24067,8 +24067,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -24085,8 +24085,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -24103,7 +24103,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -27.94 0)
 				(length 5.08)
 				(name "PL44B"
@@ -24121,7 +24121,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PL41B"
@@ -24139,7 +24139,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -5.08 0)
 				(length 5.08)
 				(name "PL38A"
@@ -24157,7 +24157,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "NC"
@@ -24175,8 +24175,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 53.34 270)
+			(pin power_in line
+				(at 2.54 53.34 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -24193,7 +24193,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PL44D"
@@ -24211,7 +24211,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PL44A"
@@ -24229,7 +24229,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PL41A"
@@ -24247,7 +24247,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PL38C"
@@ -24265,7 +24265,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PL38B"
@@ -24283,7 +24283,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PL47A"
@@ -24301,7 +24301,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -38.1 0)
 				(length 5.08)
 				(name "PL47B"
@@ -24319,7 +24319,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -40.64 0)
 				(length 5.08)
 				(name "PL47C/LLC_GPLL0T_IN"
@@ -24337,7 +24337,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -43.18 0)
 				(length 5.08)
 				(name "PL47D/LLC_GPLL0C_IN"
@@ -24355,7 +24355,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "PL38D"
@@ -24476,7 +24476,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PL14C/VREF1_7"
@@ -24548,7 +24548,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PL17A"
@@ -24566,7 +24566,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -12.7 0)
 				(length 5.08)
 				(name "PL14D"
@@ -24584,7 +24584,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PL8C"
@@ -24638,7 +24638,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PL17B"
@@ -24656,7 +24656,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -20.32 0)
 				(length 5.08)
 				(name "PL17C"
@@ -24674,7 +24674,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PL8D"
@@ -24692,7 +24692,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PL8B"
@@ -24710,7 +24710,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -22.86 0)
 				(length 5.08)
 				(name "PL17D"
@@ -24728,7 +24728,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -43.18 0)
 				(length 5.08)
 				(name "PL23D/PCLKC7_0"
@@ -24746,7 +24746,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PL11B"
@@ -24764,7 +24764,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 15.24 0)
 				(length 5.08)
 				(name "PL8A"
@@ -24782,7 +24782,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PL11C"
@@ -24800,7 +24800,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -40.64 0)
 				(length 5.08)
 				(name "PL23C/PCLKT7_0"
@@ -24818,7 +24818,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -38.1 0)
 				(length 5.08)
 				(name "PL23B/PCLKC7_1"
@@ -24836,7 +24836,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PL11A"
@@ -24854,7 +24854,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin bidirectional line
 				(at -10.16 -2.54 0)
 				(length 5.08)
 				(name "PL11D"
@@ -24872,7 +24872,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -35.56 0)
 				(length 5.08)
 				(name "PL23A/PCLKT7_1"
@@ -24890,7 +24890,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -27.94 0)
 				(length 5.08)
 				(name "PL20B"
@@ -24908,7 +24908,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -33.02 0)
 				(length 5.08)
 				(name "PL20D"
@@ -24926,7 +24926,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -25.4 0)
 				(length 5.08)
 				(name "PL20A/GR_PCLK7_1"
@@ -24944,7 +24944,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -30.48 0)
 				(length 5.08)
 				(name "PL20C/GR_PCLK7_0"
@@ -24962,8 +24962,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 50.8 270)
+			(pin power_in line
+				(at 2.54 50.8 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -24980,8 +24980,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 50.8 270)
+			(pin power_in line
+				(at 2.54 50.8 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -24998,8 +24998,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 50.8 270)
+			(pin power_in line
+				(at 2.54 50.8 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -25029,8 +25029,8 @@
 					(type background)
 				)
 			)
-			(pin power_in line hide
-				(at 0 27.94 270)
+			(pin power_in line
+				(at 2.54 27.94 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -25047,8 +25047,8 @@
 					)
 				)
 			)
-			(pin power_in line hide
-				(at 0 27.94 270)
+			(pin power_in line
+				(at 2.54 27.94 270)
 				(length 5.08)
 				(name "+3V3_FPGA"
 					(effects
@@ -25065,7 +25065,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 12.7 0)
 				(length 5.08)
 				(name "PB4A/D7/IO7"
@@ -25101,7 +25101,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -15.24 0)
 				(length 5.08)
 				(name "PB15B/DOUT/CSON"
@@ -25119,7 +25119,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 10.16 0)
 				(length 5.08)
 				(name "PB4B/D6/IO6"
@@ -25137,7 +25137,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -7.62 0)
 				(length 5.08)
 				(name "PB13A/SN/CSN"
@@ -25155,7 +25155,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -17.78 0)
 				(length 5.08)
 				(name "PB18A/WRITEN"
@@ -25173,7 +25173,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 7.62 0)
 				(length 5.08)
 				(name "PB6A/D5/MISO2/IO5"
@@ -25191,7 +25191,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 -10.16 0)
 				(length 5.08)
 				(name "PB13B/CS1N"
@@ -25209,7 +25209,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 5.08 0)
 				(length 5.08)
 				(name "PB6B/D4/MOSI2/IO4"
@@ -25245,7 +25245,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 2.54 0)
 				(length 5.08)
 				(name "PB9A/D3/IO3"
@@ -25281,7 +25281,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -10.16 0 0)
 				(length 5.08)
 				(name "PB9B/D2/IO2"
@@ -25492,7 +25492,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 10.16 -2.54 180)
 				(length 5.08)
 				(hide yes)
@@ -25511,7 +25511,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at 10.16 -5.08 180)
 				(length 5.08)
 				(hide yes)
