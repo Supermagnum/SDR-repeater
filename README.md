@@ -51,7 +51,19 @@
 
 **RF module README:** [PCB/README.md](PCB/README.md) — RF paths, controls, SWR monitoring, and TX/RX sequencing.
 
-**Note — ADS1118 (SWR / temperature ADC):** The ADS1118 is slow. It converts at most 860 samples per second, and it shares that between the four inputs. That is plenty for an SWR reading and temperature, but too slow to cut the PA within a few microseconds on a sudden antenna fault. Fast protection like that would need a comparator in hardware.
+**Note — RF/PA monitor (MSPM0L1304):** A TI **MSPM0L1304** is planned as the RF/PA monitor, identical in the handheld and the SDR repeater module (same circuit, firmware, and register map). It replaces the **ADS1118** on the repeater sheet `PCB/sdr-repeater/swr-volts.kicad_sch`.
+
+- It reads forward and reverse power (Schottky detectors on the RDC-20-52 coupler outputs `Forward_vswr` / `Reverse_vswr`) and the UHF and VHF PA temperatures (NTC thermistors), as in `swr-volts.kicad_sch`.
+- Its comparator (32 ns, threshold from the internal 8-bit DAC) trips on high reverse power and disables the GRF5604 PAs via **VSHDN** in hardware, independent of the SoC.
+- Host interface: SPI plus an **ALERT** line (i.MX 93 in the handheld, FPGA on the repeater backplane).
+
+These pad values keep the detector diode below its 4 V reverse rating at full power, give about 1.4 V DC at the ADC, and keep the input matched to the coupler's 50 Ω:
+
+| Board / max power | R18 / R19 (series) | R20 / R21 (shunt) | Detector peak | DC to ADC | Diode reverse | Size (R18/R19) |
+|-------------------|-------------------:|------------------:|--------------:|----------:|--------------:|:--------------:|
+| Handheld, 5 W | 20 Ω | 30 Ω | 1.59 V | ~1.4 V | ~3.0 V | 0603 |
+| Repeater, 10 W | 27 Ω | 22 Ω | 1.60 V | ~1.4 V | ~3.0 V | 0805 |
+| Repeater, 20 W | 36 Ω | 15 Ω | 1.56 V | ~1.4 V | ~3.0 V | 1206 |
 
 **Note — PCB layout:** The **backplane** and **RF module** boards are **not 100% routed**. Placement and much of the copper exist in KiCad (`PCB/sdr-repeater/`, `PCB/sdr-repeater/backplane-3U/`), but routing is incomplete — do not treat the PCBs as fabrication-ready.
 
