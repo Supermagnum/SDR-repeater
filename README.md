@@ -1,5 +1,8 @@
 # SDR Multiband Repeater System Design
 
+Note: Please read the github issues for this repo.
+
+
 **Revision:** 1.9.2  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
