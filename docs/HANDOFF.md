@@ -26,7 +26,7 @@ The only layout today is the **digital block**. It contains no RF circuitry.
 
 ## 2. Design baseline (provisional, see `spec/`)
 
-- **Frequency coverage:** **130–175 MHz** and **400–480 MHz** (2 m, 70 cm, land mobile, PMR446) on one single-chain die; band selected per module/handheld. 23 cm deferred.
+- **Frequency coverage:** **130–175 MHz** and **400–480 MHz** (2 m, 70 cm, land mobile, PMR446) on one single-chain die; band selected per module/handheld. 23 cm open RFIC (HT13G-S) deferred; interim 23 cm module transceiver is commercial **AD9363** ([RF-modules.md](RF-modules.md) §6).
 - **LO plan:** one VCO at **3.12–4.20 GHz** (30 % tuning: switched-capacitor bank or two cores); UHF ÷8, VHF ÷24; quadrature from the final ÷2. `band_sel` output: 0 = ÷8, 1 = ÷24.
 - **Reference:** 32 MHz or 36 MHz (`ref_36` strap on pin 11, CLK_IN, sampled at reset; internal pull-down = 32 MHz). Every output rate (25, 50, 100, 200, 500 kHz) is an exact integer ratio. The host picks the clock per channel so no clock harmonic sits on the channel (32 MHz for 2 m / 70 cm; 36 MHz for PMR446 and near 160 / 416 / 448 MHz) — table in `spec/derived-limits.md` §7.2.
 - **IQ interface:** Philips I2S, continuous BCLK. RFIC is **master** by default; slave mode through a **4-deep** async FIFO. Maximum IQ rate 500 kHz. The LinHT runs at 32 MHz and uses 500 kSa/s (16-bit I/Q as left/right), every rate there has a 50 % BCLK duty. Boards on 36 MHz should prefer 100 or 500 kHz (36 MHz / 200 kHz has a 40/60 BCLK duty).

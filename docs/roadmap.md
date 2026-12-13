@@ -22,7 +22,7 @@ This document orders work for developers and RF engineers. **No implementation c
 
 ## Phase B — Production module integration
 
-**Goal:** Real HT13G-M / HT13G-S modules over I2S.
+**Goal:** Real HT13G-M modules over I2S; 23 cm via interim commercial AD9363 (not I2S; module FPGA + IIO) until HT13G-S.
 
 | Milestone | Deliverable | Owner skill |
 |-----------|-------------|-------------|

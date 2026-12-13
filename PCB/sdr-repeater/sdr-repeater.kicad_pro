@@ -638,100 +638,82 @@
         "high-power"
       ],
       "/Attunators/att-rf": [
-        "RF_LOCAL"
+        "RF_50"
       ],
       "/RFIC/rf": [
-        "RF_LOCAL"
+        "RF_50"
       ],
       "Net-(C1-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C10-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C15-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C17-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C3-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(C36-Pad2)": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "Net-(C6-Pad2)": [
-        "PA_MATCH"
+        "RF_50"
       ],
       "Net-(L14-Pad2)": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "Net-(R11-Pad2)": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "PA_UHF_IN": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "PA_UHF_OUT": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "PA_VHF_IN": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "PA_VHF_OUT": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "RF-antenna": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "RF1": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "RF2": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "RFC": [
-        "RF_LOCAL"
+        "RF_50"
       ],
       "RF_IN": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "RF_IN_ATT": [
-        "RF_LOCAL"
+        "RF_50"
       ],
       "RF_OUT": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "UHF": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "VHF": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "VHF{slash}UHF-OUT": [
-        "RF_50_LONG"
+        "RF_50"
       ],
       "VR_PA": [
         "high-power"
-      ],
-      "Net-(C20-Pad2)": [
-        "PA_MATCH"
-      ],
-      "Net-(C24-Pad2)": [
-        "PA_MATCH"
-      ],
-      "Net-(C26-Pad2)": [
-        "PA_MATCH"
-      ],
-      "Net-(U5-RFC)": [
-        "RF_50_LONG"
-      ],
-      "Net-(C29-Pad2)": [
-        "RF_50_LONG"
-      ],
-      "Net-(C31-Pad2)": [
-        "RF_50_LONG"
       ]
     },
     "netclass_patterns": [

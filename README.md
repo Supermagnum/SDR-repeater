@@ -48,7 +48,11 @@
 
 **RF module README:** [PCB/README.md](PCB/README.md) — RF paths, controls, SWR monitoring, and TX/RX sequencing.
 
-**Note — PCB layout:** Component placement and PCB routing are **not done yet**. Footprints may be present in `PCB/sdr-repeater/sdr-repeater.kicad_pcb`, but copper (tracks, vias, zones) and a finished placement pass are still pending.
+**Note — ADS1118 (SWR / temperature ADC):** The ADS1118 is slow. It converts at most 860 samples per second, and it shares that between the four inputs. That is plenty for an SWR reading and temperature, but too slow to cut the PA within a few microseconds on a sudden antenna fault. Fast protection like that would need a comparator in hardware.
+
+**Note — PCB layout:** The **backplane** and **RF module** boards are **not 100% routed**. Placement and much of the copper exist in KiCad (`PCB/sdr-repeater/`, `PCB/sdr-repeater/backplane-3U/`), but routing is incomplete — do not treat the PCBs as fabrication-ready.
+
+**Note — attenuator latch pins (per module):** PE4312 latch-enable pins are **slot-specific**. Module 1 uses `RF_ATT_LE1` / `RF_ATT_LE2` on DIN **B32** / **B31**; modules 2–4 use different B-row pins (`RF_ATT_LE3`…`RF_ATT_LE8`). To build another slot, **copy the relevant module schematics** (`PCB/sdr-repeater/` → `PCB/module-2/` …) and **rewire the LE nets to that slot’s pins** — see [docs/method-of-operation.md](docs/method-of-operation.md) §3–§4. Shared `RF_ATT_DATA` / `RF_ATT_CLK` stay the same; only the latch enables change.
 
 **PA match and parts:** [docs/pa-match-and-parts.md](docs/pa-match-and-parts.md) — Designs A/B/C, Digi-Key picks. Simulation JSON: [PCB/analysis/results/](PCB/analysis/results/) (`pa_match_*.json`, `pa_parts_*.json`, `proposed_parts.csv`). Plots: [docs/img/pa_match_*.png](docs/img/).
 
@@ -176,6 +180,8 @@ The system supports up to five pluggable radio modules on the backplane. Three b
 | 70 cm | UHF | 432–438 MHz (RFIC: 400–480 MHz) | 500 kHz max | 5 W | RP-SMA (front panel) |
 | 23 cm | UHF/SHF | 1240–1258 MHz (RFIC deferred) | 500 kHz max | 5 W | RP-SMA (front panel) |
 | Expansion | — | User-defined | — | — | RP-SMA (front panel) |
+
+**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, 5 W (5 W ≈ 4.5 W); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
 
 Sample rates of 25 / 50 / 100 / 200 / 500 kHz are selectable per module via SPI register. At the maximum 500 kHz IQ bandwidth, the I2S bit clock is about 16 MHz (500 kHz × 2 channels × 16 bits). The RFIC is the I2S master; slot width per reference clock is defined in [spec/i2s-clocking.md](spec/i2s-clocking.md).
 
