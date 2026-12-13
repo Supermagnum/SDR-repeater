@@ -249,6 +249,14 @@ Mandatory layout standards apply to all module PCBs. Full detail is in **[docs/R
 
 ## 3. Backplane Architecture
 
+<img src="docs/img/backplane-4hp.png" alt="3U 4 HP backplane, front view" width="100%">
+
+Front view of the routed 4 HP 3U backplane: Phoenix power inlet and rail LEDs, Lattice ECP5 / OCuLink PCIe, four DIN 41612 Type C slots.
+
+<img src="docs/img/backplane-4hp-perspective.png" alt="3U 4 HP backplane, perspective" width="100%">
+
+Perspective view of the same board. KiCad: `PCB/sdr-repeater/backplane-3U/`. Gerbers: [PCB/sdr-repeater/backplane-3U/gerbers/](PCB/sdr-repeater/backplane-3U/gerbers/).
+
 ### Standard: 3U Eurocard (IEC 60297)
 
 The backplane uses a **3U Eurocard** modular architecture with **DIN 41612** connectors. Module slots **A–E** accept 100 × 160 mm PCBs per IEC 60297. Chassis and card guides are standard 3U Eurocard rack hardware (Schroff, Elma, Pico, or equivalent) — widely available and significantly cheaper than VPX chassis hardware.
@@ -265,17 +273,7 @@ Key characteristics:
 
 ### Routed PCB
 
-The backplane layout is complete: Phoenix 1773455 power inlet, Lattice ECP5 caBGA-381 and OCuLink (PCIe) on the left, four DIN 41612 Type C slots on the right.
-
-![3U 4 HP backplane, front view](PCB/sdr-repeater/backplane-3U/4-HP-backplane.png)
-
-Front view: power inlet and rail LEDs, ECP5 / PCIe area, four module slots.
-
-![3U 4 HP backplane, perspective](PCB/sdr-repeater/backplane-3U/4-HP-backplane2.png)
-
-Perspective view of the same board.
-
-Engineering / Digi-Key BOM: [docs/bom.md](docs/bom.md) (`bom-backplane-*.csv`). Fabrication gerbers, drills, and pick-and-place: [PCB/sdr-repeater/backplane-3U/gerbers/](PCB/sdr-repeater/backplane-3U/gerbers/).
+The backplane layout is complete. Engineering / Digi-Key BOM: [docs/bom.md](docs/bom.md) (`bom-backplane-*.csv`). Fabrication gerbers, drills, and pick-and-place: [PCB/sdr-repeater/backplane-3U/gerbers/](PCB/sdr-repeater/backplane-3U/gerbers/).
 
 ### Backplane signal summary
 
