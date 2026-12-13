@@ -51,7 +51,11 @@
 
 **RF module README:** [PCB/README.md](PCB/README.md) — RF paths, controls, SWR monitoring, and TX/RX sequencing.
 
-**Note — PCB layout:** Component placement and PCB routing are **not done yet**. Footprints may be present in `PCB/sdr-repeater/sdr-repeater.kicad_pcb`, but copper (tracks, vias, zones) and a finished placement pass are still pending.
+**Note — ADS1118 (SWR / temperature ADC):** The ADS1118 is slow. It converts at most 860 samples per second, and it shares that between the four inputs. That is plenty for an SWR reading and temperature, but too slow to cut the PA within a few microseconds on a sudden antenna fault. Fast protection like that would need a comparator in hardware.
+
+**Note — PCB layout:** The **backplane** and **RF module** boards are **not 100% routed**. Placement and much of the copper exist in KiCad (`PCB/sdr-repeater/`, `PCB/sdr-repeater/backplane-3U/`), but routing is incomplete — do not treat the PCBs as fabrication-ready.
+
+**Note — attenuator latch pins (per module):** PE4312 latch-enable pins are **slot-specific**. Module 1 uses `RF_ATT_LE1` / `RF_ATT_LE2` on DIN **B32** / **B31**; modules 2–4 use different B-row pins (`RF_ATT_LE3`…`RF_ATT_LE8`). To build another slot, **copy the relevant module schematics** (`PCB/sdr-repeater/` → `PCB/module-2/` …) and **rewire the LE nets to that slot’s pins** — see [docs/method-of-operation.md](docs/method-of-operation.md) §3–§4. Shared `RF_ATT_DATA` / `RF_ATT_CLK` stay the same; only the latch enables change.
 
 **PA match and parts:** [docs/pa-match-and-parts.md](docs/pa-match-and-parts.md) — Designs A/B/C, Digi-Key picks. Simulation JSON: [PCB/analysis/results/](PCB/analysis/results/) (`pa_match_*.json`, `pa_parts_*.json`, `proposed_parts.csv`). Plots: [docs/img/pa_match_*.png](docs/img/).
 

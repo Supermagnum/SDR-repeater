@@ -2233,7 +2233,7 @@
 			(justify left bottom)
 		)
 		(uuid "48002d20-f559-4958-ad3c-d76cb109cdab")
-		(property "Netclass" "RF"
+		(property "Netclass" "RF_50"
 			(at 200.66 84.582 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2267,7 +2267,7 @@
 			(justify left bottom)
 		)
 		(uuid "657a5909-1410-4c82-a6d9-80afaedb9472")
-		(property "Netclass" "RF"
+		(property "Netclass" "RF_50"
 			(at 115.57 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2301,7 +2301,7 @@
 			(justify left bottom)
 		)
 		(uuid "66313daa-66a4-482a-8ea0-7f064f5e351f")
-		(property "Netclass" "RF"
+		(property "Netclass" "RF_50"
 			(at 83.82 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2335,7 +2335,7 @@
 			(justify left bottom)
 		)
 		(uuid "d4fc96fa-cc11-45d5-a5c4-7b7f80fddd1b")
-		(property "Netclass" "RF"
+		(property "Netclass" "RF_50"
 			(at 162.56 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2369,7 +2369,7 @@
 			(justify left bottom)
 		)
 		(uuid "faf11937-53ce-4874-a9a1-68849dee8be6")
-		(property "Netclass" "RF"
+		(property "Netclass" "RF_50"
 			(at 207.01 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)

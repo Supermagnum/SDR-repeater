@@ -6277,12 +6277,6 @@
 		(uuid "2e00bfa7-771c-420b-b38e-f1c00fa6724f")
 	)
 	(junction
-		(at 129.54 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "30e5162b-b27c-4208-ad68-61a607a08272")
-	)
-	(junction
 		(at 114.3 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6337,12 +6331,6 @@
 		(uuid "4ba0fdbf-3497-4f7a-a6ea-5f97609c06e5")
 	)
 	(junction
-		(at 132.08 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5bec4d0d-a51e-423f-bd7a-b390ebe70fa0")
-	)
-	(junction
 		(at 99.06 125.73)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6365,18 +6353,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "78530843-07ed-46f3-a1fe-3cc9a7025ebd")
-	)
-	(junction
-		(at 127 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8fc21427-83ca-4563-b2cf-5595e84ec846")
-	)
-	(junction
-		(at 129.54 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "95430dd4-11e9-48ca-a243-08f20dd9d60a")
 	)
 	(junction
 		(at 185.42 72.39)
@@ -6439,22 +6415,10 @@
 		(uuid "d31642bc-1924-4afd-b784-af94e3997cb1")
 	)
 	(junction
-		(at 127 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "da5579ca-2550-4832-8bd4-185924e3cc0d")
-	)
-	(junction
 		(at 116.84 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dd6161bc-5ce9-41fe-97ae-eee27ecef7bf")
-	)
-	(junction
-		(at 132.08 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "dfa07e81-f1ec-4766-8d2c-d72170ffc57a")
 	)
 	(junction
 		(at 111.76 48.26)
@@ -6475,8 +6439,12 @@
 		(uuid "f8b08526-29e0-4e45-80b7-8b1b19f9e35c")
 	)
 	(no_connect
-		(at 132.08 100.33)
-		(uuid "12295627-1f61-432f-a5af-8b5aaeb0f992")
+		(at 119.38 100.33)
+		(uuid "001a3322-0a5b-44e1-95bb-e08d30d632f2")
+	)
+	(no_connect
+		(at 116.84 100.33)
+		(uuid "14f5f05c-4bb5-42ef-89f8-7a8d88e377ef")
 	)
 	(no_connect
 		(at 91.44 48.26)
@@ -6493,10 +6461,6 @@
 	(no_connect
 		(at 81.28 48.26)
 		(uuid "5560e6fc-ac13-4a6b-91c3-97f7fef39b2f")
-	)
-	(no_connect
-		(at 129.54 100.33)
-		(uuid "6191ff69-791e-43db-b0f0-fddf45fef255")
 	)
 	(no_connect
 		(at 88.9 48.26)
@@ -6898,26 +6862,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 125.73) (xy 132.08 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "66b15375-82b2-4d15-923e-e86efefb6208")
-	)
-	(wire
-		(pts
-			(xy 127 48.26) (xy 129.54 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "68b7f089-f4a6-4d3f-b421-57b4e5af3d0b")
-	)
-	(wire
-		(pts
 			(xy 157.48 118.11) (xy 157.48 119.38)
 		)
 		(stroke
@@ -6945,16 +6889,6 @@
 			(type default)
 		)
 		(uuid "763f8cd4-023c-4395-8f5e-34131f710fd8")
-	)
-	(wire
-		(pts
-			(xy 129.54 48.26) (xy 132.08 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7651d9ae-0e86-4bf3-aed6-102277e6cc16")
 	)
 	(wire
 		(pts
@@ -7275,16 +7209,6 @@
 			(type default)
 		)
 		(uuid "d5a29d68-abe0-4708-8e8d-b1e01fb727b1")
-	)
-	(wire
-		(pts
-			(xy 127 125.73) (xy 129.54 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7f1083a-00fc-4b1f-bd17-b709fdd12ab4")
 	)
 	(wire
 		(pts
@@ -8738,7 +8662,7 @@
 	)
 	(global_label "RF_ATT_LE1"
 		(shape input)
-		(at 119.38 100.33 90)
+		(at 132.08 100.33 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8748,7 +8672,7 @@
 		)
 		(uuid "a5c391ae-83d4-4bad-a44a-24d54e0d783f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 91.4787 90)
+			(at 132.08 91.4787 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8786,7 +8710,7 @@
 	)
 	(global_label "RF_ATT_LE2"
 		(shape input)
-		(at 116.84 100.33 90)
+		(at 129.54 100.33 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8796,7 +8720,7 @@
 		)
 		(uuid "b119229d-1700-4a35-bdad-ad5e24fe7632")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.84 91.4787 90)
+			(at 129.54 91.4787 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13421,85 +13345,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 132.08 48.26 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "add93afa-79a6-4030-a6f2-0e688530b36e")
-		(property "Reference" "#PWR089"
-			(at 138.43 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 135.89 48.2599 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 132.08 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "55e03207-dfe4-46e7-8174-be85f9e8b0d5")
-		)
-		(instances
-			(project "sdr-repeater"
-				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR089")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 195.58 60.96 90)
 		(unit 1)
 		(body_style 1)
@@ -13572,85 +13417,6 @@
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
 					(reference "#PWR096")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 132.08 125.73 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ba52de43-a2bb-44c0-8de0-286fb7670e88")
-		(property "Reference" "#PWR090"
-			(at 138.43 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 135.89 125.7299 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 132.08 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3065d99b-754e-49de-a330-d425351c961f")
-		)
-		(instances
-			(project "sdr-repeater"
-				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/ec1dce60-f4cf-41e8-b904-6e402fcc3cec"
-					(reference "#PWR090")
 					(unit 1)
 				)
 			)

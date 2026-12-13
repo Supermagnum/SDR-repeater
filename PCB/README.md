@@ -255,7 +255,23 @@ Full pad table, π values for +6 dB / +8 dB net gain, and verification notes: [d
 
 ---
 
-## 8. Status and open items
+## 8. Thermal protection
+
+| Item | Detail |
+|------|--------|
+| Sensors | Murata NCU15XH103F60RC NTC (10 kΩ @25 °C, B25/50=3380 K), one per PA can |
+| Channels | `PA_TEMP_UHF` → **U9** ADS1118 **AIN1** (TH1 in SH3 next to U1); `PA_TEMP_VHF` → **AIN2** (TH2 in SH4 next to U2) |
+| Circuit | 10 kΩ pull-up to +3V3; 10 nF at NTC; 1 kΩ + 100 nF at ADC |
+| ADC range | PGA **±4.096 V** (covers −20…+120 °C; see [docs/layout-notes.md](../docs/layout-notes.md) sense table) |
+| Warning / power reduction | **70 °C** board temp near PA |
+| TX stop | **85 °C** |
+| Restart | below **60 °C** after a stop |
+
+Calibrate NTC readings against measured PA case / heatsink temperature on first hardware; the table is board-copper temperature, not junction.
+
+---
+
+## 9. Status and open items
 
 From the change log, pa-match doc, and Rev3:
 

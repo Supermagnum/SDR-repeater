@@ -200,7 +200,7 @@
 		(uuid "6894379f-c2eb-4d98-a0fa-cd0904851abe")
 	)
 	(pad "2" thru_hole circle
-		(at 0 -1.016)
+		(at 0 -0.85)
 		(size 1.016 1.016)
 		(drill 0.508)
 		(layers "*.Cu")
@@ -219,7 +219,7 @@
 	)
 	(pad "2" smd rect
 		(at 0 0)
-		(size 1.4 2.6)
+		(size 1.4 2.0)
 		(layers "F.Cu")
 		(zone_connect 2)
 		(uuid "3d1486f0-38d5-4509-a50f-a8e924f62247")
@@ -232,7 +232,7 @@
 		(uuid "16d04d23-94b5-4e78-aa1b-d6e848fb7328")
 	)
 	(pad "2" thru_hole circle
-		(at 0 1.016)
+		(at 0 0.85)
 		(size 1.016 1.016)
 		(drill 0.508)
 		(layers "*.Cu")
@@ -264,8 +264,8 @@
 		(uuid "4ff2b126-a120-4bff-9d57-e81f3bfb4652")
 	)
 	(pad "5" smd roundrect
-		(at 0 2.665)
-		(size 1.27 2.54)
+		(at 0 3.035)
+		(size 1.27 1.8)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.1)
 		(uuid "df29e297-0ac4-4f64-aa9b-db0b13804bd4")
