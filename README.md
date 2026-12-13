@@ -1,5 +1,7 @@
 # SDR Multiband Repeater System Design
 
+Note: Please read the GitHub issues for this repo.
+
 **Revision:** 1.9.3  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
@@ -273,7 +275,7 @@ Front view: power inlet and rail LEDs, ECP5 / PCIe area, four module slots.
 
 Perspective view of the same board.
 
-Engineering / Digi-Key BOM: [docs/bom.md](docs/bom.md) (`bom-backplane-*.csv`).
+Engineering / Digi-Key BOM: [docs/bom.md](docs/bom.md) (`bom-backplane-*.csv`). Fabrication gerbers, drills, and pick-and-place: [PCB/sdr-repeater/backplane-3U/gerbers/](PCB/sdr-repeater/backplane-3U/gerbers/).
 
 ### Backplane signal summary
 
