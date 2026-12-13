@@ -1,8 +1,10 @@
 # SDR Multiband Repeater System Design
 
-**Revision:** 1.9.2  
+**Revision:** 1.9.3  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
+
+> **Revision 1.9.3 changes:** 3U 4 HP backplane PCB (`PCB/sdr-repeater/backplane-3U/`) is fully routed. 3D views linked in [Section 3](#3-backplane-architecture). The RF module board remains incomplete.  
 
 > **Revision 1.9.2 changes:** Module schematic Design C (dual GRF5604) documented with Digi-Key BOM, PA/filter simulation links, and Heimdall RFIC status (not in production; [heimdall](https://github.com/Supermagnum/heimdall) repo).  
 
@@ -65,7 +67,7 @@ These pad values keep the detector diode below its 4 V reverse rating at full po
 | Repeater, 10 W | 27 Ω | 22 Ω | 1.60 V | ~1.4 V | ~3.0 V | 0805 |
 | Repeater, 20 W | 36 Ω | 15 Ω | 1.56 V | ~1.4 V | ~3.0 V | 1206 |
 
-**Note — PCB layout:** The **backplane** and **RF module** boards are **not 100% routed**. Placement and much of the copper exist in KiCad (`PCB/sdr-repeater/`, `PCB/sdr-repeater/backplane-3U/`), but routing is incomplete — do not treat the PCBs as fabrication-ready.
+**Note — PCB layout:** The **3U 4 HP backplane** is **fully routed** (KiCad `PCB/sdr-repeater/backplane-3U/`; 3D views in [Section 3](#3-backplane-architecture)). The **RF module** board is **not** fully routed — placement and copper exist in `PCB/sdr-repeater/`, but do not treat that PCB as fabrication-ready.
 
 **Note — attenuator latch pins (per module):** PE4312 latch-enable pins are **slot-specific**. Module 1 uses `RF_ATT_LE1` / `RF_ATT_LE2` on DIN **B32** / **B31**; modules 2–4 use different B-row pins (`RF_ATT_LE3`…`RF_ATT_LE8`). To build another slot, **copy the relevant module schematics** (`PCB/sdr-repeater/` → `PCB/module-2/` …) and **rewire the LE nets to that slot’s pins** — see [docs/method-of-operation.md](docs/method-of-operation.md) §3–§4. Shared `RF_ATT_DATA` / `RF_ATT_CLK` stay the same; only the latch enables change.
 
@@ -257,7 +259,21 @@ Key characteristics:
 - **Power connector:** Harting har-bus 64 hybrid power contacts, 5.08 mm pitch, 6–15 A per contact for the +12 V PA rail; logic rails (+3.3 V, +5 V, +1.8 V) carried on standard signal contacts
 - **Interconnect:** I2S (up to about 16 MHz bit clock), SPI (10 MHz), I²C utility bus, GPIO — all on DIN 41612 signal contacts, driven by the ECP5 interface card; **internal to one rack unit only** (see [Inter-rack and inter-site communication](#inter-rack-and-inter-site-communication))
 - **Power distribution:** External PSU (Mean Well DRC series or equivalent) feeds a 24 V DC bus; backplane distributes +12 V PA (har-bus), +5 V, +3.3 V, and +1.8 V per slot
-- **KiCad:** Standard library includes DIN 41612 footprints; no custom connector footprint required for the backplane interface
+- **KiCad:** Project `PCB/sdr-repeater/backplane-3U/` (board `4-HP-backplane.kicad_pcb`). Standard library includes DIN 41612 footprints; the OCuLink host connector uses a project footprint.
+
+### Routed PCB
+
+The backplane layout is complete: Phoenix 1773455 power inlet, Lattice ECP5 caBGA-381 and OCuLink (PCIe) on the left, four DIN 41612 Type C slots on the right.
+
+![3U 4 HP backplane, front view](PCB/sdr-repeater/backplane-3U/4-HP-backplane.png)
+
+Front view: power inlet and rail LEDs, ECP5 / PCIe area, four module slots.
+
+![3U 4 HP backplane, perspective](PCB/sdr-repeater/backplane-3U/4-HP-backplane2.png)
+
+Perspective view of the same board.
+
+Engineering / Digi-Key BOM: [docs/bom.md](docs/bom.md) (`bom-backplane-*.csv`).
 
 ### Backplane signal summary
 

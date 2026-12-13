@@ -59,7 +59,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Pluggable Header 7.62mm 12AWG 630V 16A 5 Position Combicon Power Series | Phoenix Contact 1773455"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -68,6 +68,7 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify bottom)
 				)
 			)
 			(property "MF" "Phoenix Contact"
@@ -167,18 +168,6 @@
 				)
 			)
 			(property "MP" "1773455"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Description_1" "Pluggable Header 7.62mm 12AWG 630V 16A 5 Position Combicon Power Series | Phoenix Contact 1773455"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -750,7 +739,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Conn; Rect; DIN 41612; Header; 96 Pos; Style C; Rt Angle; Class II, 3mm Tail | Amphenol FCI (Amphenol CS) 86093967113755ELF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -759,6 +748,7 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify bottom)
 				)
 			)
 			(property "DigiKey_Part_Number" "609-5279-ND"
@@ -858,18 +848,6 @@
 				)
 			)
 			(property "MP" "86093967113755ELF"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Description_1" "Conn; Rect; DIN 41612; Header; 96 Pos; Style C; Rt Angle; Class II, 3mm Tail | Amphenol FCI (Amphenol CS) 86093967113755ELF"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6976,7 +6954,16 @@
 		)
 		(uuid "0cf63be5-5835-4a6b-ad25-05ee1df60a65")
 	)
-	
+	(wire
+		(pts
+			(xy 281.94 207.01) (xy 284.48 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d57fef1-5d75-43a4-90bb-5eee41c84f57")
+	)
 	(wire
 		(pts
 			(xy 106.68 180.34) (xy 106.68 181.61)
@@ -7037,7 +7024,16 @@
 		)
 		(uuid "16d9349c-d18d-4e76-b4a7-3d8919daa759")
 	)
-	
+	(wire
+		(pts
+			(xy 237.49 243.84) (xy 240.03 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19f83baa-b653-46f6-b044-7553079ab1b2")
+	)
 	(wire
 		(pts
 			(xy 378.46 52.07) (xy 378.46 54.61)
@@ -7148,7 +7144,16 @@
 		)
 		(uuid "2750a167-519e-4da8-8016-3c1f56b418cb")
 	)
-	
+	(wire
+		(pts
+			(xy 213.36 166.37) (xy 215.9 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27624785-cf81-428b-b691-2c5a71f26640")
+	)
 	(wire
 		(pts
 			(xy 223.52 245.11) (xy 223.52 241.3)
@@ -7309,7 +7314,16 @@
 		)
 		(uuid "3ca57a2e-4250-4077-b535-26d680277fe7")
 	)
-	
+	(wire
+		(pts
+			(xy 212.09 205.74) (xy 214.63 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e517544-a478-4755-87a3-01b23e893f57")
+	)
 	(wire
 		(pts
 			(xy 73.66 44.45) (xy 73.66 46.99)
@@ -8790,7 +8804,16 @@
 		)
 		(uuid "e2f16ab5-ddcc-441d-85ac-646a724898d0")
 	)
-	
+	(wire
+		(pts
+			(xy 283.21 167.64) (xy 285.75 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3117bfc-a4e4-42a5-b23a-8db0547a86e3")
+	)
 	(wire
 		(pts
 			(xy 46.99 158.75) (xy 41.91 158.75)
@@ -9031,16 +9054,6 @@
 		)
 		(uuid "ffa9a12c-b7f0-48e0-aca8-7d41c6faa2e6")
 	)
-	(label "12V_IN"
-		(at 231.2057 241.3 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1d5dcb1b-d04e-4f9b-94ab-d760425a4a62")
-	)
 	(label "12V_J2_2"
 		(at 205.8057 203.2 90)
 		(effects
@@ -9100,16 +9113,6 @@
 			(justify left bottom)
 		)
 		(uuid "7d8bc983-b8d6-4dfc-b7cf-1fe159fdd6b6")
-	)
-	(label "12V_IN"
-		(at 234.95 238.76 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7fd139d2-e314-4b13-86cb-85999d90fe5b")
 	)
 	(label "12V_J2_1"
 		(at 209.55 200.66 90)
@@ -12346,6 +12349,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "09032966825"
+			(at 86.36 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 86.36 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 86.36 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "C30"
 			(uuid "3586f42f-22e9-4c96-ae4d-af9a32959cc9")
 		)
@@ -13242,6 +13278,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 295.91 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 295.91 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 295.91 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "7e6514a0-47d0-4123-8228-ce48229cb938")
 		)
@@ -13784,6 +13853,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1276-1001-1-ND"
+			(at 115.57 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "633ba865-14da-4606-bd7e-f64c566c4214")
 		)
@@ -13921,6 +14012,28 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 127 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 127 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1276-1001-1-ND"
 			(at 127 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -14156,6 +14269,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "09032966825"
+			(at 312.42 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 312.42 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 312.42 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -14665,6 +14811,28 @@
 				)
 			)
 		)
+		(property "DigiKey" "1276-1051-1-ND"
+			(at 97.79 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 97.79 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e2a56785-2f1d-47de-9a53-7e62684f70d9")
 		)
@@ -14967,6 +15135,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "09032966825"
+			(at 468.63 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 468.63 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 468.63 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -15408,6 +15609,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 270.51 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 270.51 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 270.51 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c845d68c-4e17-4efd-bddc-7f04f1fc409b")
 		)
@@ -15645,6 +15879,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 200.66 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 200.66 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 200.66 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "820757b4-ae6c-4f9f-9dce-f6bf9fbaa3e9")
 		)
@@ -15715,6 +15982,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 264.16 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 264.16 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 264.16 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 264.16 201.93 0)
 			(hide yes)
 			(show_name no)
@@ -15872,6 +16172,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 271.78 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 271.78 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 271.78 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 271.78 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -16496,6 +16829,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 224.79 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 224.79 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 224.79 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "579cc4d7-dc0c-4915-9d7b-b191eaada605")
 		)
@@ -16653,6 +17019,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 194.31 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 194.31 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 194.31 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 194.31 200.66 0)
 			(hide yes)
 			(show_name no)
@@ -17055,6 +17454,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 265.43 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 265.43 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 265.43 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15766b03-e846-4f76-bfdc-58f05a07b8b4")
 		)
@@ -17437,6 +17869,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 226.06 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 226.06 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 226.06 166.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "d115e66b-8323-425c-b6b5-ce25f9b5f2e3")
 		)
@@ -17747,6 +18212,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "09032966825"
+			(at 234.95 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 234.95 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 234.95 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -18169,6 +18667,28 @@
 			)
 		)
 		(property "Mouser Part Number" ""
+			(at 138.43 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 138.43 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1276-1001-1-ND"
 			(at 138.43 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -19099,6 +19619,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "09032966825"
+			(at 391.16 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 391.16 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 391.16 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "C30"
 			(uuid "3586f42f-22e9-4c96-ae4d-af9a32959ccb")
 		)
@@ -19605,6 +20158,28 @@
 				)
 			)
 		)
+		(property "DigiKey" "1276-1051-1-ND"
+			(at 106.68 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 106.68 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a5a27d58-a395-467b-8065-d9d4f847186b")
 		)
@@ -19828,6 +20403,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "09032966825"
+			(at 391.16 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 391.16 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 391.16 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -20647,6 +21255,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 294.64 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 294.64 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 294.64 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "c9ddd736-2fed-4515-9936-31928552dd2a")
 		)
@@ -20958,6 +21599,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "09032966825"
+			(at 468.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 468.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 468.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -21621,6 +22295,28 @@
 				)
 			)
 		)
+		(property "DigiKey" "1276-1051-1-ND"
+			(at 88.9 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 88.9 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a2a4e7e7-2576-4361-b206-cda81b327d30")
 		)
@@ -22003,6 +22699,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "09032966825"
+			(at 163.83 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1195-1197-ND"
+			(at 163.83 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HARTING"
+			(at 163.83 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "C30"
 			(uuid "abc1b712-17bf-43a7-92e0-6e9e2d8b1b70")
 		)
@@ -22365,6 +23094,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 195.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 195.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 195.58 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "409cc9d2-1ab3-452f-bc24-9d86b5ade3fc")
 		)
@@ -22669,6 +23431,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 250.19 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 250.19 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 250.19 243.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "188da522-f158-486c-b81b-60c1c2e13954")
 		)
@@ -22836,6 +23631,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 201.93 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 201.93 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 201.93 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "13c764fa-153f-4709-833a-38544a8bc6c4")
 		)
@@ -22897,57 +23725,7 @@
 			)
 		)
 	)
-		(wire
-		(pts
-			(xy 281.94 207.01) (xy 284.48 207.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d57fef1-5d75-43a4-90bb-5eee41c84f57")
-	)
-	(wire
-		(pts
-			(xy 237.49 243.84) (xy 240.03 243.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "19f83baa-b653-46f6-b044-7553079ab1b2")
-	)
-	(wire
-		(pts
-			(xy 213.36 166.37) (xy 215.9 166.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27624785-cf81-428b-b691-2c5a71f26640")
-	)
-	(wire
-		(pts
-			(xy 212.09 205.74) (xy 214.63 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e517544-a478-4755-87a3-01b23e893f57")
-	)
-	(wire
-		(pts
-			(xy 283.21 167.64) (xy 285.75 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e3117bfc-a4e4-42a5-b23a-8db0547a86e3")
-	)
-(sheet_instances
+	(sheet_instances
 		(path "/"
 			(page "1")
 		)
