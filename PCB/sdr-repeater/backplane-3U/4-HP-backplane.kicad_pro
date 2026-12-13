@@ -597,125 +597,7 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {
-      "+12V_PA": [
-        "12V_trunk"
-      ],
-      "/12V_J2_1": [
-        "12V_branch"
-      ],
-      "/12V_J2_2": [
-        "12V_branch"
-      ],
-      "/12V_J3_1": [
-        "12V_branch"
-      ],
-      "/12V_J3_2": [
-        "12V_branch"
-      ],
-      "/12V_J6_1": [
-        "12V_branch"
-      ],
-      "/12V_J6_2": [
-        "12V_branch"
-      ],
-      "/12V_J7_1": [
-        "12V_branch"
-      ],
-      "/12V_J7_2": [
-        "12V_branch"
-      ],
-      "12V_IN": [
-        "12V_trunk"
-      ],
-      "FPGA_CCLK": [
-        "FPGA_IO"
-      ],
-      "FPGA_CFG0": [
-        "FPGA_IO"
-      ],
-      "FPGA_CFG1": [
-        "FPGA_IO"
-      ],
-      "FPGA_CFG2": [
-        "FPGA_IO"
-      ],
-      "FPGA_CLK25": [
-        "FPGA_IO"
-      ],
-      "FPGA_CSSPIN": [
-        "FPGA_IO"
-      ],
-      "FPGA_DONE": [
-        "FPGA_IO"
-      ],
-      "FPGA_HDTX0_N": [
-        "FPGA_IO"
-      ],
-      "FPGA_HDTX0_P": [
-        "FPGA_IO"
-      ],
-      "FPGA_HDTX1_N": [
-        "FPGA_IO"
-      ],
-      "FPGA_HDTX1_P": [
-        "FPGA_IO"
-      ],
-      "FPGA_INITN": [
-        "FPGA_IO"
-      ],
-      "FPGA_MISO": [
-        "FPGA_IO"
-      ],
-      "FPGA_MOSI": [
-        "FPGA_IO"
-      ],
-      "FPGA_PROGRAMN": [
-        "FPGA_IO"
-      ],
-      "FPGA_TCK": [
-        "FPGA_IO"
-      ],
-      "FPGA_TDI": [
-        "FPGA_IO"
-      ],
-      "FPGA_TDO": [
-        "FPGA_IO"
-      ],
-      "FPGA_TMS": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_CLK": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_DATA": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE1": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE2": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE3": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE4": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE5": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE6": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE7": [
-        "FPGA_IO"
-      ],
-      "RF_ATT_LE8": [
-        "FPGA_IO"
-      ]
-    },
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "PCIe_85",
@@ -880,7 +762,7 @@
         "uuid": "6218cd9f-0cb2-4458-9126-dbd1ecd179a3"
       }
     ],
-    "used_designators": "#FLG1-10,#FLG_12VPA1,#FLG_1V1,#FLG_1V1SER1,#FLG_3V3FPG1,#FLG_CHASSI1,#PWR1-48,#PWR85-107,#PWR_12VPA1,#PWR_1V1,#PWR_1V1SERDE1,#PWR_2V5AUX1,#PWR_3V3FPGA1,#PWR_CHASSISG1,C1-41,C47-57,FB1-10,J1-9,JP1,L1-2,R1-17,R36,U1-5,U13,X1",
+    "used_designators": "#FLG1-10,#FLG_12VPA1,#FLG_1V1,#FLG_1V1SER1,#FLG_3V3FPG1,#FLG_CHASSI1,#PWR1-48,#PWR85-107,#PWR233-234,#PWR_12VPA1,#PWR_1V1,#PWR_1V1SERDE1,#PWR_2V5AUX1,#PWR_3V3FPGA1,#PWR_CHASSISG1,C1-41,C47-57,FB1-10,J1-9,JP1,L1-2,R1-17,R36,U1-5,U13,X1",
     "variants": []
   },
   "sheets": [
