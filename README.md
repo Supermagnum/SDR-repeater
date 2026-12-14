@@ -2,9 +2,11 @@
 
 Note: Please read the GitHub issues for this repo.
 
-**Revision:** 1.9.3  
+**Revision:** 1.9.4  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
+
+> **Revision 1.9.4 changes:** README aligned with [repeater-control](https://github.com/Supermagnum/repeater-control) `main`: TX firmware max **3.5 W**, §8.2 adds `plugins/battery` and OOT list, §9 documents shipped Unix-socket control vs planned OTA auth, power section notes Mean Well **DRS**-240-24 Modbus telemetry. Module `PCB/README.md` net names synced (`ATT_*`, `PA_EN_VHF`).  
 
 > **Revision 1.9.3 changes:** 3U 4 HP backplane PCB (`PCB/sdr-repeater/backplane-3U/`) is fully routed. 3D views linked in [Section 4](#4-backplane-architecture). The RF module board remains incomplete.  
 
@@ -132,7 +134,7 @@ Software transport on the LAN includes:
 
 - **ZeroMQ** `tcp://` bindings for IQ streaming and control between sites (same frame format as local IPC; see [Section 8.5](#85-zeromq-ipc))
 - **QRadioLink / EchoLink / AllStar** and similar ROIP stacks for voice linking
-- **Authenticated remote control** ([Section 9](#9-authenticated-remote-control)) — signed commands propagate across linked sites on the IP network
+- **Authenticated remote control** ([Section 9](#9-authenticated-remote-control)) — shipped Unix-socket admin CLI today; signed OTA across linked sites is the planned design
 - **GNSS time discipline** ([Section 7](#7-gnss-timing-and-frequency-reference)) — common UTC reference at each site independent of network latency; required for simulcast and coordinated transmit scheduling
 
 No proprietary inter-rack bus is defined. Any two rack units that can reach each other on IP — copper GbE or fiber — can participate in the same repeater network.
@@ -151,7 +153,7 @@ Repeaters are used across a wide range of applications:
 
 This document describes a modular, Linux-based, software-defined radio (SDR) repeater system capable of simultaneous operation across the 2 metre, 70 cm, and 23 cm amateur radio bands. The system is designed around open standards throughout: open silicon CPU, open backplane standards, and open-source software. It runs from AC mains with seamless battery backup, and optionally from solar power. No generator is used or required.
 
-> **This is a design concept.** The specifications in this document represent a practical starting point, not fixed constraints. The modular architecture is deliberately chosen so that the system can be adapted: additional RF modules beyond the three described here may fit depending on backplane slot count and power budget; mains voltage and power supply selection can be adjusted for local grid standards; battery bank capacity can be scaled from small to very large depending on site autonomy requirements; and RF output power levels can be varied — 5 W is used as a standard throughout this document but the module design can accommodate different power levels. The guiding principle is open standards all the way from DC or AC power input to software: all circuit diagrams, PCB layouts, and enclosure designs are to be produced in **KiCad** and published openly, so that any operator with appropriate soldering equipment, test gear, and RF experience can build, maintain, and service the system without dependency on any vendor or proprietary toolchain.
+> **This is a design concept.** The specifications in this document represent a practical starting point, not fixed constraints. The modular architecture is deliberately chosen so that the system can be adapted: additional RF modules beyond the three described here may fit depending on backplane slot count and power budget; mains voltage and power supply selection can be adjusted for local grid standards; battery bank capacity can be scaled from small to very large depending on site autonomy requirements; and RF output power levels can be varied within the measured PA and firmware caps — **3.5 W continuous** is the [repeater-control](https://github.com/Supermagnum/repeater-control) hard maximum per module (see [Section 3](#3-uhf-pa-output-power-limits)). The guiding principle is open standards all the way from DC or AC power input to software: all circuit diagrams, PCB layouts, and enclosure designs are to be produced in **KiCad** and published openly, so that any operator with appropriate soldering equipment, test gear, and RF experience can build, maintain, and service the system without dependency on any vendor or proprietary toolchain.
 
 ### Design principles
 
@@ -202,12 +204,12 @@ The system supports up to five pluggable radio modules on the backplane. Three b
 
 | Module | Band | Frequency Range | IQ Bandwidth | TX Power | Antenna |
 |--------|------|-----------------|--------------|----------|---------|
-| 2 metre | VHF | 144–146 MHz (RFIC: 130–175 MHz) | 500 kHz max | 5 W | RP-SMA (front panel) |
-| 70 cm | UHF | 432–438 MHz (RFIC: 400–480 MHz) | 500 kHz max | 5 W | RP-SMA (front panel) |
-| 23 cm | UHF/SHF | 1240–1258 MHz (RFIC deferred) | 500 kHz max | 5 W | RP-SMA (front panel) |
+| 2 metre | VHF | 144–146 MHz (RFIC: 130–175 MHz) | 500 kHz max | ≤ 3.5 W | RP-SMA (front panel) |
+| 70 cm | UHF | 432–438 MHz (RFIC: 400–480 MHz) | 500 kHz max | ≤ 3.5 W | RP-SMA (front panel) |
+| 23 cm | UHF/SHF | 1240–1258 MHz (RFIC deferred) | 500 kHz max | ≤ 3.5 W | RP-SMA (front panel) |
 | Expansion | — | User-defined | — | — | RP-SMA (front panel) |
 
-**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, 5 W (5 W ≈ 4.5 W); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Measured UHF caps and mode limits: [Section 3](#3-uhf-pa-output-power-limits). Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
+**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, **3.5 W** (firmware hard max in [repeater-control](https://github.com/Supermagnum/repeater-control); UHF continuous carrier); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Measured UHF caps and mode limits: [Section 3](#3-uhf-pa-output-power-limits). Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
 
 Sample rates of 25 / 50 / 100 / 200 / 500 kHz are selectable per module via SPI register. At the maximum 500 kHz IQ bandwidth, the I2S bit clock is about 16 MHz (500 kHz × 2 channels × 16 bits). The RFIC is the I2S master; slot width per reference clock is defined in [spec/i2s-clocking.md](spec/i2s-clocking.md).
 
@@ -720,7 +722,7 @@ For most repeater deployments, Approach A (software PPM correction) is sufficien
 | Use case | NTP Stratum 1, time sync, software PPM | Precision timing, hardware GPSDO |
 | Approx. cost (breakout) | ~$25–$50 | ~$150–$200 |
 
-**Recommendation:** Start with the NEO-M9N for the vast majority of repeater deployments. Upgrade to ZED-F9T only if hardware frequency discipline or sub-10 ns timing is required.
+**Recommendation:** NEO-M9N is fine for development and many sites. Prefer a timing-class receiver (ZED-F9T or equivalent) when the site will advertise NTP/NTS to peers or needs tight RF discipline — matching [repeater-control](https://github.com/Supermagnum/repeater-control) guidance.
 
 ---
 
@@ -741,18 +743,19 @@ Rust control core with plugins, Debian trixie simulation (no RF hardware require
 | Path | Role |
 |------|------|
 | `crates/core` | Engine, safety, sessions, plugin API, socket protocol |
-| `crates/cli` | `repeater-control` daemon and client |
+| `crates/cli` | `repeater-control` daemon and client (`cargo` package `repeater-cli`) |
 | `crates/sim` | Simulation harness and integration tests |
-| `plugins/gnss`, `plugins/timeserver` | GNSS and chrony NTS/NTP time sources |
+| `plugins/gnss`, `plugins/timeserver` | GNSS (gpsd) and chrony NTS/NTP time sources |
+| `plugins/battery` | Mean Well **DRS-240-24** Modbus telemetry into SafetyMonitor |
 | `plugins/gnuradio` | Flowgraph load/run and ZMQ relay helpers |
 | `plugins/fpga` | RF attenuator control via Unix-socket bridge |
 | `fpga/` | Attenuator RTL, Verilator bridge, Yosys/nextpnr build |
 | `config/` | Default `config.toml` and `fpga_pins.toml` |
 | `tests/flowgraphs/` | NFM / M17 test `.grc` files (ZMQ I/O) |
 
-**Signal processing:** Debian ships **GNU Radio 3.10.x** (trixie, currently 3.10.12). Flowgraphs use that ABI. **[gr-m17](https://github.com/M17-Project/gr-m17)** must be built from branch **`main`** (GNU Radio 3.10); do not use the `3.8` branch. Test graphs and Docker/CI clone gr-m17 with `--branch main --recurse-submodules`. GNU Radio remains the DSP path for IQ ingest, filtering, demodulation, repeater logic, and re-modulation; operators who prefer a GUI frontend can still use the applications in [Section 8.3](#83-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible).
+**Signal processing:** Debian ships **GNU Radio 3.10.x** (trixie, currently 3.10.12). Flowgraphs use that ABI. **[gr-m17](https://github.com/M17-Project/gr-m17)** must be built from branch **`main`** (GNU Radio 3.10); do not use the `3.8` branch. Test graphs and Docker/CI clone gr-m17 with `--branch main --recurse-submodules`. Supported Supermagnum OOTs (install via [`scripts/install-gr-oots.sh`](https://github.com/Supermagnum/repeater-control/blob/main/scripts/install-gr-oots.sh)): [gr-nacl](https://github.com/Supermagnum/gr-nacl), [gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto), [gr-openssl](https://github.com/Supermagnum/gr-openssl), [gr-opus](https://github.com/Supermagnum/gr-opus), [gr-qradiolink](https://github.com/Supermagnum/gr-qradiolink), [gr-rake](https://github.com/Supermagnum/gr-rake). GNU Radio remains the DSP path for IQ ingest, filtering, demodulation, repeater logic, and re-modulation; operators who prefer a GUI frontend can still use the applications in [Section 8.3](#83-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible).
 
-**Safety (defaults in `config/config.toml`):** max RF power **3.5 W** per module; PA alarm at **45 °C**, TX shutdown at **50 °C**; after shutdown, TX stays off until admin `module <n> reset-tx`; time-source fallback GNSS → remote GNSS → timeserver; two modules cannot share the same TX frequency. Threshold behaviour: [repeater-control `docs/thresholds.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/thresholds.md).
+**Safety (defaults in `config/config.toml`):** max RF power **3.5 W** per module (`MAX_POWER_W` in core); PA alarm at **45 °C**, TX shutdown at **50 °C**; after shutdown, TX stays off until admin `module <n> reset-tx`; time-source fallback GNSS → remote GNSS → timeserver; two modules cannot share the same TX frequency. `[modules] max` defaults to **2** (simulation); raise it for a 4-slot deployment that matches FPGA LE mapping. Threshold behaviour: [repeater-control `docs/thresholds.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/thresholds.md).
 
 **FPGA gateware:** targets **LFE5UM-25F-6BG381** (schematic **U5**). Minimal bitstream drives `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1`…`LE8` (module 1→LE1/LE2 … module 4→LE7/LE8). Pin map: [`config/fpga_pins.toml`](https://github.com/Supermagnum/repeater-control/blob/main/config/fpga_pins.toml), constraints [`fpga/backplane.lpf`](https://github.com/Supermagnum/repeater-control/blob/main/fpga/backplane.lpf), programming notes [`docs/fpga-programming.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/fpga-programming.md). Build: `make -C fpga selftest` (Verilator), `make -C fpga bit` (yosys → nextpnr-ecp5 `--um-25k` → ecppack).
 
@@ -857,6 +860,8 @@ gr-ident is designed to work alongside **[gr-linux-crypto](https://github.com/Su
 
 **[ZeroMQ](https://zeromq.org/)** (ZMQ) is the inter-process communication layer between the radio module hardware path and signal processing on the Linux host. Raw IQ from each band's RFIC is delivered over I2S on the DIN 41612 backplane (via the ECP5 PCIe interface card, up to about 16 MHz bit clock at 500 kHz IQ bandwidth) into **`ht-module-daemon`**, which publishes framed RX IQ on per-band PUB sockets. GNU Radio (`gr-ht13g`), SDRangel, and recorders connect as SUB clients. TX IQ and hardware control use separate sockets.
 
+In **[repeater-control](https://github.com/Supermagnum/repeater-control)** itself, ZeroMQ is used for **GNU Radio flowgraph audio/payload relay** in simulation and integration tests (`plugins/gnuradio`). The IQ/`ctrl` catalog below is this hardware project's interface design; it is not a message catalog shipped inside the control repo.
+
 | Plane | Sockets | Purpose |
 |-------|---------|---------|
 | IQ data | `iq_*` (PUB), `tx_*` (SUB) | Sample streams only; TX IQ does not key the PA by itself |
@@ -867,7 +872,7 @@ gr-ident is designed to work alongside **[gr-linux-crypto](https://github.com/Su
 
 When [gr-ident](https://github.com/Supermagnum/gr-ident) mode identification is enabled, a detect flowgraph publishes preamble decode JSON (for example `{"mode_id":20,"digital":false,...}`) so the repeater can route to the correct demodulator before audio is output — see [docs/zeromq-messages.md Section 6](docs/zeromq-messages.md#6-gr-ident-integration).
 
-Local ZMQ `ctrl` commands use the same text as signed over-the-air frames in [Section 9](#9-authenticated-remote-control); only the transport differs.
+Local ZMQ `ctrl` command vocabulary for the hardware path is in [docs/zeromq-messages.md](docs/zeromq-messages.md). Design-level OTA command names map onto the shipped [repeater-control](https://github.com/Supermagnum/repeater-control) CLI as in [Section 9.2](#92-command-surface-design--shipped-cli).
 
 Hardware daemon details: **[docs/RF-modules.md](docs/RF-modules.md)**, [Section 10](docs/RF-modules.md#10-software-interface-zeromq-ipc). Packages: **`libzmq3-dev`**, **`libzmq5`** on Ubuntu 26.04.
 
@@ -875,67 +880,60 @@ Hardware daemon details: **[docs/RF-modules.md](docs/RF-modules.md)**, [Section 
 
 ## 9. Authenticated Remote Control
 
-Remote management of the repeater over the air replaces DTMF entirely. For **local** TX/RX switching, frequency, and gain on the Linux host, applications use the ZeroMQ `ctrl` socket described in [Section 8.5](#85-zeromq-ipc); Section 9 is the signed RF command channel for remote operators. All control commands are cryptographically signed using GnuPG-compatible keys. The repeater authenticates every command in **`repeater-authd`** (Rust) before acting on it and logs every accepted change with a complete audit trail.
-
 **Software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-control` daemon/CLI, plugins, FPGA bridge).
 
-**Normative specifications:** [docs/ota-remote-control.md](docs/ota-remote-control.md) (OTA frame format and verification), [docs/repeater-logic.md](docs/repeater-logic.md) (supervisor and PTT policy), [docs/implementation-language.md](docs/implementation-language.md) (Rust), [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md), plus [repeater-control docs](https://github.com/Supermagnum/repeater-control/tree/main/docs).
+### Legal note (GnuPG / encryption on amateur radio)
 
-### 9.1 What can be controlled remotely
+Cleartext GnuPG / PGP **signatures** on amateur radio are generally acceptable because the signature itself is readable. **Encryption** of the payload is unlawful on amateur allocations in many countries. Operators are responsible for following local law. This stack can use authentication and integrity features from [gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto); it does not enforce regulations. See also that project's [GnuPG integration](https://github.com/Supermagnum/gr-linux-crypto/blob/master/docs/gnupg_integration.md) legal section.
 
-| Task | Command (band: `2m`, `70cm`, `23cm`, or `all`) |
-|------|---------|
-| Adjust RF output power | `SET_PWR 70cm 5` |
-| Check all temperatures | `GET_TEMP all` |
-| Check battery state and current | `GET_BATTERY` |
-| Enable or disable a radio module | `MOD_ENABLE 2m` / `MOD_DISABLE 23cm` |
-| Set squelch threshold | `SET_SQUELCH 70cm -120` |
-| Set transmit timeout (seconds) | `SET_TX_TIMEOUT 2m 300` |
-| Set receive / transmit frequency | `SET_FREQ 2m 145500000` |
-| Full status report | `GET_STATUS all` or `GET_STATUS 70cm` |
-| Graceful reboot | `REBOOT` (elevated trust required) |
+### 9.1 What is implemented in repeater-control today
 
-Per-module addressing uses the same band tokens as the ZeroMQ `ctrl` socket ([docs/zeromq-messages.md Section 4](docs/zeromq-messages.md#4-control-plane-ctrl)). A command without a band is rejected unless the command is inherently global (`GET_BATTERY`, `REBOOT`).
+Prefer this path for local and LAN admin automation:
 
-### 9.2 How it works — summary
+- **Unix-socket control** (newline-delimited JSON): login, logout, command, map_identity, ping. Default path `/run/repeater-control/control.sock`. Details: [plugins.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/plugins.md).
+- **Roles:** `admin` may configure and reset TX; `user` may monitor.
+- **CLI:** `repeater-control` daemon, one-shot client, and interactive shell (`crates/cli`, Cargo package `repeater-cli`).
+- **Safety and telemetry:** PA thresholds, module power limit **3.5 W**, FPGA attenuator commands, `plugins/battery` (Mean Well DRS-240-24) → SafetyMonitor.
 
-Each command frame contains the target repeater callsign, the sender's callsign, a GNSS-disciplined UTC timestamp, the command text, and a detached GnuPG signature. The repeater verifies the signature against its keyring of trusted operator public keys before taking any action. Commands with invalid signatures, unknown senders, or timestamps outside ±30 seconds of the repeater's GNSS clock are silently discarded and logged as rejected.
+Upstream does **not** claim a separate shipped `repeater-authd` binary or fully wired OTA/Nitrokey path in-tree today. Older notes in [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) that describe `repeater-supervisord` / `repeater-authd` crates are **design specs** for this hardware repo; treat the [repeater-control README](https://github.com/Supermagnum/repeater-control/blob/main/README.md) as source of truth for what the software repo builds.
 
-The repeater itself has a GnuPG key pair (callsign as the key UID). It signs all outgoing replies and periodic status broadcasts, so operators can verify replies came from the correct repeater.
+### 9.2 Command surface (design ↔ shipped CLI)
 
-Because the frames are signed but not encrypted, every receiver on the network can read the content. Only the repeater whose callsign and key match the command target will act on it. All others ignore it. This means control commands propagate naturally across linked repeater networks.
+Design / ZMQ-style names from [docs/zeromq-messages.md](docs/zeromq-messages.md) and [docs/ota-remote-control.md](docs/ota-remote-control.md) map to the in-tree CLI as follows:
 
-### 9.3 gr-linux-crypto
+| Design command | In-tree / CLI equivalent | Notes |
+|----------------|--------------------------|-------|
+| `SET_PWR` | `module <n> power <watts>` | Hard max **3.5 W** (example: `module 1 power 3.5`) |
+| `GET_TEMP` / PA temp | `module <n> pa-temp <c>` (sim inject) / `status` | Alarm 45 °C, shutdown 50 °C |
+| `GET_BATTERY` | `battery status` | DRS-240-24 via `plugins/battery` |
+| TX re-enable after thermal trip | `module <n> reset-tx` | Required after 50 °C shutdown |
+| Attenuator | `module <n> atten <0-255>`, `fpga status` | Via FPGA plugin / bridge |
+| Config reload | `reload` | Admin only |
+| Time sources | `gnss status`, `timeserver status` | Fallback GNSS → remote GNSS → timeserver |
 
-The authentication system is implemented using **[gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto)**, a GNU Radio out-of-tree module providing:
+Useful admin lines (see [configuration.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/configuration.md)):
 
-- Linux kernel keyring integration (keys stored in kernel, not in files)
-- Nitrokey and hardware security token support (operator private key never leaves the token)
-- Brainpool ECC signing and verification as native GNU Radio blocks
-- `CallsignKeyStore` API — indexes public keys by amateur radio callsign
-- `M17SessionKeyExchange` helpers for signing and frame composition
-- Web of Trust key management compatible with existing GnuPG infrastructure
-- AES-GCM and ChaCha20-Poly1305 authenticated encryption via kernel crypto API
-- Multi-recipient ECIES encryption (up to 25 recipients) using Brainpool curves
-- NIST CAVP-validated cryptographic implementations
+```text
+status
+load <file.grc> module <n>
+module <n> power <watts>
+module <n> pa-temp <celsius>
+module <n> reset-tx
+module <n> atten <0-255>
+battery status
+fpga status
+reload
+```
 
-Operator private keys should be stored on a **Nitrokey** hardware token. When the token is removed, `gr-linux-crypto` immediately clears all cached key material from memory — no residual key remains in the system.
+### 9.3 Planned / related: signed OTA remote control
 
-### 9.4 Audit log
+Signed over-the-air remote control (replacing DTMF), hardware tokens (e.g. Nitrokey), and long-term audit/key management via [gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto) remain part of the **intended field design**. Frame format and policy drafts: [docs/ota-remote-control.md](docs/ota-remote-control.md), [docs/repeater-logic.md](docs/repeater-logic.md). They are **not** claimed as fully shipped features of repeater-control unless that repository's code and docs say otherwise.
 
-Every accepted command is written to `/var/log/repeater/audit.log` in append-only JSON format. Each entry records:
+Intended OTA behaviour (design only): each command frame carries target callsign, sender callsign, GNSS UTC timestamp, command text, and a detached GnuPG signature; frames are signed but not encrypted so linked sites can observe them; only the matching repeater acts. Operator keys would use callsign UIDs and Web of Trust / Nitrokey workflows documented in gr-linux-crypto.
 
-- GNSS-disciplined UTC timestamp
-- Sender callsign and key fingerprint
-- Command issued
-- Previous value → new value (for state-changing commands)
-- Signature verification result
+### 9.4 gr-linux-crypto (related OOT)
 
-This answers definitively: who changed it, when, what it was before, and what it was changed to. Rejected attempts are also logged with the reason (`KEY_NOT_FOUND`, `SIGNATURE_INVALID`, `REPLAY_DETECTED`). Daily log files are signed by the repeater key to produce a tamper-evident chain of custody.
-
-### 9.5 Key management
-
-Operator keys are GnuPG key pairs with the operator's callsign as the key UID (e.g. `LA1ABC`). New operators are added by importing their public key and signing it with the repeater key or an existing trusted operator key — no central authority, no backend service. The Web of Trust model applies: the repeater accepts a key if it is signed by at least one key already in its trusted keyring. Key management uses standard GnuPG tooling (`gpg --import`, `gpg --sign-key`) and the `gr-linux-crypto` `CallsignKeyStore` API.
+**[gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto)** provides kernel keyring integration, Nitrokey support, Brainpool signing blocks, `CallsignKeyStore`, and optional authenticated encryption for **licensed** allocations where encryption is legal. Install with the other OOTs via repeater-control `scripts/install-gr-oots.sh`. Use it where the deployment needs crypto primitives; do not assume every API is already wired into the `repeater-control` daemon.
 
 ---
 
@@ -948,6 +946,8 @@ The system uses a DC UPS topology rather than a traditional AC UPS or generator.
 ### 10.1 AC-DC UPS module: Mean Well DRC series
 
 The **Mean Well DRC-100B** (or DRC-240B for more headroom) is an all-in-one DIN-rail mounted unit providing AC-DC conversion, battery charging, and UPS function in a single package.
+
+For software telemetry into [repeater-control](https://github.com/Supermagnum/repeater-control), the shipped battery plugin targets a Mean Well **DRS-240-24** over Modbus RTU (`plugins/battery`; see [configuration.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/configuration.md)). A site may use DRC for the DC UPS rail and/or DRS where Modbus monitoring is required — they are different Mean Well families.
 
 | Parameter | DRC-100B | DRC-240B |
 |-----------|----------|----------|
@@ -989,7 +989,7 @@ The BMS inside the battery pack provides cell balancing, over-charge protection,
 |-----------|-------------|
 | Milk-V Megrez host + ECP5 interface card (idle–load) | 15–30 W |
 | 5 × radio modules (RX only) | ~10 W |
-| 5 × radio modules (1 active TX at 5 W RF) | ~15–20 W additional |
+| 5 × radio modules (1 active TX at 3.5 W RF) | ~15–20 W additional |
 | GNSS receiver | ~0.1–0.3 W |
 | Backplane, regulators, fans | ~5–10 W |
 | **Total typical** | **~50–70 W** |
@@ -1160,13 +1160,13 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Category | Component | Standard / Interface |
 |----------|-----------|---------------------|
 | Backplane | 3U Eurocard subrack with DIN 41612 backplane | IEC 60297; DIN 41612 Type C + har-bus 64 |
-| Power supply | Mean Well DRC-100B or DRC-240B (DIN rail) | 24 V DC bus to backplane |
+| Power supply | Mean Well DRC-100B or DRC-240B (DIN rail UPS); optional DRS-240-24 for Modbus telemetry | 24 V DC bus to backplane |
 | Radio module ×3 | 2 m / 70 cm SDR TX/RX on the open RFIC (130–175 / 400–480 MHz); 23 cm when its RFIC exists | DIN 41612 Eurocard (100 × 160 mm), RP-SMA front panel |
 | Expansion slots | Spare (slots D–E) | DIN 41612 Eurocard |
 | Compute host | Milk-V Megrez Mini-ITX (ESWIN EIC7700X) | 32 GB LPDDR5 soldered; M.2 NVMe; 2× GbE; Wi-Fi 6 |
 | Backplane interface | ECP5-25F PCIe card | PCIe Gen1 ×1 (in Megrez Gen3 ×4 slot); USB fallback |
 | Module daemon | `ht-module-daemon` (Rust, libzmq) | ZMQ IPC under `/run/ht-module/` — see [docs/repo-map.md](docs/repo-map.md) |
-| Repeater control | [repeater-control](https://github.com/Supermagnum/repeater-control): Rust daemon/CLI, plugins, FPGA attenuator gateware | [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) |
+| Repeater control | [repeater-control](https://github.com/Supermagnum/repeater-control): Rust daemon/CLI, plugins (incl. battery), FPGA attenuator gateware | Upstream README + [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) (design notes) |
 | Storage | NVMe SSD (240 GB+), M.2 M-Key on Megrez | PCIe 2.0 ×2 |
 | GNSS receiver | u-blox NEO-M9N (standard) or ZED-F9T (precision) | USB or UART to Megrez; 1PPS to ECP5 or GPIO adapter |
 | GNSS antenna | Active multi-band patch, roof/mast mount | SMA / TNC coaxial |
@@ -1193,10 +1193,10 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Time discipline | chrony (GNSS SHM + PPS → Stratum 1 NTP) |
 | Frequency correction | Software PPM in GNU Radio / SDRangel (standard); hardware reference (optional, see §6.5 note) |
 | RX calibration | DC-offset and IQ-imbalance correction for the open RFIC, on the host (planned in `host/gr4/`) |
-| Remote control | [repeater-control](https://github.com/Supermagnum/repeater-control) + gr-linux-crypto (Brainpool, CallsignKeyStore, Nitrokey) |
-| Audit log | `/var/log/repeater/audit.log` — append-only JSON, daily repeater-signed rotation |
-| Crypto | Linux kernel crypto API + GnuPG userspace + gr-linux-crypto |
-| Battery monitoring | `bq27xxx_battery_i2c` → `/sys/class/power_supply/battery/` |
+| Remote control (shipped) | [repeater-control](https://github.com/Supermagnum/repeater-control) Unix socket + CLI (`/run/repeater-control/control.sock`) |
+| Remote control (planned OTA) | Signed OTA + [gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto) (Brainpool, CallsignKeyStore, Nitrokey) — see [Section 9](#9-authenticated-remote-control) |
+| Crypto / OOTs | gr-m17, gr-nacl, gr-linux-crypto, gr-openssl, gr-opus, gr-qradiolink, gr-rake (`install-gr-oots.sh`) |
+| Battery monitoring | DRS-240-24 Modbus via `plugins/battery`; optional fuel-gauge I²C (`bq27xxx`) |
 | RAID | Optional mdadm RAID 1 if second NVMe added |
 | UPS signalling | systemd service on DRC GPIO alarm pins |
 | Inter-site linking | GbE RJ45 (primary); optional fiber — ZeroMQ TCP, ROIP, simulcast, remote control |

@@ -1824,7 +1824,7 @@
 		)
 		(uuid "e34e5600-5e31-4475-ae50-19044afd2b03")
 	)
-	(global_label "RF_ATT_DATA"
+	(global_label "ATT_DATA"
 		(shape input)
 		(at 93.98 92.71 180)
 		(fields_autoplaced yes)
@@ -1848,7 +1848,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_LE1"
+	(global_label "ATT_LE1"
 		(shape input)
 		(at 161.29 97.79 180)
 		(fields_autoplaced yes)
@@ -1896,7 +1896,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_CLK"
+	(global_label "ATT_CLK"
 		(shape input)
 		(at 93.98 95.25 180)
 		(fields_autoplaced yes)
@@ -1944,7 +1944,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_CLK"
+	(global_label "ATT_CLK"
 		(shape input)
 		(at 161.29 95.25 180)
 		(fields_autoplaced yes)
@@ -1968,7 +1968,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_DATA"
+	(global_label "ATT_DATA"
 		(shape input)
 		(at 161.29 92.71 180)
 		(fields_autoplaced yes)
@@ -1992,7 +1992,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_LE2"
+	(global_label "ATT_LE2"
 		(shape input)
 		(at 93.98 97.79 180)
 		(fields_autoplaced yes)
@@ -2097,7 +2097,7 @@
 		)
 		(uuid "6168f7b6-76f2-4d7a-8848-ff473d47e2bb")
 		(property "Netclass" "RF_50"
-			(at 205.74 88.9 0)
+			(at 199.136 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

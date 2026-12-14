@@ -6447,6 +6447,10 @@
 		(uuid "14f5f05c-4bb5-42ef-89f8-7a8d88e377ef")
 	)
 	(no_connect
+		(at 101.6 100.33)
+		(uuid "2974fe3c-5d70-47c0-becd-8b4cef43f04f")
+	)
+	(no_connect
 		(at 91.44 48.26)
 		(uuid "2c994199-741e-4c64-a722-0af263771b58")
 	)
@@ -6495,12 +6499,20 @@
 		(uuid "abf94b55-bd13-4636-8cfd-5607f559cd6b")
 	)
 	(no_connect
+		(at 129.54 125.73)
+		(uuid "c6ba5a8b-8b3f-4503-9edc-ecea181741e8")
+	)
+	(no_connect
 		(at 132.08 48.26)
 		(uuid "ced7dd73-736e-4947-904e-a82f27b1ef45")
 	)
 	(no_connect
 		(at 132.08 125.73)
 		(uuid "e973eb26-e175-4273-8125-e8e582c9545c")
+	)
+	(no_connect
+		(at 106.68 100.33)
+		(uuid "fe83b525-c486-4c38-a015-e2e73bf37220")
 	)
 	(wire
 		(pts
@@ -7904,7 +7916,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_DATA"
+	(global_label "ATT_DATA"
 		(shape input)
 		(at 111.76 100.33 90)
 		(fields_autoplaced yes)
@@ -8144,7 +8156,7 @@
 			)
 		)
 	)
-	(global_label "RF_PA_ENABLE_VHF"
+	(global_label "PA_EN_VHF"
 		(shape input)
 		(at 81.28 48.26 270)
 		(fields_autoplaced yes)
@@ -8504,10 +8516,6 @@
 			)
 		)
 	)
-	(no_connect
-		(at 129.54 125.73)
-		(uuid "c6ba5a8b-8b3f-4503-9edc-ecea181741e8")
-	)
 	(global_label "GND"
 		(shape input)
 		(at 81.28 100.33 90)
@@ -8676,7 +8684,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_LE1"
+	(global_label "ATT_LE1"
 		(shape input)
 		(at 132.08 100.33 90)
 		(fields_autoplaced yes)
@@ -8724,7 +8732,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_LE2"
+	(global_label "ATT_LE2"
 		(shape input)
 		(at 129.54 100.33 90)
 		(fields_autoplaced yes)
@@ -8747,10 +8755,6 @@
 				(justify left)
 			)
 		)
-	)
-	(no_connect
-		(at 106.68 100.33)
-		(uuid "fe83b525-c486-4c38-a015-e2e73bf37220")
 	)
 	(global_label "+1V8"
 		(shape input)
@@ -8944,10 +8948,6 @@
 			)
 		)
 	)
-	(no_connect
-		(at 101.6 100.33)
-		(uuid "2974fe3c-5d70-47c0-becd-8b4cef43f04f")
-	)
 	(global_label "+5V"
 		(shape input)
 		(at 115.57 74.93 270)
@@ -9068,7 +9068,7 @@
 			)
 		)
 	)
-	(global_label "RF_ATT_CLK"
+	(global_label "ATT_CLK"
 		(shape input)
 		(at 114.3 100.33 90)
 		(fields_autoplaced yes)
@@ -9451,6 +9451,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 60.96 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 60.96 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 60.96 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "578a11d4-2de1-4864-8d86-cf4eec9b8ed3")
 		)
@@ -9813,8 +9846,41 @@
 				)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "PCB solder jumper bridged"
 			(at 246.38 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Jumper_2_Bridged"
+			(at 246.38 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" ""
+			(at 246.38 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" ""
+			(at 246.38 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10047,6 +10113,39 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "86093967113755ELF"
+			(at 91.44 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC (FCI)"
+			(at 91.44 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "609-5279-ND"
+			(at 91.44 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "C30"
@@ -10637,6 +10736,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "1773455"
+			(at 152.4 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 152.4 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1773455-ND"
+			(at 152.4 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "c66deb72-38ae-4739-9d2a-1a07cbdd0021")
 		)
@@ -11109,6 +11241,39 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 234.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 234.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-10.0KLRCT-ND"
+			(at 234.95 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0b66cda2-cca7-48fd-b435-d7c4b6591ae4")
 		)
@@ -11484,6 +11649,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 58.42 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 58.42 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 58.42 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 58.42 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -12238,6 +12436,39 @@
 				(justify bottom)
 			)
 		)
+		(property "MPN" "86093967113755ELF"
+			(at 91.44 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol ICC (FCI)"
+			(at 91.44 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "609-5279-ND"
+			(at 91.44 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "C30"
 			(uuid "3586f42f-22e9-4c96-ae4d-af9a32959cc9")
 		)
@@ -12600,6 +12831,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 147.32 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 147.32 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 147.32 138.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67af1ca1-987a-4990-8b4e-836a23858235")
 		)
@@ -12909,6 +13173,39 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
+			(at 220.98 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 220.98 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 220.98 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "1276-1001-1-ND"
 			(at 220.98 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -13304,6 +13601,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 149.86 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "05b9f5b2-1e1b-4d34-a299-cc89c3245b57")
 		)
@@ -13542,6 +13872,39 @@
 				)
 			)
 		)
+		(property "MPN" "MI0805K400R-10"
+			(at 63.5 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 63.5 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
+			(at 63.5 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "42277eef-613b-4de4-b08f-9842234c7ce0")
 		)
@@ -13690,6 +14053,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 66.04 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 66.04 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 66.04 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 66.04 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -13849,6 +14245,39 @@
 			)
 		)
 		(property "Description" "2-Kbit (256 x 8-bit) I2C Serial EEPROM, chip address inputs (A0, A1, A2), write-protect pin (WP), 4.5..5.5V supply, SOIC-8"
+			(at 232.41 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "24LC024-I/SN"
+			(at 232.41 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip Technology"
+			(at 232.41 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "24LC024-I/SN-ND"
 			(at 232.41 88.9 0)
 			(hide yes)
 			(show_name no)

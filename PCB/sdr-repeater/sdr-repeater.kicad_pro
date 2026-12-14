@@ -624,6 +624,44 @@
         "via_diameter": 1.6,
         "via_drill": 0.4,
         "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF_435M",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 6,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 12
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF_145M",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 7,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 12
       }
     ],
     "meta": {
@@ -695,13 +733,13 @@
         "RF_50"
       ],
       "RF_IN": [
-        "RF_50"
+        "RF_435M"
       ],
       "RF_IN_ATT": [
-        "RF_50"
+        "RF_435M"
       ],
       "RF_OUT": [
-        "RF_50"
+        "RF_435M"
       ],
       "UHF": [
         "RF_50"
@@ -832,6 +870,30 @@
       {
         "netclass": "RF_50_LONG",
         "pattern": "Net-\\(C36-Pad2\\)"
+      },
+      {
+        "netclass": "RF_435M",
+        "pattern": "RF_IN"
+      },
+      {
+        "netclass": "RF_435M",
+        "pattern": "RF_OUT"
+      },
+      {
+        "netclass": "RF_435M",
+        "pattern": "RF_IN_ATT"
+      },
+      {
+        "netclass": "RF_145M",
+        "pattern": "PA_VHF_(IN|OUT)"
+      },
+      {
+        "netclass": "RF_145M",
+        "pattern": "VHF"
+      },
+      {
+        "netclass": "RF_435M",
+        "pattern": "PA_UHF_(IN|OUT)"
       }
     ]
   },

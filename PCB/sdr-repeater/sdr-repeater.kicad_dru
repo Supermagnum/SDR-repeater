@@ -13,22 +13,22 @@
 (rule "RF_50_width_outside"
 	(layer "F.Cu")
 	(constraint track_width (min 1.20mm) (opt 1.20mm))
-	(condition "(A.NetClass == 'RF_50' || A.NetClass == 'RF_50_LONG') && !A.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50' || (A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M')) && !A.intersectsCourtyard('U*')")
 )
 (rule "RF_50_width_inside"
 	(layer "F.Cu")
 	(constraint track_width (min 0.20mm) (opt 0.40mm))
-	(condition "(A.NetClass == 'RF_50' || A.NetClass == 'RF_50_LONG') && A.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50' || (A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M')) && A.intersectsCourtyard('U*')")
 )
 (rule "RF_50_LONG_width_outside"
 	(layer "F.Cu")
 	(constraint track_width (min 1.20mm) (opt 1.20mm))
-	(condition "A.NetClass == 'RF_50_LONG' && !A.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M') && !A.intersectsCourtyard('U*')")
 )
 (rule "RF_50_LONG_width_inside"
 	(layer "F.Cu")
 	(constraint track_width (min 0.20mm) (opt 0.40mm))
-	(condition "A.NetClass == 'RF_50_LONG' && A.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M') && A.intersectsCourtyard('U*')")
 )
 (rule "PA_MATCH_width_outside"
 	(layer "F.Cu")
@@ -66,11 +66,11 @@
 )
 (rule "RF_50_clearance"
 	(constraint clearance (min 0.6mm))
-	(condition "(A.NetClass == 'RF_50' || A.NetClass == 'RF_50_LONG') && !A.intersectsCourtyard('U*') && !B.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50' || (A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M')) && !A.intersectsCourtyard('U*') && !B.intersectsCourtyard('U*')")
 )
 (rule "RF_50_LONG_clearance"
 	(constraint clearance (min 0.6mm))
-	(condition "A.NetClass == 'RF_50_LONG' && !A.intersectsCourtyard('U*') && !B.intersectsCourtyard('U*')")
+	(condition "(A.NetClass == 'RF_50_LONG' || A.NetClass == 'RF_435M' || A.NetClass == 'RF_145M') && !A.intersectsCourtyard('U*') && !B.intersectsCourtyard('U*')")
 )
 (rule "RF_LOCAL_clearance"
 	(constraint clearance (min 0.3mm))
