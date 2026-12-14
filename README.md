@@ -32,8 +32,8 @@ Note: Please read the GitHub issues for this repo.
 6. [Storage](#6-storage)
 7. [GNSS Timing and Frequency Reference](#7-gnss-timing-and-frequency-reference)
 8. [Software Stack](#8-software-stack)
-   - [8.1 Operating system](#81-operating-system)
-   - [8.2 GNU Radio 4.0](#82-gnu-radio-40)
+   - [8.1 Operating system and host](#81-operating-system-and-host)
+   - [8.2 repeater-control](#82-repeater-control)
    - [8.3 User-friendly frontends](#83-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible)
    - [8.4 gr-ident — radio mode identification](#84-gr-ident--radio-mode-identification)
    - [8.5 ZeroMQ IPC](#85-zeromq-ipc)
@@ -91,7 +91,7 @@ These pad values keep the detector diode below its 4 V reverse rating at full po
 **Note — LinHT:**
 The same RFIC is a drop-in replacement for the SX1255 in the [LinHT](https://linux-radio.eu/) handheld (M17 Foundation): same pins, same SPI frame, same I2S pins, 32 MHz reference, 500 kSa/s 16-bit IQ (0.5 MHz of RF spectrum), same −5 dBm drive into the existing GRF5604 PA and PE4312 attenuators. The LinHT board still needs a VHF harmonic filter and VHF matching to use 2 m; see [spec/rf-frontend.md](spec/rf-frontend.md) §8.
 
-**Repeater control software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) — `repeater-supervisord` and `repeater-authd` (see also [Section 9](#9-authenticated-remote-control)).
+**Repeater software and firmware:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) — Rust control daemon, plugins, GNU Radio flowgraphs, and ECP5 attenuator gateware (see [Section 8](#8-software-stack) and [Section 9](#9-authenticated-remote-control)). This hardware repo does not carry that stack.
 
 **Developer documentation:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/repo-map.md](docs/repo-map.md) · [docs/runtime/](docs/runtime/README.md) (per-repo specs) · [docs/roadmap.md](docs/roadmap.md) · [docs/dev-environment.md](docs/dev-environment.md) · [docs/repeater-logic.md](docs/repeater-logic.md) · [docs/ota-remote-control.md](docs/ota-remote-control.md) · [docs/release-integrity.md](docs/release-integrity.md) · [docs/implementation-language.md](docs/implementation-language.md) · [ADR 001: I2S + ZMQ](docs/adr/001-iq-transport-i2s-zmq.md)
 
@@ -408,7 +408,7 @@ The main compute platform is the **Milk-V Megrez** Mini-ITX motherboard (170 × 
 | USB | Multiple USB 3.0 and USB 2.0 ports |
 | Power | ATX 24-pin or DC 12 V input |
 | Form factor | Mini-ITX, 170 × 170 mm |
-| OS | Ubuntu 24.04 LTS, Fedora, Debian; mainline Linux support in progress |
+| OS | Debian 13 (trixie) preferred for [repeater-control](https://github.com/Supermagnum/repeater-control); Ubuntu/Fedora also usable on Megrez; mainline EIC7700X support in progress |
 | Price | $199 (16 GB) / $269 (32 GB) |
 
 The EIC7700X, like the UR-DP1000 on the Milk-V Titan, does not expose I2S/SAI on accessible headers. **All backplane signal interfacing remains via the ECP5-25F PCIe interface card.** The PCIe Gen3 ×4 slot provides far more bandwidth than the ECP5 IQ data rate requires — the interface is not a bottleneck.
@@ -726,21 +726,47 @@ For most repeater deployments, Approach A (software PPM correction) is sufficien
 
 ## 8. Software Stack
 
-### 8.1 Operating system
+**All host software, plugins, simulation, and FPGA attenuator firmware for this design live in [Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control).** This repository (SDR-repeater) is the mechanical and electrical design (backplane, modules, pinout). Where older notes below mention alternative frontends or ZMQ wire formats, treat **repeater-control** as the control-plane and gateware source of truth.
 
-**Ubuntu 24.04 LTS**, **Debian**, or **Fedora** on the Milk-V Megrez (ESWIN EIC7700X, RV64GCH). Mainline Linux support for the EIC7700X is in progress; vendor or distribution images are used until then. Dual **GbE** ports and onboard **Wi-Fi 6 / Bluetooth** support site networking and optional wireless management.
+### 8.1 Operating system and host
 
-### 8.2 GNU Radio 4.0
+Supported install and CI base for the control stack is **Debian 13 (trixie)** — see [repeater-control `docs/debian-setup.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/debian-setup.md). The intended site computer remains the **Milk-V Megrez** (ESWIN EIC7700X, RV64GCH). Mainline Linux support for the EIC7700X is still in progress; use a vendor or distribution image until then. Dual **GbE** and onboard **Wi-Fi 6 / Bluetooth** cover site networking and optional wireless management. The `repeater-control` workspace also checks **riscv64** (`riscv64gc-unknown-linux-gnu`) in CI.
 
-GNU Radio 4.0 reached Release Candidate 1 in March 2026. The core architecture is stable, the execution model is well-defined, and the API is no longer expected to undergo major breaking changes. It is the signal processing foundation of the repeater — handling IQ data ingestion from modules, filtering, demodulation, repeater logic (CTCSS/DCS detection, squelch, crossband linking), and re-modulation.
+### 8.2 repeater-control
 
-**VOLK 3.3.0** (February 2026) added RISC-V vector optimisations. Where the host CPU supports RVV, VOLK uses SIMD-accelerated kernels — filters, FFTs, correlators — without manual tuning.
+Repository: **[https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control)** (GPL-3.0-or-later).
 
-GNU Radio is the most powerful and flexible option but has a steep learning curve due to its flowgraph / block-programming paradigm. For operators who prefer a more direct interface, the following GNU Radio-based frontends are available.
+Rust control core with plugins, Debian trixie simulation (no RF hardware required), GNU Radio flowgraph helpers, and Lattice ECP5 attenuator gateware for the 3U backplane described in this repo.
 
-When the repeater should identify the incoming modulation type and route IQ data to the correct demodulator automatically (rather than relying on manual mode selection or statistical classification), the flowgraph can implement the **[gr-ident](https://github.com/Supermagnum/gr-ident)** preamble specification — see [Section 8.4](#84-gr-ident--radio-mode-identification).
+| Path | Role |
+|------|------|
+| `crates/core` | Engine, safety, sessions, plugin API, socket protocol |
+| `crates/cli` | `repeater-control` daemon and client |
+| `crates/sim` | Simulation harness and integration tests |
+| `plugins/gnss`, `plugins/timeserver` | GNSS and chrony NTS/NTP time sources |
+| `plugins/gnuradio` | Flowgraph load/run and ZMQ relay helpers |
+| `plugins/fpga` | RF attenuator control via Unix-socket bridge |
+| `fpga/` | Attenuator RTL, Verilator bridge, Yosys/nextpnr build |
+| `config/` | Default `config.toml` and `fpga_pins.toml` |
+| `tests/flowgraphs/` | NFM / M17 test `.grc` files (ZMQ I/O) |
 
-IQ streams enter and leave the flowgraph over **[ZeroMQ](https://zeromq.org/)** PUB/SUB sockets provided by `ht-module-daemon` and the `gr-ht13g` blocks — see [Section 8.5](#85-zeromq-ipc).
+**Signal processing:** Debian ships **GNU Radio 3.10.x** (trixie, currently 3.10.12). Flowgraphs use that ABI. **[gr-m17](https://github.com/M17-Project/gr-m17)** must be built from branch **`main`** (GNU Radio 3.10); do not use the `3.8` branch. Test graphs and Docker/CI clone gr-m17 with `--branch main --recurse-submodules`. GNU Radio remains the DSP path for IQ ingest, filtering, demodulation, repeater logic, and re-modulation; operators who prefer a GUI frontend can still use the applications in [Section 8.3](#83-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible).
+
+**Safety (defaults in `config/config.toml`):** max RF power **3.5 W** per module; PA alarm at **45 °C**, TX shutdown at **50 °C**; after shutdown, TX stays off until admin `module <n> reset-tx`; time-source fallback GNSS → remote GNSS → timeserver; two modules cannot share the same TX frequency. Threshold behaviour: [repeater-control `docs/thresholds.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/thresholds.md).
+
+**FPGA gateware:** targets **LFE5UM-25F-6BG381** (schematic **U5**). Minimal bitstream drives `RF_ATT_DATA` / `RF_ATT_CLK` / `RF_ATT_LE1`…`LE8` (module 1→LE1/LE2 … module 4→LE7/LE8). Pin map: [`config/fpga_pins.toml`](https://github.com/Supermagnum/repeater-control/blob/main/config/fpga_pins.toml), constraints [`fpga/backplane.lpf`](https://github.com/Supermagnum/repeater-control/blob/main/fpga/backplane.lpf), programming notes [`docs/fpga-programming.md`](https://github.com/Supermagnum/repeater-control/blob/main/docs/fpga-programming.md). Build: `make -C fpga selftest` (Verilator), `make -C fpga bit` (yosys → nextpnr-ecp5 `--um-25k` → ecppack).
+
+**Quick start (from the repeater-control tree):**
+
+```bash
+cargo test --workspace
+cargo run -p repeater-cli -- --help
+./scripts/run-docker-sim.sh   # full Debian trixie sim + FPGA selftest + docs/test-results.md
+```
+
+Further reading in that repo: [configuration.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/configuration.md), [plugins.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/plugins.md), [simulation.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/simulation.md), [test-results.md](https://github.com/Supermagnum/repeater-control/blob/main/docs/test-results.md).
+
+Optional automatic mode routing still uses **[gr-ident](https://github.com/Supermagnum/gr-ident)** — see [Section 8.4](#84-gr-ident--radio-mode-identification). IQ and control IPC use **[ZeroMQ](https://zeromq.org/)** — see [Section 8.5](#85-zeromq-ipc).
 
 ---
 
@@ -781,7 +807,7 @@ The module provides a comprehensive set of validated blocks covering:
 
 The module has been fuzz-tested with over 104 million executions across all blocks with zero crashes or memory leaks. All C++ unit tests pass (100%), and 41 MMDVM protocol tests pass (100%).
 
-For this repeater system, `gr-qradiolink` provides the signal processing blocks for any mode not covered by SDRangel's built-in plugins, and is the natural choice when building GNU Radio 4.0 flowgraphs that need DMR, dPMR, NXDN, P25, or multimode digital voice operation.
+For this repeater system, `gr-qradiolink` provides the signal processing blocks for any mode not covered by SDRangel's built-in plugins, and is a natural choice when building GNU Radio 3.10 flowgraphs (as used by [repeater-control](https://github.com/Supermagnum/repeater-control)) that need DMR, dPMR, NXDN, P25, or multimode digital voice operation.
 
 - **Best for:** Repeater linking, radio-over-IP, multimode digital voice flowgraphs, spread-spectrum operation
 - **Limitations:** Smaller community than GQRX or SDRangel; QRadioLink application UI less polished than SDRangel
@@ -804,14 +830,14 @@ OpenWebRX+ is a multi-user SDR receiver with a browser-based interface. Once run
 
 | Application | TX | RX | GNU Radio | Digital modes | Remote access | Linux |
 |-------------|----|----|-----------|--------------|---------------|-------|
-| GNU Radio 4.0 (GRC) | ✓ | ✓ | Native | Via blocks | Via blocks | ✓ |
+| GNU Radio 3.10 (GRC) | ✓ | ✓ | Native | Via blocks | Via blocks | ✓ |
 | GQRX | ✗ | ✓ | Built on GR | Limited | TCP server | ✓ |
 | SDRangel | ✓ | ✓ | Compatible | Extensive built-in | REST API | ✓ |
 | QRadioLink + gr-qradiolink | ✓ | ✓ | Built on GR / OOT blocks | Extensive (DMR, dPMR, NXDN, P25, M17, DSSS, GDSS) | ROIP/EchoLink | ✓ |
 | SDR++ | ✗ | ✓ | SoapySDR | Via plugins | Network source | ✓ |
 | OpenWebRX+ | ✗ | ✓ | Compatible | FT8, APRS, ADS-B | Browser-based | ✓ |
 
-**Recommended combination for a repeater:** Fork and extend [f4exb/sdrangel](https://github.com/f4exb/sdrangel) for TX/RX and digital modes; use GNU Radio 4.0 + [gr-ident](#84-gr-ident--radio-mode-identification) + [gr-linux-crypto](#9-authenticated-remote-control) for flowgraph-centric logic and authenticated control; use **[gr-qradiolink](https://github.com/Supermagnum/gr-qradiolink)** for DMR, dPMR, NXDN, P25, and M17 GNU Radio blocks; run OpenWebRX+ in parallel for browser-based spectrum monitoring. Use QRadioLink application only if ROIP/EchoLink-style linking is required alongside SDRangel.
+**Recommended combination for a repeater:** Run **[repeater-control](https://github.com/Supermagnum/repeater-control)** as the control daemon, safety layer, FPGA attenuator bridge, and GNU Radio 3.10 flowgraph host; optionally fork [f4exb/sdrangel](https://github.com/f4exb/sdrangel) for GUI TX/RX; use [gr-ident](#84-gr-ident--radio-mode-identification) and [gr-linux-crypto](#9-authenticated-remote-control) where needed; use **[gr-qradiolink](https://github.com/Supermagnum/gr-qradiolink)** for DMR, dPMR, NXDN, P25, and M17 blocks; run OpenWebRX+ for browser monitoring. Use the QRadioLink application only if ROIP/EchoLink-style linking is required.
 
 ---
 
@@ -851,9 +877,9 @@ Hardware daemon details: **[docs/RF-modules.md](docs/RF-modules.md)**, [Section 
 
 Remote management of the repeater over the air replaces DTMF entirely. For **local** TX/RX switching, frequency, and gain on the Linux host, applications use the ZeroMQ `ctrl` socket described in [Section 8.5](#85-zeromq-ipc); Section 9 is the signed RF command channel for remote operators. All control commands are cryptographically signed using GnuPG-compatible keys. The repeater authenticates every command in **`repeater-authd`** (Rust) before acting on it and logs every accepted change with a complete audit trail.
 
-**Software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-supervisord`, `repeater-authd`).
+**Software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-control` daemon/CLI, plugins, FPGA bridge).
 
-**Normative specifications:** [docs/ota-remote-control.md](docs/ota-remote-control.md) (OTA frame format and verification), [docs/repeater-logic.md](docs/repeater-logic.md) (supervisor and PTT policy), [docs/implementation-language.md](docs/implementation-language.md) (Rust daemons), [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md).
+**Normative specifications:** [docs/ota-remote-control.md](docs/ota-remote-control.md) (OTA frame format and verification), [docs/repeater-logic.md](docs/repeater-logic.md) (supervisor and PTT policy), [docs/implementation-language.md](docs/implementation-language.md) (Rust), [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md), plus [repeater-control docs](https://github.com/Supermagnum/repeater-control/tree/main/docs).
 
 ### 9.1 What can be controlled remotely
 
@@ -1140,7 +1166,7 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Compute host | Milk-V Megrez Mini-ITX (ESWIN EIC7700X) | 32 GB LPDDR5 soldered; M.2 NVMe; 2× GbE; Wi-Fi 6 |
 | Backplane interface | ECP5-25F PCIe card | PCIe Gen1 ×1 (in Megrez Gen3 ×4 slot); USB fallback |
 | Module daemon | `ht-module-daemon` (Rust, libzmq) | ZMQ IPC under `/run/ht-module/` — see [docs/repo-map.md](docs/repo-map.md) |
-| Repeater control | [repeater-control](https://github.com/Supermagnum/repeater-control): `repeater-supervisord` + `repeater-authd` (Rust) | [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) |
+| Repeater control | [repeater-control](https://github.com/Supermagnum/repeater-control): Rust daemon/CLI, plugins, FPGA attenuator gateware | [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) |
 | Storage | NVMe SSD (240 GB+), M.2 M-Key on Megrez | PCIe 2.0 ×2 |
 | GNSS receiver | u-blox NEO-M9N (standard) or ZED-F9T (precision) | USB or UART to Megrez; 1PPS to ECP5 or GPIO adapter |
 | GNSS antenna | Active multi-band patch, roof/mast mount | SMA / TNC coaxial |
@@ -1153,8 +1179,9 @@ The open nature of the hardware and software stack facilitates regulatory compli
 
 | Layer | Component |
 |-------|-----------|
-| OS | Ubuntu 24.04 LTS, Debian, or Fedora on Milk-V Megrez (EIC7700X) |
-| SDR framework | GNU Radio 4.0 + VOLK 3.3 (RISC-V vector where supported) |
+| OS | Debian 13 (trixie) for [repeater-control](https://github.com/Supermagnum/repeater-control); Milk-V Megrez (EIC7700X) |
+| Control / firmware | [repeater-control](https://github.com/Supermagnum/repeater-control) (Rust core, plugins, ECP5 attenuator bitstream) |
+| SDR framework | GNU Radio 3.10.x (Debian trixie) + gr-m17 (`main`); optional VOLK/RVV on RISC-V |
 | AI / NPU | EIC7700X 19.95 TOPS INT8 — signal classification, AI squelch (optional) |
 | IQ transport | [ZeroMQ](https://zeromq.org/) — see [docs/zeromq-messages.md](docs/zeromq-messages.md) |
 | Mode identification | [gr-ident](https://github.com/Supermagnum/gr-ident) preamble (optional automatic mode switching) |
@@ -1166,7 +1193,7 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Time discipline | chrony (GNSS SHM + PPS → Stratum 1 NTP) |
 | Frequency correction | Software PPM in GNU Radio / SDRangel (standard); hardware reference (optional, see §6.5 note) |
 | RX calibration | DC-offset and IQ-imbalance correction for the open RFIC, on the host (planned in `host/gr4/`) |
-| Remote control | [repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-authd`) + gr-linux-crypto (Brainpool, CallsignKeyStore, Nitrokey) |
+| Remote control | [repeater-control](https://github.com/Supermagnum/repeater-control) + gr-linux-crypto (Brainpool, CallsignKeyStore, Nitrokey) |
 | Audit log | `/var/log/repeater/audit.log` — append-only JSON, daily repeater-signed rotation |
 | Crypto | Linux kernel crypto API + GnuPG userspace + gr-linux-crypto |
 | Battery monitoring | `bq27xxx_battery_i2c` → `/sys/class/power_supply/battery/` |
