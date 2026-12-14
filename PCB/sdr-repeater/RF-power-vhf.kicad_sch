@@ -504,7 +504,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)

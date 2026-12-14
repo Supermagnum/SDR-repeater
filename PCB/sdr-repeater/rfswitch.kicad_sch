@@ -508,7 +508,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3390,7 +3390,7 @@
 	)
 	(text "Optional TX driver (DNP): Fit only if Heimdall X1 TX output < +2 dBm at IN_sel. Remove bypass 0 Ohm (R30) when fitted."
 		(exclude_from_sim no)
-		(at 16.51 22.86 0)
+		(at 13.97 16.256 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4747,7 +4747,7 @@
 	)
 	(wire
 		(pts
-			(xy 62.23 25.4) (xy 62.23 27.94)
+			(xy 62.23 21.59) (xy 62.23 27.94)
 		)
 		(stroke
 			(width 0)
@@ -6119,7 +6119,7 @@
 	)
 	(global_label "RF_OUT"
 		(shape input)
-		(at 62.23 25.4 180)
+		(at 62.23 21.59 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6129,7 +6129,7 @@
 		)
 		(uuid "8573357b-ac29-4ecf-b70e-7c2d0cb9eddb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.6162 25.4 0)
+			(at 55.6162 21.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6378,7 +6378,7 @@
 		)
 		(uuid "27892dce-4441-4b18-9ad1-e40488a888cb")
 		(property "Netclass" "RF_50"
-			(at 59.182 102.87 90)
+			(at 65.024 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7837,7 +7837,7 @@
 		(dnp no)
 		(uuid "3c2811c6-33b1-428e-8713-5ad097296eae")
 		(property "Reference" "R17"
-			(at 62.23 31.75 0)
+			(at 65.786 30.226 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7847,7 +7847,7 @@
 			)
 		)
 		(property "Value" "0R"
-			(at 64.77 31.75 0)
+			(at 65.532 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8100,7 +8100,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+		(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
 			(at 87.63 92.71 0)
 			(hide yes)
 			(show_name no)

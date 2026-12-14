@@ -504,7 +504,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2442,7 +2442,7 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 102.87) (xy 205.74 102.87)
+			(xy 200.66 102.87) (xy 209.55 102.87)
 		)
 		(stroke
 			(width 0)
@@ -2612,7 +2612,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 113.03) (xy 104.14 113.03)
+			(xy 95.25 113.03) (xy 104.14 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2992,16 +2992,6 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 107.95) (xy 205.74 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b020e9c-4eae-472c-88ac-cf5a8496cf00")
-	)
-	(wire
-		(pts
 			(xy 133.35 80.01) (xy 133.35 83.82)
 		)
 		(stroke
@@ -3342,16 +3332,6 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 107.95) (xy 209.55 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e98eb592-c1b9-49f9-b430-1c456f9cdbbf")
-	)
-	(wire
-		(pts
 			(xy 140.97 83.82) (xy 140.97 82.55)
 		)
 		(stroke
@@ -3442,7 +3422,7 @@
 	)
 	(global_label "RF2"
 		(shape input)
-		(at 209.55 107.95 0)
+		(at 209.55 102.87 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3452,7 +3432,7 @@
 		)
 		(uuid "2dc7e4de-3e86-4530-ab6e-015cff75dd7d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 216.1033 107.95 0)
+			(at 216.1033 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3466,7 +3446,7 @@
 	)
 	(global_label "PA_UHF_IN"
 		(shape input)
-		(at 100.33 113.03 180)
+		(at 95.25 113.03 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3476,7 +3456,7 @@
 		)
 		(uuid "4d76b606-5488-4745-bcba-feaca21f08db")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 90.39 113.03 0)
+			(at 95.25 125.9939 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3666,7 +3646,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 102.87 113.03 0)
+		(at 97.79 113.03 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3676,7 +3656,7 @@
 		)
 		(uuid "390f7d77-bd7a-4430-903e-de97966cd71d")
 		(property "Netclass" "RF_50"
-			(at 103.5685 110.49 0)
+			(at 98.4885 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3687,7 +3667,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 41.91 11.43 0)
+			(at 36.83 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3804,7 +3784,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 209.55 107.95 0)
+		(at 209.55 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3813,7 +3793,7 @@
 		)
 		(uuid "8861a32b-fbd2-4f92-b5b6-6e1709721f95")
 		(property "Netclass" "RF_50"
-			(at 209.55 109.22 0)
+			(at 209.55 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3824,7 +3804,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 209.55 107.95 0)
+			(at 209.55 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3839,7 +3819,6 @@
 		(length 2.54)
 		(shape dot)
 		(at 123.19 113.03 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3848,7 +3827,7 @@
 		)
 		(uuid "8bbc08fc-5245-4583-ab11-9883961638d2")
 		(property "Netclass" "RF_50"
-			(at 123.8885 110.49 0)
+			(at 120.904 108.966 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3874,7 +3853,6 @@
 		(length 2.54)
 		(shape dot)
 		(at 113.03 113.03 0)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3883,7 +3861,7 @@
 		)
 		(uuid "8fc40a45-94b4-4cf9-867d-e35c5d5a8dbc")
 		(property "Netclass" "RF_50"
-			(at 113.7285 110.49 0)
+			(at 110.744 108.712 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4805,6 +4783,39 @@
 			)
 		)
 		(property "Description" "EMI shield can 44.37x44.37mm — UHF PA+match (~35x30mm est.)"
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "36907406S"
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Würth Elektronik"
+			(at 137.16 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "732-36907406SCT-ND"
 			(at 137.16 135.89 0)
 			(hide yes)
 			(show_name no)

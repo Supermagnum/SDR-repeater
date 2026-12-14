@@ -833,7 +833,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
+			(property "Footprint" "EMI_Shields:Shield_Wurth_WE-SHC_36907406S_44.37x44.37x9.75mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1020,7 +1020,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RDC-20-52-10W+:RDC-20-52-10W+"
+			(property "Footprint" "SDR-lib:RDC-20-52-10W+"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1760,6 +1760,12 @@
 		(color 0 0 0 0)
 		(uuid "b36885b0-a9d5-4056-8b4c-9adba9daf9ca")
 	)
+	(junction
+		(at 162.56 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e1c3d8f1-21df-40fe-944c-ee5c703770f3")
+	)
 	(no_connect
 		(at 171.45 78.74)
 		(uuid "2098a350-c19f-4aeb-9c82-04dec46daab9")
@@ -1876,6 +1882,26 @@
 	)
 	(wire
 		(pts
+			(xy 166.37 107.95) (xy 162.56 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32fbe91a-6dd3-4220-8bf6-d5dbd9c36e16")
+	)
+	(wire
+		(pts
+			(xy 162.56 107.95) (xy 162.56 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b980849-bc41-4fcc-8fdb-7cd9a735d481")
+	)
+	(wire
+		(pts
 			(xy 184.15 93.98) (xy 179.07 93.98)
 		)
 		(stroke
@@ -1906,7 +1932,7 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 88.9) (xy 162.56 116.84)
+			(xy 162.56 88.9) (xy 162.56 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2225,7 +2251,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 201.93 88.9 0)
+		(at 195.58 88.9 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2234,7 +2260,7 @@
 		)
 		(uuid "48002d20-f559-4958-ad3c-d76cb109cdab")
 		(property "Netclass" "RF_50"
-			(at 200.66 84.582 0)
+			(at 194.31 84.582 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2245,7 +2271,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 132.08 22.86 0)
+			(at 125.73 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2327,7 +2353,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 162.56 107.95 0)
+		(at 166.37 107.95 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2336,7 +2362,7 @@
 		)
 		(uuid "d4fc96fa-cc11-45d5-a5c4-7b7f80fddd1b")
 		(property "Netclass" "RF_50"
-			(at 162.56 109.22 0)
+			(at 166.37 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2347,41 +2373,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 162.56 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape dot)
-		(at 207.01 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "faf11937-53ce-4874-a9a1-68849dee8be6")
-		(property "Netclass" "RF_50"
-			(at 207.01 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Component Class" ""
-			(at 207.01 88.9 0)
+			(at 166.37 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3629,7 +3621,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RDC-20-52-10W+:RDC-20-52-10W+"
+		(property "Footprint" "SDR-lib:RDC-20-52-10W+"
 			(at 171.45 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4342,6 +4334,28 @@
 					(size 1.27 1.27)
 				)
 				(justify bottom)
+			)
+		)
+		(property "MPN" "92_N-50-0-6_111_NY"
+			(at 223.52 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Rosenberger"
+			(at 223.52 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "G1"

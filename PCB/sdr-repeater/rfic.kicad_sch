@@ -2222,13 +2222,23 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 78.74) (xy 193.04 77.47)
+			(xy 198.12 78.74) (xy 198.12 77.47)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "32ac6db2-3d2e-4b70-a1c1-53e526be5b0d")
+	)
+	(wire
+		(pts
+			(xy 165.1 81.28) (xy 181.61 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3805c399-62bf-4fc9-938f-8332203afb90")
 	)
 	(wire
 		(pts
@@ -2302,7 +2312,7 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 78.74) (xy 193.04 78.74)
+			(xy 165.1 78.74) (xy 198.12 78.74)
 		)
 		(stroke
 			(width 0)
@@ -2382,6 +2392,16 @@
 	)
 	(wire
 		(pts
+			(xy 165.1 86.36) (xy 181.61 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "909b7c8e-86cc-4e1e-928b-dd6c9d7a39aa")
+	)
+	(wire
+		(pts
 			(xy 173.99 99.06) (xy 182.88 99.06)
 		)
 		(stroke
@@ -2409,6 +2429,16 @@
 			(type default)
 		)
 		(uuid "97408d0f-42a2-408c-af34-0091987a5ce4")
+	)
+	(wire
+		(pts
+			(xy 165.1 88.9) (xy 181.61 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "996dfedc-b17d-41d5-8ebf-54639f25b0ee")
 	)
 	(wire
 		(pts
@@ -2449,6 +2479,16 @@
 			(type default)
 		)
 		(uuid "a359b115-506d-4ad7-8a70-bba268ef935c")
+	)
+	(wire
+		(pts
+			(xy 198.12 77.47) (xy 193.04 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab7b1a30-c673-41e8-b109-90a5e0d304ae")
 	)
 	(wire
 		(pts
@@ -2714,6 +2754,30 @@
 			)
 		)
 	)
+	(global_label "DIO0"
+		(shape input)
+		(at 181.61 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "051b96d9-e6ef-42b3-a89f-6df531f8147c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "NSS"
 		(shape input)
 		(at 181.61 91.44 0)
@@ -2799,6 +2863,30 @@
 		(uuid "1a1324c9-c192-4376-8efc-04d4d0728fc3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 244.6481 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "RFIC_IRQ_N"
+		(shape input)
+		(at 181.61 86.36 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3ce39b84-99b2-47f4-90d6-8b71e30f8c7a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3052,7 +3140,7 @@
 	)
 	(global_label "VR_ANA2"
 		(shape input)
-		(at 193.04 78.74 0)
+		(at 198.12 78.74 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3062,7 +3150,7 @@
 		)
 		(uuid "8f98df46-47d3-4b10-a172-441e5e0e23dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.0686 78.74 0)
+			(at 209.1486 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3146,108 +3234,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 165.1 88.9) (xy 181.61 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "996dfedc-b17d-41d5-8ebf-54639f25b0ee")
-	)
-	(global_label "DIO0"
-		(shape input)
-		(at 181.61 88.9 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "051b96d9-e6ef-42b3-a89f-6df531f8147c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.4633 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 165.1 86.36) (xy 181.61 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "909b7c8e-86cc-4e1e-928b-dd6c9d7a39aa")
-	)
-	(global_label "RFIC_IRQ_N"
-		(shape input)
-		(at 181.61 86.36 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3ce39b84-99b2-47f4-90d6-8b71e30f8c7a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.4633 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 165.1 81.28) (xy 181.61 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3805c399-62bf-4fc9-938f-8332203afb90")
-	)
-	(global_label "PTT"
-		(shape input)
-		(at 181.61 81.28 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c9cfbee5-3178-4521-b94b-b0855602a793")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 192.4633 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "GND"
 		(shape input)
 		(at 165.1 71.12 0)
@@ -3296,6 +3282,30 @@
 			)
 		)
 	)
+	(global_label "PTT"
+		(shape input)
+		(at 181.61 81.28 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c9cfbee5-3178-4521-b94b-b0855602a793")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 192.4633 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "SPI_MOSI"
 		(shape input)
 		(at 181.61 93.98 0)
@@ -3332,7 +3342,7 @@
 		)
 		(uuid "01fe03b5-de8b-4863-a897-c22803d92f85")
 		(property "Netclass" "RF_50"
-			(at 232.41 74.93 0)
+			(at 230.886 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3412,41 +3422,6 @@
 		)
 		(property "Component Class" ""
 			(at 242.57 -6.35 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-			)
-		)
-	)
-	(netclass_flag ""
-		(length 2.54)
-		(shape dot)
-		(at 219.71 73.66 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fada3065-b4e6-4174-8422-c41128182282")
-		(property "Netclass" "RF_50"
-			(at 220.4085 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Component Class" ""
-			(at 158.75 -27.94 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3676,6 +3651,39 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 170.18 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6c35a4ec-1586-4b5b-beb0-b59465c0b3f1")
 		)
@@ -3755,6 +3763,39 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 170.18 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 170.18 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 170.18 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c653e668-465e-4e87-8417-163ecdd9c3b0")
 		)
@@ -3824,6 +3865,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 170.18 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 170.18 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 170.18 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
 			(at 170.18 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4212,6 +4286,39 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 109.22 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 109.22 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 109.22 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "58a4f64b-1e9f-4e17-bf8c-c845343e7095")
 		)
@@ -4429,6 +4536,39 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
+			(at 90.17 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MI0805K400R-10"
+			(at 90.17 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Laird-Signal Integrity Products"
+			(at 90.17 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "240-2389-1-ND"
 			(at 90.17 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4764,7 +4904,7 @@
 		(dnp no)
 		(uuid "527d031c-dec2-45aa-92d3-12216569ccb8")
 		(property "Reference" "L16"
-			(at 214.63 68.58 90)
+			(at 214.63 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4774,7 +4914,7 @@
 			)
 		)
 		(property "Value" "39n"
-			(at 214.63 71.12 90)
+			(at 214.63 71.882 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5526,6 +5666,39 @@
 				)
 			)
 		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 189.23 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 189.23 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
+			(at 189.23 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0909d104-d6c5-4953-9374-ea28176aac2c")
 		)
@@ -5595,6 +5768,39 @@
 			)
 		)
 		(property "Description" "Resistor"
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-07100RL"
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 109.22 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-100LRCT-ND"
 			(at 109.22 88.9 0)
 			(hide yes)
 			(show_name no)
