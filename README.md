@@ -6,7 +6,7 @@ Note: Please read the GitHub issues for this repo.
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
 
-> **Revision 1.9.3 changes:** 3U 4 HP backplane PCB (`PCB/sdr-repeater/backplane-3U/`) is fully routed. 3D views linked in [Section 3](#3-backplane-architecture). The RF module board remains incomplete.  
+> **Revision 1.9.3 changes:** 3U 4 HP backplane PCB (`PCB/sdr-repeater/backplane-3U/`) is fully routed. 3D views linked in [Section 4](#4-backplane-architecture). The RF module board remains incomplete.  
 
 > **Revision 1.9.2 changes:** Module schematic Design C (dual GRF5604) documented with Digi-Key BOM, PA/filter simulation links, and Heimdall RFIC status (not in production; [heimdall](https://github.com/Supermagnum/heimdall) repo).  
 
@@ -23,25 +23,28 @@ Note: Please read the GitHub issues for this repo.
 1. [System Overview](#1-system-overview)
    - [Inter-rack and inter-site communication](#inter-rack-and-inter-site-communication)
 2. [Radio Modules](#2-radio-modules)
-3. [Backplane Architecture](#3-backplane-architecture)
-4. [Compute Module](#4-compute-module)
+3. [UHF PA output power limits](#3-uhf-pa-output-power-limits)
+   - [Background](#background)
+   - [Limits](#limits)
+4. [Backplane Architecture](#4-backplane-architecture)
+5. [Compute Module](#5-compute-module)
    - [Computational overhead estimate](#computational-overhead-estimate)
-5. [Storage](#5-storage)
-6. [GNSS Timing and Frequency Reference](#6-gnss-timing-and-frequency-reference)
-7. [Software Stack](#7-software-stack)
-   - [7.1 Operating system](#71-operating-system)
-   - [7.2 GNU Radio 4.0](#72-gnu-radio-40)
-   - [7.3 User-friendly frontends](#73-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible)
-   - [7.4 gr-ident — radio mode identification](#74-gr-ident--radio-mode-identification)
-   - [7.5 ZeroMQ IPC](#75-zeromq-ipc)
-8. [Authenticated Remote Control](#8-authenticated-remote-control)
-9. [Power Architecture](#9-power-architecture)
-10. [Optional Solar Power](#10-optional-solar-power)
-11. [Commercial and Licensed Private Network Applications](#11-commercial-and-licensed-private-network-applications)
-12. [System Integration Summary](#12-system-integration-summary)
-13. [ZeroMQ transport security (general reference)](docs/ZMQ_TRANSPORT_SECURITY.md)
-14. [Method of operation](docs/method-of-operation.md)
-15. [Radio repeaters for dummies](docs/radio-repeaters-for-dummies.md)
+6. [Storage](#6-storage)
+7. [GNSS Timing and Frequency Reference](#7-gnss-timing-and-frequency-reference)
+8. [Software Stack](#8-software-stack)
+   - [8.1 Operating system](#81-operating-system)
+   - [8.2 GNU Radio 4.0](#82-gnu-radio-40)
+   - [8.3 User-friendly frontends](#83-user-friendly-frontends-gnu-radio-based-or-gnu-radio-compatible)
+   - [8.4 gr-ident — radio mode identification](#84-gr-ident--radio-mode-identification)
+   - [8.5 ZeroMQ IPC](#85-zeromq-ipc)
+9. [Authenticated Remote Control](#9-authenticated-remote-control)
+10. [Power Architecture](#10-power-architecture)
+11. [Optional Solar Power](#11-optional-solar-power)
+12. [Commercial and Licensed Private Network Applications](#12-commercial-and-licensed-private-network-applications)
+13. [System Integration Summary](#13-system-integration-summary)
+14. [ZeroMQ transport security (general reference)](docs/ZMQ_TRANSPORT_SECURITY.md)
+15. [Method of operation](docs/method-of-operation.md)
+16. [Radio repeaters for dummies](docs/radio-repeaters-for-dummies.md)
 
 **Wire formats:** [docs/zeromq-messages.md](docs/zeromq-messages.md) — canonical ZeroMQ message reference (repeater IQ/control, gr-ident, LinHT).
 
@@ -69,7 +72,7 @@ These pad values keep the detector diode below its 4 V reverse rating at full po
 | Repeater, 10 W | 27 Ω | 22 Ω | 1.60 V | ~1.4 V | ~3.0 V | 0805 |
 | Repeater, 20 W | 36 Ω | 15 Ω | 1.56 V | ~1.4 V | ~3.0 V | 1206 |
 
-**Note — PCB layout:** The **3U 4 HP backplane** is **fully routed** (KiCad `PCB/sdr-repeater/backplane-3U/`; 3D views in [Section 3](#3-backplane-architecture)). The **RF module** board is **not** fully routed — placement and copper exist in `PCB/sdr-repeater/`, but do not treat that PCB as fabrication-ready.
+**Note — PCB layout:** The **3U 4 HP backplane** is **fully routed** (KiCad `PCB/sdr-repeater/backplane-3U/`; 3D views in [Section 4](#4-backplane-architecture)). The **RF module** board is **not** fully routed — placement and copper exist in `PCB/sdr-repeater/`, but do not treat that PCB as fabrication-ready.
 
 **Note — attenuator latch pins (per module):** PE4312 latch-enable pins are **slot-specific**. Module 1 uses `RF_ATT_LE1` / `RF_ATT_LE2` on DIN **B32** / **B31**; modules 2–4 use different B-row pins (`RF_ATT_LE3`…`RF_ATT_LE8`). To build another slot, **copy the relevant module schematics** (`PCB/sdr-repeater/` → `PCB/module-2/` …) and **rewire the LE nets to that slot’s pins** — see [docs/method-of-operation.md](docs/method-of-operation.md) §3–§4. Shared `RF_ATT_DATA` / `RF_ATT_CLK` stay the same; only the latch enables change.
 
@@ -87,6 +90,8 @@ These pad values keep the detector diode below its 4 V reverse rating at full po
 
 **Note — LinHT:**
 The same RFIC is a drop-in replacement for the SX1255 in the [LinHT](https://linux-radio.eu/) handheld (M17 Foundation): same pins, same SPI frame, same I2S pins, 32 MHz reference, 500 kSa/s 16-bit IQ (0.5 MHz of RF spectrum), same −5 dBm drive into the existing GRF5604 PA and PE4312 attenuators. The LinHT board still needs a VHF harmonic filter and VHF matching to use 2 m; see [spec/rf-frontend.md](spec/rf-frontend.md) §8.
+
+**Repeater control software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) — `repeater-supervisord` and `repeater-authd` (see also [Section 9](#9-authenticated-remote-control)).
 
 **Developer documentation:** [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) · [docs/repo-map.md](docs/repo-map.md) · [docs/runtime/](docs/runtime/README.md) (per-repo specs) · [docs/roadmap.md](docs/roadmap.md) · [docs/dev-environment.md](docs/dev-environment.md) · [docs/repeater-logic.md](docs/repeater-logic.md) · [docs/ota-remote-control.md](docs/ota-remote-control.md) · [docs/release-integrity.md](docs/release-integrity.md) · [docs/implementation-language.md](docs/implementation-language.md) · [ADR 001: I2S + ZMQ](docs/adr/001-iq-transport-i2s-zmq.md)
 
@@ -125,10 +130,10 @@ For fiber, use a **managed switch with SFP/SFP+ uplinks** between buildings or c
 
 Software transport on the LAN includes:
 
-- **ZeroMQ** `tcp://` bindings for IQ streaming and control between sites (same frame format as local IPC; see [Section 7.5](#75-zeromq-ipc))
+- **ZeroMQ** `tcp://` bindings for IQ streaming and control between sites (same frame format as local IPC; see [Section 8.5](#85-zeromq-ipc))
 - **QRadioLink / EchoLink / AllStar** and similar ROIP stacks for voice linking
-- **Authenticated remote control** ([Section 8](#8-authenticated-remote-control)) — signed commands propagate across linked sites on the IP network
-- **GNSS time discipline** ([Section 6](#6-gnss-timing-and-frequency-reference)) — common UTC reference at each site independent of network latency; required for simulcast and coordinated transmit scheduling
+- **Authenticated remote control** ([Section 9](#9-authenticated-remote-control)) — signed commands propagate across linked sites on the IP network
+- **GNSS time discipline** ([Section 7](#7-gnss-timing-and-frequency-reference)) — common UTC reference at each site independent of network latency; required for simulcast and coordinated transmit scheduling
 
 No proprietary inter-rack bus is defined. Any two rack units that can reach each other on IP — copper GbE or fiber — can participate in the same repeater network.
 
@@ -161,7 +166,7 @@ This document describes a modular, Linux-based, software-defined radio (SDR) rep
 - SWR (Standing Wave Ratio) monitored per module and reported via ZeroMQ status messages
 - System time disciplined by GNSS (GPS/GLONASS/Galileo/BeiDou) — no internet dependency
 - Optional GNSS-disciplined frequency reference for SDR oscillator correction
-- IQ data between hardware drivers and signal processing over **ZeroMQ** IPC (see [Section 7.5](#75-zeromq-ipc))
+- IQ data between hardware drivers and signal processing over **ZeroMQ** IPC (see [Section 8.5](#85-zeromq-ipc))
 
 ### System architecture
 
@@ -202,7 +207,7 @@ The system supports up to five pluggable radio modules on the backplane. Three b
 | 23 cm | UHF/SHF | 1240–1258 MHz (RFIC deferred) | 500 kHz max | 5 W | RP-SMA (front panel) |
 | Expansion | — | User-defined | — | — | RP-SMA (front panel) |
 
-**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, 5 W (5 W ≈ 4.5 W); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
+**Transmit power levels** (per mode on the RF module; FM SET / M17 SET / TETRA SET, or * in SSB): FM and M17 — 0.1, 0.2, 0.5, 1, 2, 5 W (5 W ≈ 4.5 W); TETRA — 0.1, 0.2, 0.5, 1, 1.2 W average (ACP −53 to −56 dBc); SSB — 0.2, 0.4, 1, 2, 2.5 W PEP. Measured UHF caps and mode limits: [Section 3](#3-uhf-pa-output-power-limits). Full table: [docs/RF-modules.md](docs/RF-modules.md#transmit-power-levels-by-mode).
 
 Sample rates of 25 / 50 / 100 / 200 / 500 kHz are selectable per module via SPI register. At the maximum 500 kHz IQ bandwidth, the I2S bit clock is about 16 MHz (500 kHz × 2 channels × 16 bits). The RFIC is the I2S master; slot width per reference clock is defined in [spec/i2s-clocking.md](spec/i2s-clocking.md).
 
@@ -229,9 +234,9 @@ Each module connects to the backplane via:
 - **Power:** +12 V PA rail via dedicated **har-bus 64** high-current power contacts (6–15 A per slot); logic rails (+3.3 V, +5 V, +1.8 V) on standard 2 A signal contacts
 - **Temperature monitoring:** I²C on the shared backplane bus (per-slot sensor readable by the chassis manager and Linux `hwmon`)
 - **RF antenna port:** RP-SMA on the module front panel for the antenna connection. IQ data is transported digitally over the DIN 41612 backplane; the RP-SMA is the antenna interface only, not a backplane RF path.
-- **Userspace IQ:** The **`ht-module-daemon`** (Rust; specified, see [docs/repo-map.md](docs/repo-map.md)) on the Linux host publishes per-band RX IQ and accepts TX IQ over **ZeroMQ** sockets (see [Section 7.5](#75-zeromq-ipc))
+- **Userspace IQ:** The **`ht-module-daemon`** (Rust; specified, see [docs/repo-map.md](docs/repo-map.md)) on the Linux host publishes per-band RX IQ and accepts TX IQ over **ZeroMQ** sockets (see [Section 8.5](#85-zeromq-ipc))
 
-The DIN 41612 architecture is sized for the actual signal requirements of this repeater. Module interconnect is carried on DIN 41612 signal and power contacts; the host connects to the backplane only through the **ECP5-25F PCIe interface card** (see [Section 4](#4-compute-module)). High-speed differential fabric or PCIe on the module backplane itself is not used.
+The DIN 41612 architecture is sized for the actual signal requirements of this repeater. Module interconnect is carried on DIN 41612 signal and power contacts; the host connects to the backplane only through the **ECP5-25F PCIe interface card** (see [Section 5](#5-compute-module)). High-speed differential fabric or PCIe on the module backplane itself is not used.
 
 > **Note on analog RF through the backplane:** RF is digitised at each module; analog RF exits only through the front-panel RP-SMA (or optional Type-N) connector. At 130–480 MHz (and 1240–1300 MHz for the deferred 23 cm chip) with up to 500 kHz IQ bandwidth, digital I2S transport over DIN 41612 is the preferred and simpler approach.
 
@@ -247,7 +252,54 @@ Mandatory layout standards apply to all module PCBs. Full detail is in **[docs/R
 
 ---
 
-## 3. Backplane Architecture
+## 3. UHF PA output power limits
+
+Measured UHF PA performance (GRF5604 path) and the operating limits that follow from it. Firmware and operators must respect these caps.
+
+### Background
+
+UHF measurements at Vcc = 5 V (no VHF data yet):
+
+- Saturation: 4.3–4.6 W at 433–435 MHz (datasheet Psat 6 W at the PA pin; ~1.25 dB lost in match/LPF/bridge/connector). 5 W is not reachable.
+- Gain at fixed drive: 2.1 W @ 420 MHz, 3.2 W @ 442 MHz, 3.0 W @ 450 MHz → 1.8 dB spread. The match peaks near 442 MHz.
+- Thermal sag: −0.7 dB within 5 min of continuous carrier → hot Psat ≈ 3.85 W.
+- Harmonics @ 4.4 W: 2nd −72 dBc (≈ −35.6 dBm absolute), 3rd −78 dBc, 5th −80 dBc, the rest < −86 dBc.
+- TETRA: ACP −53 to −56 dBc from 0.1 to 1.2 W avg. It does not change with power, so the PA is not compressing at 1.2 W.
+- SSB: clean up to 2.5 W PEP.
+- At Vcc = 3.6 V, Psat halves (−3 dB). All limits below scale with it.
+
+### Limits
+
+Constant-envelope modes: 3.5 W continuous, 4.0 W for short bursts.
+
+| Mode | Max |
+|------|----:|
+| NBFM, WBFM | 3.5 W |
+| AX.25 (1200 AFSK / 9600 G3RUH) | 3.5 W |
+| 2FSK, 4FSK, 8FSK, GMSK | 3.5 W |
+| POCSAG | 3.5 W |
+| D-STAR | 3.5 W |
+| YSF, dPMR, NXDN | 3.5 W |
+| M17 | 3.5 W |
+| CPM-4FSK, P25 Phase 1 C4FM | 3.5 W |
+| SOQPSK-TG | 3.5 W |
+| FreeDV 2400A/B, 800XA | 3.5 W |
+
+Linear modes: peak ≤ 2.5 W PEP (34 dBm). Average = 34 dBm − PAPR.
+
+| Mode | PAPR | Max average |
+|------|------|------------:|
+| SSB | — | 2.5 W PEP |
+| AM | PEP = 4 × carrier | 0.6 W carrier |
+| TETRA (π/4-DQPSK) | 3.5–4 dB | 1.0–1.2 W |
+| P25 Phase 2 outbound (H-DQPSK) | 3.5–4 dB | 1.0 W |
+| QPSK, RRC α = 0.35 | 3.5–4 dB | 1.0 W |
+| BPSK, RRC | 4–5 dB | 0.8 W |
+| FreeDV OFDM (700D/E, 1600) | ~6 dB clipped | 0.6 W |
+
+---
+
+## 4. Backplane Architecture
 
 <img src="docs/img/backplane-4hp.png" alt="3U 4 HP backplane, front view" width="100%">
 
@@ -335,7 +387,7 @@ Standard 3U Eurocard subracks from **Schroff**, **Elma**, **Pico**, or equivalen
 
 ---
 
-## 4. Compute Module
+## 5. Compute Module
 
 ### Host board: Milk-V Megrez (Mini-ITX)
 
@@ -385,7 +437,7 @@ A custom PCIe card plugs into the Megrez PCIe Gen3 ×4 slot and provides all bac
 
 The ECP5-25F is chosen for cost, open toolchain, proven PCIe hard IP, and widespread use in open SDR and open hardware projects. PCIe Gen1 ×1 provides ~250 MB/s — five modules at 1 MHz IQ, 16-bit stereo is less than 2.5 MB/s total, so the interface is massively over-provisioned relative to actual data rate, which is intentional for low-risk implementation.
 
-The Linux driver stack reads IQ samples from the ECP5 card over PCIe (or USB in debug mode) and feeds **`ht-module-daemon`**, which publishes ZeroMQ IQ streams to GNU Radio and other consumers (see [Section 7.5](#75-zeromq-ipc)).
+The Linux driver stack reads IQ samples from the ECP5 card over PCIe (or USB in debug mode) and feeds **`ht-module-daemon`**, which publishes ZeroMQ IQ streams to GNU Radio and other consumers (see [Section 8.5](#85-zeromq-ipc)).
 
 ### Computational overhead estimate
 
@@ -468,11 +520,11 @@ The following boards were seriously evaluated for the repeater host role:
 
 ---
 
-## 5. Storage
+## 6. Storage
 
 ### Configuration: NVMe SSD on onboard M.2
 
-The Megrez provides an **M.2 M-Key NVMe** slot (PCIe 2.0 ×2), plus eMMC and microSD connectors. A 240 GB or larger NVMe SSD is the primary system drive. Specify the **32 GB RAM** Megrez variant for production builds (see [Section 4](#4-compute-module)).
+The Megrez provides an **M.2 M-Key NVMe** slot (PCIe 2.0 ×2), plus eMMC and microSD connectors. A 240 GB or larger NVMe SSD is the primary system drive. Specify the **32 GB RAM** Megrez variant for production builds (see [Section 5](#5-compute-module)).
 
 For sites requiring drive redundancy, options include:
 
@@ -500,20 +552,20 @@ Systemd monitors the array and alerts on drive failure.
 
 ---
 
-## 6. GNSS Timing and Frequency Reference
+## 7. GNSS Timing and Frequency Reference
 
 A multi-constellation GNSS receiver serves two distinct roles in this system:
 
 1. **System time discipline** — provides accurate UTC time at the repeater site without any internet connectivity, making the system fully self-contained for timekeeping
 2. **Optional SDR frequency reference** — the GNSS 1PPS signal and/or 10 MHz output can discipline the SDR module local oscillators, correcting crystal frequency errors for accurate on-frequency operation
 
-### 6.1 Why GNSS matters for a remote repeater
+### 7.1 Why GNSS matters for a remote repeater
 
 Remote repeater sites frequently have no reliable internet connection. NTP requires network access; GNSS does not. The system becomes a Stratum 1 time source using satellite signals directly, which is also important for time-stamped logging, digital mode operation (FT8 requires time accuracy to within 1 second), and any future network time serving to linked nodes.
 
 The four supported constellations — GPS (USA), GLONASS (Russia), Galileo (Europe), BeiDou (China) — provide redundancy. At any location in the world, multiple constellations are simultaneously visible, so the receiver maintains lock even if one system has degraded availability.
 
-### 6.2 Recommended GNSS receiver: two-tier selection
+### 7.2 Recommended GNSS receiver: two-tier selection
 
 #### Tier 1 — Standard timing: u-blox NEO-M9N
 
@@ -549,13 +601,13 @@ The **u-blox ZED-F9T** is a multi-band (L1/L2/E5b) dedicated timing receiver sup
 
 The ZED-F9T is the right choice if SDR module oscillator discipline is a primary goal, or if the system will serve as a precision time reference for a network of nodes. Its 5 ns 1PPS accuracy is overkill for NTP but ideal for GNSS-disciplined oscillator (GPSDO) applications.
 
-### 6.3 Antenna
+### 7.3 Antenna
 
 Both receivers require an active GNSS antenna with a clear view of the sky. For a fixed repeater site, a roof- or mast-mounted **L1/L2 multi-band active patch antenna** with an SMA or TNC connector and LNA is appropriate. Cable runs up to ~10 m with RG-58 or LMR-195 are typical; longer runs require LMR-400 or an inline amplifier.
 
 For the ZED-F9T with multi-band reception, a dual-band (L1 + L2) active antenna is required (e.g. u-blox ANN-MB series or equivalent).
 
-### 6.4 Linux integration: gpsd + chrony
+### 7.4 Linux integration: gpsd + chrony
 
 The standard Linux GNSS timekeeping stack is `gpsd` + `chrony`. This is well-established, mainline, and works with all u-blox receivers out of the box.
 
@@ -624,7 +676,7 @@ chronyc sources   # Show time sources and offsets
 chronyc tracking  # System clock status vs reference
 ```
 
-### 6.5 Optional: SDR frequency discipline
+### 7.5 Optional: SDR frequency discipline
 
 At VHF/UHF frequencies, the crystal oscillators in SDR modules introduce frequency errors. A typical TCXO has ±1–2 ppm error, translating to ±144 Hz at 144 MHz and ±432 Hz at 432 MHz — noticeable on narrow digital modes and problematic for precise frequency coordination between linked repeater sites.
 
@@ -655,7 +707,7 @@ For most repeater deployments, Approach A (software PPM correction) is sufficien
 
 > **Note — open RFIC modules:** the open RFIC takes a **32 MHz or 36 MHz** reference, not 10 MHz, so a GNSS 10 MHz output cannot be connected to it directly. How the RFIC modules are disciplined (VCTCXO_TUNE, a synthesised reference, or correction in the PLL frequency word) is not decided yet.
 
-### 6.6 GNSS receiver comparison summary
+### 7.6 GNSS receiver comparison summary
 
 | | NEO-M9N | ZED-F9T |
 |--|---------|---------|
@@ -672,13 +724,13 @@ For most repeater deployments, Approach A (software PPM correction) is sufficien
 
 ---
 
-## 7. Software Stack
+## 8. Software Stack
 
-### 7.1 Operating system
+### 8.1 Operating system
 
 **Ubuntu 24.04 LTS**, **Debian**, or **Fedora** on the Milk-V Megrez (ESWIN EIC7700X, RV64GCH). Mainline Linux support for the EIC7700X is in progress; vendor or distribution images are used until then. Dual **GbE** ports and onboard **Wi-Fi 6 / Bluetooth** support site networking and optional wireless management.
 
-### 7.2 GNU Radio 4.0
+### 8.2 GNU Radio 4.0
 
 GNU Radio 4.0 reached Release Candidate 1 in March 2026. The core architecture is stable, the execution model is well-defined, and the API is no longer expected to undergo major breaking changes. It is the signal processing foundation of the repeater — handling IQ data ingestion from modules, filtering, demodulation, repeater logic (CTCSS/DCS detection, squelch, crossband linking), and re-modulation.
 
@@ -686,13 +738,13 @@ GNU Radio 4.0 reached Release Candidate 1 in March 2026. The core architecture i
 
 GNU Radio is the most powerful and flexible option but has a steep learning curve due to its flowgraph / block-programming paradigm. For operators who prefer a more direct interface, the following GNU Radio-based frontends are available.
 
-When the repeater should identify the incoming modulation type and route IQ data to the correct demodulator automatically (rather than relying on manual mode selection or statistical classification), the flowgraph can implement the **[gr-ident](https://github.com/Supermagnum/gr-ident)** preamble specification — see [Section 7.4](#74-gr-ident--radio-mode-identification).
+When the repeater should identify the incoming modulation type and route IQ data to the correct demodulator automatically (rather than relying on manual mode selection or statistical classification), the flowgraph can implement the **[gr-ident](https://github.com/Supermagnum/gr-ident)** preamble specification — see [Section 8.4](#84-gr-ident--radio-mode-identification).
 
-IQ streams enter and leave the flowgraph over **[ZeroMQ](https://zeromq.org/)** PUB/SUB sockets provided by `ht-module-daemon` and the `gr-ht13g` blocks — see [Section 7.5](#75-zeromq-ipc).
+IQ streams enter and leave the flowgraph over **[ZeroMQ](https://zeromq.org/)** PUB/SUB sockets provided by `ht-module-daemon` and the `gr-ht13g` blocks — see [Section 8.5](#85-zeromq-ipc).
 
 ---
 
-### 7.3 User-friendly frontends (GNU Radio-based or GNU Radio-compatible)
+### 8.3 User-friendly frontends (GNU Radio-based or GNU Radio-compatible)
 
 These applications sit on top of GNU Radio or share its ecosystem, offering conventional point-and-click interfaces instead of flowgraph programming.
 
@@ -707,7 +759,7 @@ GQRX is a software-defined radio receiver built on top of GNU Radio and the Qt g
 
 **Upstream for application forks:** [f4exb/sdrangel](https://github.com/f4exb/sdrangel) on GitHub. Among the maintained Linux SDR frontends compared here, it is the preferred base because it supports real **TX and RX** (including concurrent RX and TX on separate devices), ships a large built-in digital-mode suite, and is actively maintained (GPL-3.0).
 
-SDRangel is a Qt5/OpenGL SDR frontend. It includes decoders and channel plugins for DMR, D-Star, NXDN, YSF, FT8, APRS, AIS, ADS-B, M17 (`modemm17`), and others. For a headless repeater site, the **server** build (`sdrsrv` / `appsrv`) plus the REST API (and optional [SDRangelcli](https://github.com/f4exb/sdrangelcli) web UI) fits better than the desktop GUI alone. Custom work for this project is expected as **device/sample-source plugins** (for example IQ from [ZeroMQ](#75-zeromq-ipc) via `ht-module-daemon`) and repeater-oriented channel presets, not a greenfield TX/RX application.
+SDRangel is a Qt5/OpenGL SDR frontend. It includes decoders and channel plugins for DMR, D-Star, NXDN, YSF, FT8, APRS, AIS, ADS-B, M17 (`modemm17`), and others. For a headless repeater site, the **server** build (`sdrsrv` / `appsrv`) plus the REST API (and optional [SDRangelcli](https://github.com/f4exb/sdrangelcli) web UI) fits better than the desktop GUI alone. Custom work for this project is expected as **device/sample-source plugins** (for example IQ from [ZeroMQ](#85-zeromq-ipc) via `ht-module-daemon`) and repeater-oriented channel presets, not a greenfield TX/RX application.
 
 - **Best for:** Repeater TX/RX, digital voice, multi-mode monitoring, headless remote control
 - **Limitations:** Steep learning curve; resource-intensive on lower-end hardware; no native ZMQ IQ path until a plugin or bridge is added
@@ -759,11 +811,11 @@ OpenWebRX+ is a multi-user SDR receiver with a browser-based interface. Once run
 | SDR++ | ✗ | ✓ | SoapySDR | Via plugins | Network source | ✓ |
 | OpenWebRX+ | ✗ | ✓ | Compatible | FT8, APRS, ADS-B | Browser-based | ✓ |
 
-**Recommended combination for a repeater:** Fork and extend [f4exb/sdrangel](https://github.com/f4exb/sdrangel) for TX/RX and digital modes; use GNU Radio 4.0 + [gr-ident](#74-gr-ident--radio-mode-identification) + [gr-linux-crypto](#8-authenticated-remote-control) for flowgraph-centric logic and authenticated control; use **[gr-qradiolink](https://github.com/Supermagnum/gr-qradiolink)** for DMR, dPMR, NXDN, P25, and M17 GNU Radio blocks; run OpenWebRX+ in parallel for browser-based spectrum monitoring. Use QRadioLink application only if ROIP/EchoLink-style linking is required alongside SDRangel.
+**Recommended combination for a repeater:** Fork and extend [f4exb/sdrangel](https://github.com/f4exb/sdrangel) for TX/RX and digital modes; use GNU Radio 4.0 + [gr-ident](#84-gr-ident--radio-mode-identification) + [gr-linux-crypto](#9-authenticated-remote-control) for flowgraph-centric logic and authenticated control; use **[gr-qradiolink](https://github.com/Supermagnum/gr-qradiolink)** for DMR, dPMR, NXDN, P25, and M17 GNU Radio blocks; run OpenWebRX+ in parallel for browser-based spectrum monitoring. Use QRadioLink application only if ROIP/EchoLink-style linking is required alongside SDRangel.
 
 ---
 
-### 7.4 gr-ident — radio mode identification
+### 8.4 gr-ident — radio mode identification
 
 **[gr-ident](https://github.com/Supermagnum/gr-ident)** specifies a lightweight radio mode identification preamble for GNU Radio systems. When the repeater is configured to use it, the receiver can identify the incoming modulation type (analog or digital, and the specific mode such as narrowband FM versus C4FM) before committing to a demodulator, and automatically switch to the appropriate processing path.
 
@@ -771,11 +823,11 @@ The preamble is a Golay(24,12)-protected field transmitted at the start of each 
 
 The same identification approach applies to **Linht**, an open-source-hardware, Linux-based SDR handheld transceiver: If it also has gr-ident it can discriminate between modes on receive so the operator is not forced to listen to digital C4FM while the radio is configured for analog FM. Conventional analog-only transceivers do not offer this capability.
 
-gr-ident is designed to work alongside **[gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto)** (see [Section 8](#8-authenticated-remote-control)). The preamble includes an encrypted/open flag so a Linht or repeater implementation can identify the mode before attempting decryption, and can refuse to demodulate encrypted payloads for which no key is available.
+gr-ident is designed to work alongside **[gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto)** (see [Section 9](#9-authenticated-remote-control)). The preamble includes an encrypted/open flag so a Linht or repeater implementation can identify the mode before attempting decryption, and can refuse to demodulate encrypted payloads for which no key is available.
 
 ---
 
-### 7.5 ZeroMQ IPC
+### 8.5 ZeroMQ IPC
 
 **[ZeroMQ](https://zeromq.org/)** (ZMQ) is the inter-process communication layer between the radio module hardware path and signal processing on the Linux host. Raw IQ from each band's RFIC is delivered over I2S on the DIN 41612 backplane (via the ECP5 PCIe interface card, up to about 16 MHz bit clock at 500 kHz IQ bandwidth) into **`ht-module-daemon`**, which publishes framed RX IQ on per-band PUB sockets. GNU Radio (`gr-ht13g`), SDRangel, and recorders connect as SUB clients. TX IQ and hardware control use separate sockets.
 
@@ -789,19 +841,21 @@ gr-ident is designed to work alongside **[gr-linux-crypto](https://github.com/Su
 
 When [gr-ident](https://github.com/Supermagnum/gr-ident) mode identification is enabled, a detect flowgraph publishes preamble decode JSON (for example `{"mode_id":20,"digital":false,...}`) so the repeater can route to the correct demodulator before audio is output — see [docs/zeromq-messages.md Section 6](docs/zeromq-messages.md#6-gr-ident-integration).
 
-Local ZMQ `ctrl` commands use the same text as signed over-the-air frames in [Section 8](#8-authenticated-remote-control); only the transport differs.
+Local ZMQ `ctrl` commands use the same text as signed over-the-air frames in [Section 9](#9-authenticated-remote-control); only the transport differs.
 
 Hardware daemon details: **[docs/RF-modules.md](docs/RF-modules.md)**, [Section 10](docs/RF-modules.md#10-software-interface-zeromq-ipc). Packages: **`libzmq3-dev`**, **`libzmq5`** on Ubuntu 26.04.
 
 ---
 
-## 8. Authenticated Remote Control
+## 9. Authenticated Remote Control
 
-Remote management of the repeater over the air replaces DTMF entirely. For **local** TX/RX switching, frequency, and gain on the Linux host, applications use the ZeroMQ `ctrl` socket described in [Section 7.5](#75-zeromq-ipc); Section 8 is the signed RF command channel for remote operators. All control commands are cryptographically signed using GnuPG-compatible keys. The repeater authenticates every command in **`repeater-authd`** (Rust) before acting on it and logs every accepted change with a complete audit trail.
+Remote management of the repeater over the air replaces DTMF entirely. For **local** TX/RX switching, frequency, and gain on the Linux host, applications use the ZeroMQ `ctrl` socket described in [Section 8.5](#85-zeromq-ipc); Section 9 is the signed RF command channel for remote operators. All control commands are cryptographically signed using GnuPG-compatible keys. The repeater authenticates every command in **`repeater-authd`** (Rust) before acting on it and logs every accepted change with a complete audit trail.
 
-**Normative specifications:** [docs/ota-remote-control.md](docs/ota-remote-control.md) (OTA frame format and verification), [docs/repeater-logic.md](docs/repeater-logic.md) (supervisor and PTT policy), [docs/implementation-language.md](docs/implementation-language.md) (Rust daemons).
+**Software:** [https://github.com/Supermagnum/repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-supervisord`, `repeater-authd`).
 
-### 8.1 What can be controlled remotely
+**Normative specifications:** [docs/ota-remote-control.md](docs/ota-remote-control.md) (OTA frame format and verification), [docs/repeater-logic.md](docs/repeater-logic.md) (supervisor and PTT policy), [docs/implementation-language.md](docs/implementation-language.md) (Rust daemons), [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md).
+
+### 9.1 What can be controlled remotely
 
 | Task | Command (band: `2m`, `70cm`, `23cm`, or `all`) |
 |------|---------|
@@ -817,7 +871,7 @@ Remote management of the repeater over the air replaces DTMF entirely. For **loc
 
 Per-module addressing uses the same band tokens as the ZeroMQ `ctrl` socket ([docs/zeromq-messages.md Section 4](docs/zeromq-messages.md#4-control-plane-ctrl)). A command without a band is rejected unless the command is inherently global (`GET_BATTERY`, `REBOOT`).
 
-### 8.2 How it works — summary
+### 9.2 How it works — summary
 
 Each command frame contains the target repeater callsign, the sender's callsign, a GNSS-disciplined UTC timestamp, the command text, and a detached GnuPG signature. The repeater verifies the signature against its keyring of trusted operator public keys before taking any action. Commands with invalid signatures, unknown senders, or timestamps outside ±30 seconds of the repeater's GNSS clock are silently discarded and logged as rejected.
 
@@ -825,7 +879,7 @@ The repeater itself has a GnuPG key pair (callsign as the key UID). It signs all
 
 Because the frames are signed but not encrypted, every receiver on the network can read the content. Only the repeater whose callsign and key match the command target will act on it. All others ignore it. This means control commands propagate naturally across linked repeater networks.
 
-### 8.3 gr-linux-crypto
+### 9.3 gr-linux-crypto
 
 The authentication system is implemented using **[gr-linux-crypto](https://github.com/Supermagnum/gr-linux-crypto)**, a GNU Radio out-of-tree module providing:
 
@@ -841,7 +895,7 @@ The authentication system is implemented using **[gr-linux-crypto](https://githu
 
 Operator private keys should be stored on a **Nitrokey** hardware token. When the token is removed, `gr-linux-crypto` immediately clears all cached key material from memory — no residual key remains in the system.
 
-### 8.4 Audit log
+### 9.4 Audit log
 
 Every accepted command is written to `/var/log/repeater/audit.log` in append-only JSON format. Each entry records:
 
@@ -853,19 +907,19 @@ Every accepted command is written to `/var/log/repeater/audit.log` in append-onl
 
 This answers definitively: who changed it, when, what it was before, and what it was changed to. Rejected attempts are also logged with the reason (`KEY_NOT_FOUND`, `SIGNATURE_INVALID`, `REPLAY_DETECTED`). Daily log files are signed by the repeater key to produce a tamper-evident chain of custody.
 
-### 8.5 Key management
+### 9.5 Key management
 
 Operator keys are GnuPG key pairs with the operator's callsign as the key UID (e.g. `LA1ABC`). New operators are added by importing their public key and signing it with the repeater key or an existing trusted operator key — no central authority, no backend service. The Web of Trust model applies: the repeater accepts a key if it is signed by at least one key already in its trusted keyring. Key management uses standard GnuPG tooling (`gpg --import`, `gpg --sign-key`) and the `gr-linux-crypto` `CallsignKeyStore` API.
 
 ---
 
-## 9. Power Architecture
+## 10. Power Architecture
 
 ### Philosophy: DC UPS topology — no generator
 
 The system uses a DC UPS topology rather than a traditional AC UPS or generator. The load runs from a DC bus at all times. When 230 V AC mains is present, an AC-DC converter simultaneously powers the bus and charges the battery. When mains fails, the battery takes over with zero switching delay — no relay, no inverter, no interruption. Generator backup is deliberately excluded; battery sizing and optional solar input provide the required autonomy.
 
-### 9.1 AC-DC UPS module: Mean Well DRC series
+### 10.1 AC-DC UPS module: Mean Well DRC series
 
 The **Mean Well DRC-100B** (or DRC-240B for more headroom) is an all-in-one DIN-rail mounted unit providing AC-DC conversion, battery charging, and UPS function in a single package.
 
@@ -881,7 +935,7 @@ The **Mean Well DRC-100B** (or DRC-240B for more headroom) is an all-in-one DIN-
 | Mounting | DIN rail TS-35/7.5 or TS-35/15 | DIN rail |
 | Certifications | UL, TÜV, CE | UL, TÜV, CE |
 
-### 9.2 Battery: LiFePO4
+### 10.2 Battery: LiFePO4
 
 **LiFePO4 (Lithium Iron Phosphate)** is the correct chemistry for a site repeater installation.
 
@@ -903,7 +957,7 @@ Advantages over lead-acid:
 
 The BMS inside the battery pack provides cell balancing, over-charge protection, over-discharge cutoff, and short-circuit protection. The DRC module's 27.6 V float voltage is compatible with an 8S LiFePO4 pack (8 × 3.2 V nominal = 25.6 V, fully charged at 8 × 3.65 V = 29.2 V — adjust DRC output trim to match).
 
-### 9.3 Power budget estimate
+### 10.3 Power budget estimate
 
 | Component | Typical draw |
 |-----------|-------------|
@@ -917,7 +971,7 @@ The BMS inside the battery pack provides cell balancing, over-charge protection,
 
 The DRC-100B at 100 W provides comfortable headroom for typical operation. The DRC-240B is recommended if all five modules may transmit simultaneously or if a larger battery requires faster recharge.
 
-### 9.4 Battery status monitoring in Linux
+### 10.4 Battery status monitoring in Linux
 
 Battery state is exposed to Linux through two complementary paths.
 
@@ -943,11 +997,11 @@ Tools like `upower`, monitoring daemons, and SNMP agents read from this standard
 
 ---
 
-## 10. Optional Solar Power
+## 11. Optional Solar Power
 
 Solar input is an optional supplement to 230 V AC mains. There is no generator. The architecture is additive — the solar charge controller connects to the same 24 V battery bus as the DRC module, and both charge the battery simultaneously or independently depending on availability.
 
-### 10.1 MPPT charge controller
+### 11.1 MPPT charge controller
 
 A **Maximum Power Point Tracking (MPPT)** solar charge controller is required for LiFePO4 batteries. MPPT controllers achieve 97–99% tracking efficiency and include CC/CV (Constant Current / Constant Voltage) charging profiles correct for LiFePO4 chemistry.
 
@@ -964,7 +1018,7 @@ A **Maximum Power Point Tracking (MPPT)** solar charge controller is required fo
 
 Suitable products: Victron SmartSolar MPPT 100/20 or 100/30 (Bluetooth + VE.Direct for monitoring), Bioenno Power SC-122430NE (LiFePO4-specific), or equivalent.
 
-### 10.2 Panel sizing for Norway (latitude ~60–70°N)
+### 11.2 Panel sizing for Norway (latitude ~60–70°N)
 
 Without a generator, battery capacity and panel sizing together determine winter survivability. Solar alone cannot sustain a Norwegian repeater through polar winter — AC mains is the essential primary source, and solar is a valuable summer supplement that reduces mains consumption and extends battery autonomy during grid outages.
 
@@ -976,7 +1030,7 @@ Without a generator, battery capacity and panel sizing together determine winter
 
 > **Note:** In winter at high northern latitudes, days may have fewer than 2 usable solar hours, and snow cover on panels reduces output further. The system must be designed to operate indefinitely from AC mains alone. Solar provides additional battery reserve and energy cost savings during the other eight months of the year.
 
-### 10.3 Wiring topology
+### 11.3 Wiring topology
 
 ```
 [230 V AC mains] ──► [Mean Well DRC-100B/240B] ──┐
@@ -995,11 +1049,11 @@ The battery bus is always live. The DRC module and MPPT controller both float-ch
 
 ---
 
-## 11. Commercial and Licensed Private Network Applications
+## 12. Commercial and Licensed Private Network Applications
 
 Although designed for amateur radio use, the hardware and software in this system are directly applicable to licensed commercial and private network deployments. The RFIC frequency ranges, the cryptographic infrastructure, and the open architecture make this a compelling platform for organisations requiring transparent, auditable, and cost-effective radio infrastructure.
 
-### 11.1 Frequency coverage and commercial band overlap
+### 12.1 Frequency coverage and commercial band overlap
 
 The HT13G RFICs cover ranges that encompass the major VHF and UHF commercial land mobile allocations used worldwide:
 
@@ -1013,9 +1067,9 @@ The hardware does not distinguish between amateur and commercial allocations. A 
 
 At repeater sites RX and TX share an antenna through an external cavity duplexer. A full-duplex repeater uses one RFIC for RX and one for TX; the same chip serves the LinHT handheld in simplex/half-duplex. The limits derived from the Norwegian repeater offsets (600 kHz on 2 m, 2 MHz on 70 cm) are in [`spec/derived-limits.md`](spec/derived-limits.md). Status and review hand-off: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
-### 11.2 Encryption for licensed commercial use
+### 12.2 Encryption for licensed commercial use
 
-Encryption of voice and data is legally permitted — and often required — on commercial and private PMR allocations in most jurisdictions. The cryptographic infrastructure already present in this system (see [Section 8.3](#83-gr-linux-crypto)) is fully capable of supporting encrypted operation:
+Encryption of voice and data is legally permitted — and often required — on commercial and private PMR allocations in most jurisdictions. The cryptographic infrastructure already present in this system (see [Section 9.3](#93-gr-linux-crypto)) is fully capable of supporting encrypted operation:
 
 - **AES-256-GCM** authenticated encryption via the Linux kernel crypto API
 - **Brainpool P-256/P-384 ECC** for key exchange and digital signatures — chosen specifically to avoid algorithm monoculture and NSA-influenced curve parameters
@@ -1025,7 +1079,7 @@ Encryption of voice and data is legally permitted — and often required — on 
 
 The same `gr-linux-crypto` module that handles amateur radio authentication handles commercial encrypted voice and data. No additional cryptographic software is required.
 
-### 11.3 Comparison with proprietary commercial PMR systems
+### 12.3 Comparison with proprietary commercial PMR systems
 
 This system provides a fully open-source, open-silicon alternative to proprietary commercial PMR infrastructure:
 
@@ -1041,7 +1095,7 @@ This system provides a fully open-source, open-silicon alternative to proprietar
 
 For municipalities, utilities, transport operators, emergency services, and other organisations in jurisdictions where **open and independently auditable communications infrastructure** is required or preferred, this architecture offers capabilities unavailable in proprietary systems.
 
-### 11.4 Simulcast capability
+### 12.4 Simulcast capability
 
 The GNSS-disciplined nanosecond timestamps embedded in every ZeroMQ IQ frame provide the foundation for simulcast operation across linked sites — a requirement in many commercial land mobile deployments covering large geographic areas.
 
@@ -1060,7 +1114,7 @@ What a simulcast implementation would add in software:
 
 The hardware and transport infrastructure for this is already present. Simulcast is a natural software extension requiring no hardware changes.
 
-### 11.5 Legal and regulatory notes
+### 12.5 Legal and regulatory notes
 
 Operators deploying this system on commercial or private PMR allocations are responsible for ensuring compliance with all applicable regulations in their jurisdiction, including:
 
@@ -1073,7 +1127,7 @@ The open nature of the hardware and software stack facilitates regulatory compli
 
 ---
 
-## 12. System Integration Summary
+## 13. System Integration Summary
 
 ### Complete bill of materials overview
 
@@ -1086,7 +1140,7 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Compute host | Milk-V Megrez Mini-ITX (ESWIN EIC7700X) | 32 GB LPDDR5 soldered; M.2 NVMe; 2× GbE; Wi-Fi 6 |
 | Backplane interface | ECP5-25F PCIe card | PCIe Gen1 ×1 (in Megrez Gen3 ×4 slot); USB fallback |
 | Module daemon | `ht-module-daemon` (Rust, libzmq) | ZMQ IPC under `/run/ht-module/` — see [docs/repo-map.md](docs/repo-map.md) |
-| Repeater control | `repeater-control` repo: `repeater-supervisord` + `repeater-authd` (Rust) | [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) |
+| Repeater control | [repeater-control](https://github.com/Supermagnum/repeater-control): `repeater-supervisord` + `repeater-authd` (Rust) | [docs/runtime/repeater-control.md](docs/runtime/repeater-control.md) |
 | Storage | NVMe SSD (240 GB+), M.2 M-Key on Megrez | PCIe 2.0 ×2 |
 | GNSS receiver | u-blox NEO-M9N (standard) or ZED-F9T (precision) | USB or UART to Megrez; 1PPS to ECP5 or GPIO adapter |
 | GNSS antenna | Active multi-band patch, roof/mast mount | SMA / TNC coaxial |
@@ -1112,7 +1166,7 @@ The open nature of the hardware and software stack facilitates regulatory compli
 | Time discipline | chrony (GNSS SHM + PPS → Stratum 1 NTP) |
 | Frequency correction | Software PPM in GNU Radio / SDRangel (standard); hardware reference (optional, see §6.5 note) |
 | RX calibration | DC-offset and IQ-imbalance correction for the open RFIC, on the host (planned in `host/gr4/`) |
-| Remote control | `repeater-authd` (Rust) + gr-linux-crypto (Brainpool, CallsignKeyStore, Nitrokey) |
+| Remote control | [repeater-control](https://github.com/Supermagnum/repeater-control) (`repeater-authd`) + gr-linux-crypto (Brainpool, CallsignKeyStore, Nitrokey) |
 | Audit log | `/var/log/repeater/audit.log` — append-only JSON, daily repeater-signed rotation |
 | Crypto | Linux kernel crypto API + GnuPG userspace + gr-linux-crypto |
 | Battery monitoring | `bq27xxx_battery_i2c` → `/sys/class/power_supply/battery/` |
