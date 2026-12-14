@@ -21984,7 +21984,7 @@
 		(dnp no)
 		(uuid "024d34b5-f788-4a2d-9fbd-c39c96d228a9")
 		(property "Reference" "U5"
-			(at 405.13 55.88 0)
+			(at 420.624 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21995,7 +21995,7 @@
 			)
 		)
 		(property "Value" "LFE5UM-25F-6BG381x"
-			(at 405.13 58.42 0)
+			(at 403.352 62.992 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
