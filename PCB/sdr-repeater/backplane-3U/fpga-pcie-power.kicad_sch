@@ -12785,7 +12785,7 @@
 		)
 		(uuid "b431ccb8-ca7b-4db2-bd1a-674363bb23f8")
 	)
-	(text "J10 2x5 1.27mm JTAG: 1=TCK 3=TDO 5=TMS 9=TDI; 4=+3V3_FPGA; 2/6/10=GND"
+	(text "J10 2x5 1.27mm JTAG: 1=TDI 5=TMS 7=TDO 9=TCK; 2/6/8/10=GND; 3/4=NC"
 		(exclude_from_sim no)
 		(at 100.33 195.58 0)
 		(effects
