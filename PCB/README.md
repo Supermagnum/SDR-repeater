@@ -82,7 +82,7 @@ Hot-switch rules for the PE42820 devices are in [§6](#6-software-sequencing).
 - **VHF (U2):** Guerrilla RF custom tunes (146–166 MHz Rev1 / 156–162 MHz). Starting input network annotation ~150 nH / 12 pF / 39 nH / 47 pF. Covers centre VHF; **144–146 MHz amateur** sits at the low edge of the 146–166 tune — expect retune if that band is required.
 - **UHF (U1):** GRF5604DS EVB **450–470 MHz** match BOM (Design C).
 
-Only one PA is enabled at a time (`PA_EN` / `RF_PA_ENABLE_VHF`).
+Only one PA is enabled at a time (`PA_EN` / `PA_EN_VHF`).
 
 ### 3.2 RX path
 
@@ -119,11 +119,11 @@ PE42820 rule (datasheet / change log): **CTRL high → RFC–RF1**; CTRL low →
 | `TR_SW` | J2 **C3** → U5 pin 13 | T/R switch U5 | **High** = TX (RFC–RF1 toward U7). **Low** = RX (RFC–RF2 toward U9) |
 | `BAND_SEL` | J2 **C11** → U4, U6, U7 pin 13 | IN_sel, filter band, OUT_comb | **High** = RF1. Port map: **U6/U7** VHF on RF1, UHF on RF2; **U4** PA_UHF_IN on RF1, PA_VHF_IN on RF2 ([schematic-change-log](../docs/schematic-change-log.md) Control section) |
 | `PA_EN` | J2 **C4** → Q1/Q2 gates | U1 VSHDN via BSS138 Q1; also bias path Q2/Q3 | **High** enables UHF PA **U1** (Q1 pulls U1 pin 1 / VSHDN **low**; R2 pull-up to +3V3). Active-low shutdown at the GRF5604 |
-| `RF_PA_ENABLE_VHF` | J2 **C12** → Q4/Q5 | U2 VSHDN via Q4 | **High** enables VHF PA **U2** (VSHDN low) |
-| `RF_ATT_DATA` | J2 **B24** → U9/U10 SDI | DSA serial data | Shared by both PE4312 |
-| `RF_ATT_CLK` | J2 **B25** → U9/U10 SCL | DSA serial clock | Shared |
-| `RF_ATT_LE1` | J2 **B27** → U10 LE | Latch enable U10 (closer to RFIC) | Per PE4312 datasheet LE |
-| `RF_ATT_LE2` | J2 **B26** → U9 LE | Latch enable U9 (closer to T/R) | Per PE4312 datasheet LE |
+| `PA_EN_VHF` | J2 **C12** → Q4/Q5 | U2 VSHDN via Q4 | **High** enables VHF PA **U2** (VSHDN low). Backplane slot nets remain `RF_PA_ENABLE_VHF_S*` |
+| `ATT_DATA` | J2 **B24** → U9/U10 SDI | DSA serial data | Shared by both PE4312. Backplane/FPGA still `RF_ATT_DATA` |
+| `ATT_CLK` | J2 **B25** → U9/U10 SCL | DSA serial clock | Shared. Backplane/FPGA still `RF_ATT_CLK` |
+| `ATT_LE1` | J2 **B27** → U10 LE | Latch enable U10 (closer to RFIC) | Per PE4312 datasheet LE. Backplane `RF_ATT_LE1`…`LE8` per slot |
+| `ATT_LE2` | J2 **B26** → U9 LE | Latch enable U9 (closer to T/R) | Per PE4312 datasheet LE |
 | `SPI_CLK` | J2 **B1** → U8 | ADS1118 SCLK | |
 | `SPI_MOSI` | J2 **B2** → U8 | ADS1118 DIN | |
 | `SPI_MISO` | J2 **B3** → U8 | ADS1118 DOUT | |
@@ -163,7 +163,7 @@ From `PCB/analysis/results/swr_thresholds_v3.h` (Rev3 detector sim):
 
 ## 6. Software sequencing
 
-PE42820 **must not** change state while TX RF is present. Datasheet hot-switch rating is about **+30 dBm**; module TX is **+37 dBm** (5 W). CW power rating is fine (~45.5 dBm); hot-switch is not (Rev3 §1 / §11).
+PE42820 **must not** change state while TX RF is present. Datasheet hot-switch rating is about **+30 dBm**; module TX is about **+35.4 dBm** at the **3.5 W** firmware max (≈ +37 dBm at a theoretical 5 W). CW power rating is fine (~45.5 dBm); hot-switch is not (Rev3 §1 / §11).
 
 Minimum delays below are from Rev3 **§11** (datasheet numbers). Refs in that report still say U3 for T/R and U6/U7 for DSAs; on Design C those are **U5** (T/R) and **U9/U10** (DSAs).
 
@@ -182,22 +182,22 @@ Minimum delays below are from Rev3 **§11** (datasheet numbers). Refs in that re
 
 1. Set **U9/U10** to max attenuation (31.5 dB) — wait ≥ **1 µs**.
 2. Set **`TR_SW`** to TX — wait ≥ **45 µs**.
-3. Enable the active PA (`PA_EN` high for UHF **U1**, or `RF_PA_ENABLE_VHF` high for VHF **U2** → VSHDN low) — wait ≥ **3.3 µs**.
+3. Enable the active PA (`PA_EN` high for UHF **U1**, or `PA_EN_VHF` high for VHF **U2** → VSHDN low) — wait ≥ **3.3 µs**.
 4. Start SWR monitoring after ≥ **500 µs** from RF present; prefer **1–3 ms** (*ADS1118 + firmware filter latency: measure on hardware*).
 
 ### TX end
 
-1. Disable PA first (`PA_EN` / `RF_PA_ENABLE_VHF` low) — wait ≥ **10 µs** (fall 32 ns + margin).
+1. Disable PA first (`PA_EN` / `PA_EN_VHF` low) — wait ≥ **10 µs** (fall 32 ns + margin).
 2. Set **`TR_SW`** to RX — wait ≥ **45 µs**.
 3. Restore DSA attenuation as needed.
 
 ### Band change
 
-1. Ensure both PAs are **off** (`PA_EN` and `RF_PA_ENABLE_VHF` low) — wait ≥ **10 µs** after disable.
-2. Change **`BAND_SEL`** (and assert only the matching enable: `PA_EN` on J2.C4 for UHF **U1**, or `RF_PA_ENABLE_VHF` on J2.C12 for VHF **U2**) — wait ≥ **45 µs**.
+1. Ensure both PAs are **off** (`PA_EN` and `PA_EN_VHF` low) — wait ≥ **10 µs** after disable.
+2. Change **`BAND_SEL`** (and assert only the matching enable: `PA_EN` on J2.C4 for UHF **U1**, or `PA_EN_VHF` on J2.C12 for VHF **U2**) — wait ≥ **45 µs**.
 3. Then run **TX start** if transmitting.
 
-Never toggle `TR_SW` or `BAND_SEL` with `PA_EN` or `RF_PA_ENABLE_VHF` asserted at high power.
+Never toggle `TR_SW` or `BAND_SEL` with `PA_EN` or `PA_EN_VHF` asserted at high power.
 
 ### SWR trip
 
@@ -218,26 +218,26 @@ tx_start(band):
     wait_us(1)
     TR_SW = TX
     wait_us(45)
-    # only one: PA_EN (J2.C4) for UHF U1, or RF_PA_ENABLE_VHF (J2.C12) for VHF U2
+    # only one: PA_EN (J2.C4) for UHF U1, or PA_EN_VHF (J2.C12) for VHF U2
     pa_enable(band)
     wait_us(4)
     wait_us(500)                     # min SWR settle; prefer 1000–3000 on HW
     swr_monitor_enable()
 
 tx_end():
-    PA_EN = 0; RF_PA_ENABLE_VHF = 0
+    PA_EN = 0; PA_EN_VHF = 0
     wait_us(10)
     TR_SW = RX
     wait_us(45)
 
 band_change(new_band):
-    PA_EN = 0; RF_PA_ENABLE_VHF = 0
+    PA_EN = 0; PA_EN_VHF = 0
     wait_us(10)
     BAND_SEL = select(new_band)      # respect U4 vs U6/U7 RF1 map
     wait_us(45)
 
 on_swr_halt():
-    PA_EN = 0; RF_PA_ENABLE_VHF = 0   # first
+    PA_EN = 0; PA_EN_VHF = 0   # first
     wait_us(10)
     # only then change TR_SW / BAND_SEL if needed
 ```
