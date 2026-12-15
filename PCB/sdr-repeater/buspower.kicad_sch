@@ -6385,7 +6385,7 @@
 		(uuid "b5799f19-6d15-4d36-a02a-3ec3c3d21ff2")
 	)
 	(junction
-		(at 220.98 88.9)
+		(at 218.44 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "be09d993-e587-4613-b15a-e5481b405a3e")
@@ -6536,7 +6536,17 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 91.44) (xy 220.98 88.9)
+			(xy 218.44 100.33) (xy 220.98 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "046149c5-43a8-4987-a073-7de2ddefca4c")
+	)
+	(wire
+		(pts
+			(xy 218.44 90.17) (xy 218.44 88.9)
 		)
 		(stroke
 			(width 0)
@@ -6606,7 +6616,7 @@
 	)
 	(wire
 		(pts
-			(xy 217.17 88.9) (xy 220.98 88.9)
+			(xy 217.17 88.9) (xy 224.79 88.9)
 		)
 		(stroke
 			(width 0)
@@ -7076,16 +7086,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 88.9) (xy 224.79 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a27bc2fc-c517-4746-b25b-cf1dc7dade3e")
-	)
-	(wire
-		(pts
 			(xy 241.3 73.66) (xy 234.95 73.66)
 		)
 		(stroke
@@ -7256,6 +7256,16 @@
 	)
 	(wire
 		(pts
+			(xy 220.98 100.33) (xy 220.98 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de08cb1a-435a-4ee0-9d8f-241cc3ee184b")
+	)
+	(wire
+		(pts
 			(xy 186.69 83.82) (xy 185.42 83.82)
 		)
 		(stroke
@@ -7316,7 +7326,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 101.6) (xy 220.98 99.06)
+			(xy 218.44 100.33) (xy 218.44 97.79)
 		)
 		(stroke
 			(width 0)
@@ -7354,16 +7364,6 @@
 		)
 		(uuid "fef3e626-8bf8-4dbe-9cc2-7911476a6e16")
 	)
-	(label "12v"
-		(at 147.32 142.24 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "25cc815a-7618-4ebd-866a-7edea138992c")
-	)
 	(label "3v3"
 		(at 60.96 137.16 90)
 		(effects
@@ -7374,16 +7374,6 @@
 		)
 		(uuid "2ebf52b6-e16b-4d03-9e6f-2af546cc0dac")
 	)
-	(label "12v"
-		(at 149.86 126.9343 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5a2b4c14-3196-43a9-9dd5-8232e98f7005")
-	)
 	(label "3v3"
 		(at 66.04 144.78 90)
 		(effects
@@ -7393,26 +7383,6 @@
 			(justify left bottom)
 		)
 		(uuid "5dc03e05-1611-4836-a23c-cfa54a9171c8")
-	)
-	(label "12v"
-		(at 149.86 137.16 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "622ab0db-970b-4822-a90f-13934fc8f41f")
-	)
-	(label "12v"
-		(at 147.32 126.9834 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "76061e58-d8a5-44e3-99bc-18304b4fe190")
 	)
 	(label "3v3"
 		(at 66.04 163.83 90)
@@ -7484,8 +7454,8 @@
 		)
 		(uuid "e430cd43-2170-40f2-bcd1-5efccc840d66")
 	)
-	(global_label "+12V_PA"
-		(shape input)
+	(global_label "+12V_PA_UHF"
+		(shape output)
 		(at 147.32 143.51 270)
 		(fields_autoplaced yes)
 		(effects
@@ -7676,8 +7646,8 @@
 			)
 		)
 	)
-	(global_label "+12V_PA_RET"
-		(shape input)
+	(global_label "+12V_PA_VHF"
+		(shape output)
 		(at 149.86 143.51 270)
 		(fields_autoplaced yes)
 		(effects
@@ -13118,7 +13088,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 220.98 95.25 180)
+		(at 218.44 93.98 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13129,7 +13099,7 @@
 		(fields_autoplaced yes)
 		(uuid "9a9d3751-c4b3-4240-ae16-54a60ea1f240")
 		(property "Reference" "C57"
-			(at 224.79 93.9799 0)
+			(at 222.25 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13140,7 +13110,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 224.79 96.5199 0)
+			(at 222.25 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13151,7 +13121,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 220.0148 91.44 0)
+			(at 217.4748 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13162,7 +13132,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 95.25 0)
+			(at 218.44 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13173,7 +13143,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 220.98 95.25 0)
+			(at 218.44 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13184,7 +13154,7 @@
 			)
 		)
 		(property "MPN" "CL05B104KO5NNNC"
-			(at 220.98 95.25 0)
+			(at 218.44 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13195,7 +13165,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 220.98 95.25 0)
+			(at 218.44 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13206,7 +13176,7 @@
 			)
 		)
 		(property "DigiKey" "1276-1001-1-ND"
-			(at 220.98 95.25 0)
+			(at 218.44 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14929,5 +14899,73 @@
 				)
 			)
 		)
+	)
+	(global_label "+12V_PA"
+		(shape input)
+		(at 147.32 124.46 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "08433003-3331-42ec-8a3f-2c04a5ab43fb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 147.32 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+12V_PA"
+		(shape input)
+		(at 149.86 124.46 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9c6a451c-be91-4432-9c3c-bd40be0ca5fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 149.86 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 147.32 124.46) (xy 149.86 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e9aecd2-d1bc-4521-92d7-d70bd0ea31a1")
+	)
+	(junction
+		(at 147.32 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ec299334-7039-4201-abcb-7d79eebe1857")
+	)
+	(junction
+		(at 149.86 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "008bed40-313d-4365-ba4f-2e2cde28d7fc")
 	)
 )
