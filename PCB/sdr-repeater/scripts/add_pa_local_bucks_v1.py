@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Add per-PA TPS62130 12V->5V bucks on RF-power UHF/VHF sheets; fix FB8/FB9 series.
+"""Place per-PA TPS62130 12V->5V bucks on buspower; keep RF sheets as loads only.
+
+Restores RF-power / RF-power-vhf from the pre-buck parent of 9fc8eea, re-applies
++5V_PA_UHF / +5V_PA_VHF rail renames on PA loads, and installs U14/U15 (+ support)
+on buspower.kicad_sch (FB8/FB9 series from +12V_PA already on that sheet).
 
 Pin absolute position for Regulator_Switching:TPS62130 (KiCad lib Y-up):
   abs = (at_x + px, at_y - py)
@@ -8,18 +12,29 @@ Pin absolute position for Regulator_Switching:TPS62130 (KiCad lib Y-up):
 from __future__ import annotations
 
 import re
+import subprocess
 import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parents[1]
 BUS = ROOT / "buspower.kicad_sch"
 UHF = ROOT / "RF-power.kicad_sch"
 VHF = ROOT / "RF-power-vhf.kicad_sch"
 BP = ROOT / "backplane-3U" / "fpga-pcie-power.kicad_sch"
+PARENT = "9fc8eea^"
 
 
 def uid() -> str:
     return str(uuid.uuid4())
+
+
+def git_show(path_in_repo: str) -> str:
+    return subprocess.check_output(
+        ["git", "show", f"{PARENT}:{path_in_repo}"],
+        cwd=REPO,
+        text=True,
+    )
 
 
 def extract_lib_symbol(text: str, name: str) -> str:
@@ -37,8 +52,8 @@ def extract_lib_symbol(text: str, name: str) -> str:
     raise RuntimeError(f"unclosed lib symbol: {name}")
 
 
-def insert_lib_symbol(sheet: str, lib_sym: str) -> str:
-    if 'Regulator_Switching:TPS62130"' in sheet:
+def insert_lib_symbol(sheet: str, lib_sym: str, name: str) -> str:
+    if f'(symbol "{name}"' in sheet:
         return sheet
     m = re.search(r"\t\(lib_symbols", sheet)
     if not m:
@@ -200,7 +215,7 @@ def make_pwr(lib_id: str, ref: str, value: str, x: float, y: float) -> str:
 
 def make_gnd(ref: str, x: float, y: float) -> str:
     return make_pwr("power:GND", ref, "GND", x, y).replace(
-        f'(at {x} {y - 3.81} 0)', f'(at {x - 2.54} {y - 0.254} 0)', 1
+        f"(at {x} {y - 3.81} 0)", f"(at {x - 2.54} {y - 0.254} 0)", 1
     )
 
 
@@ -272,48 +287,15 @@ def noconn(x: float, y: float) -> str:
 \t)"""
 
 
-def append_before_sheet_instances(sheet: str, chunk: str) -> str:
+def append_before_end(sheet: str, chunk: str) -> str:
     for marker in ("\n\t(sheet_instances\n", "\n\t(embedded_fonts"):
         idx = sheet.rfind(marker)
         if idx > 0:
             return sheet[:idx] + "\n" + chunk + sheet[idx:]
     idx = sheet.rfind("\n)")
+    if idx < 0:
+        raise RuntimeError("cannot find sheet end")
     return sheet[:idx] + "\n" + chunk + sheet[idx:]
-
-
-def fix_buspower(text: str) -> str:
-    def drop_label(m: re.Match) -> str:
-        name = m.group(1)
-        x, y = float(m.group(2)), float(m.group(3))
-        if name.lower() == "12v" and 145 <= x <= 152 and 120 <= y <= 145:
-            return ""
-        return m.group(0)
-
-    text = re.sub(
-        r'\t\(label "([^"]+)"\n\t\t\(at ([0-9.]+) ([0-9.]+) [0-9.]+\)\n\t\t\(effects\n\t\t\t\(font\n\t\t\t\t\(size 1\.27 1\.27\)\n\t\t\t\)\n\t\t\t\(justify [^\)]+\)\n\t\t\)\n\t\t\(uuid "[^"]+"\)\n\t\)\n?',
-        drop_label,
-        text,
-    )
-    text = text.replace(
-        '(global_label "+12V_PA"\n\t\t(shape input)\n\t\t(at 147.32 143.51 270)',
-        '(global_label "+12V_PA_UHF"\n\t\t(shape output)\n\t\t(at 147.32 143.51 270)',
-        1,
-    )
-    text = text.replace(
-        '(global_label "+12V_PA_RET"\n\t\t(shape input)\n\t\t(at 149.86 143.51 270)',
-        '(global_label "+12V_PA_VHF"\n\t\t(shape output)\n\t\t(at 149.86 143.51 270)',
-        1,
-    )
-    extra = "\n".join(
-        [
-            globallabel("+12V_PA", 147.32, 124.46, 270, shape="input"),
-            globallabel("+12V_PA", 149.86, 124.46, 270, shape="input"),
-            wire(147.32, 124.46, 149.86, 124.46),
-            junction(147.32, 124.46),
-            junction(149.86, 124.46),
-        ]
-    )
-    return append_before_sheet_instances(text, extra)
 
 
 def rewire_pa_rail(sheet: str, x: float, y: float, new_rail: str) -> str:
@@ -340,8 +322,8 @@ def build_buck_block(
     def pin(px: float, py: float) -> tuple[float, float]:
         return (round(ox + px, 2), round(oy - py, 2))
 
-    vin = pin(0, 12.7)       # TOP
-    gndp = pin(0, -12.7)     # BOTTOM
+    vin = pin(0, 12.7)  # TOP
+    gndp = pin(0, -12.7)  # BOTTOM
     en = pin(-10.16, 5.08)
     ss = pin(-10.16, 2.54)
     deff = pin(-10.16, 0)
@@ -351,43 +333,26 @@ def build_buck_block(
     fb = pin(10.16, -5.08)
     pg = pin(10.16, -2.54)
 
-    # Local net names unique per sheet
     tag = uref.lower()
     n_sw = f"PA{tag}_SW"
     n_vout = f"PA{tag}_VOUT"
     n_fb = f"PA{tag}_FB"
     n_ss = f"PA{tag}_SS"
 
-    # Passive placement — well spaced, no shared columns with IC left pins
-    # VIN caps to the left of VIN pin, clear of EN column (x=en[0])
     cin_x = vin[0] - 20.32
-    cin_y = vin[1] + 6.35  # below VIN toward chip? VIN is top; hang caps below VIN
-    # Actually hang caps from VIN downward: center below VIN
     cin_y = vin[1] + 7.62
-
-    # EN pulldown far left of EN
     ren_x = en[0] - 15.24
     ren_y = en[1] + 3.81
-
-    # SS cap left of SS
     css_x = ss[0] - 15.24
     css_y = ss[1] + 3.81
-
-    # Buck L: top pin = SW, bottom = VOUT
     lx = sw[0] + 20.32
     lbuck_y = sw[1] + 3.81
     vout_y = sw[1] + 7.62
-
-    # FB divider to the right of FB
     r_x = fb[0] + 17.78
     rtop_y = vout_y + 3.81
     rbot_y = fb[1] + 3.81
-
-    # Cout under VOUT node
     cout_x = lx + 12.7
     cout_y = vout_y + 3.81
-
-    # LC filter
     filt_x = cout_x + 15.24
     lfilt_y = vout_y + 3.81
     rail_y = vout_y + 7.62
@@ -407,9 +372,10 @@ def build_buck_block(
     parts.append(make_passive("Device:L", refs["Lfilt"], "1uH", filt_x, lfilt_y, 0, "Inductor_SMD:L_0805_2012Metric"))
     parts.append(make_passive("Device:C", refs["Cfilt"], "10u", rail_x, cfilt_y, 0, "Capacitor_SMD:C_0805_2012Metric"))
 
-    # Power symbols
     parts.append(make_pwr("power:+5V", f"#PWR{pwr_base}", rail, rail_x, rail_y - 5.08))
     parts.append(make_pwr("power:PWR_FLAG", f"#FLG{pwr_base}", "PWR_FLAG", rail_x - 5.08, rail_y - 5.08))
+    # VIN power flag (FB output is not a power-symbol driven net)
+    parts.append(make_pwr("power:PWR_FLAG", f"#FLG{pwr_base + 10}", "PWR_FLAG", vin[0] - 7.62, vin[1]))
     parts.append(make_gnd(f"#PWR{pwr_base+1}", gndp[0], gndp[1] + 5.08))
     parts.append(make_gnd(f"#PWR{pwr_base+2}", cin_x, cin_y + 3.81 + 5.08))
     parts.append(make_gnd(f"#PWR{pwr_base+3}", cin_x + 7.62, cin_y + 3.81 + 5.08))
@@ -420,42 +386,40 @@ def build_buck_block(
     parts.append(make_gnd(f"#PWR{pwr_base+8}", cout_x, cout_y + 3.81 + 5.08))
     parts.append(make_gnd(f"#PWR{pwr_base+9}", rail_x, cfilt_y + 3.81 + 5.08))
 
-    # Globals / locals on pins (labels sit on pin coords)
     parts.append(globallabel(vin_net, vin[0] - 12.7, vin[1], 0, "input"))
     parts.append(globallabel(en_net, en[0] - 12.7, en[1], 0, "input"))
     parts.append(globallabel(rail, rail_x + 7.62, rail_y, 0, "output"))
-    parts.append(locallabel(n_sw, sw[0] + 2.54, sw[1], 0))
-    parts.append(locallabel(n_vout, vos[0] + 2.54, vos[1], 0))
+    # Labels sit exactly on pins / passive pads (offsets caused dangling ERC)
+    parts.append(locallabel(n_sw, sw[0], sw[1], 0))
+    parts.append(locallabel(n_vout, vos[0], vos[1], 0))
     parts.append(locallabel(n_vout, lx, vout_y, 180))
     parts.append(locallabel(n_vout, cout_x, vout_y, 0))
     parts.append(locallabel(n_vout, filt_x, vout_y, 0))
     parts.append(locallabel(n_vout, r_x, vout_y, 0))
-    parts.append(locallabel(n_fb, fb[0] + 2.54, fb[1], 0))
+    parts.append(locallabel(n_fb, fb[0], fb[1], 0))
     parts.append(locallabel(n_fb, r_x, fb[1], 180))
-    parts.append(locallabel(n_ss, ss[0] - 2.54, ss[1], 180))
+    parts.append(locallabel(n_ss, ss[0], ss[1], 180))
     parts.append(locallabel(n_ss, css_x, ss[1], 0))
     parts.append(noconn(pg[0], pg[1]))
 
     w: list[str] = []
     j: list[str] = []
 
-    # VIN stub to label and caps (caps top pin at cin_y-3.81)
     w += [
         wire(vin[0] - 12.7, vin[1], vin[0], vin[1]),
         wire(vin[0], vin[1], cin_x, vin[1]),
+        wire(vin[0], vin[1], vin[0] - 7.62, vin[1]),
         wire(cin_x, vin[1], cin_x + 7.62, vin[1]),
         wire(cin_x, vin[1], cin_x, cin_y - 3.81),
         wire(cin_x + 7.62, vin[1], cin_x + 7.62, cin_y - 3.81),
     ]
     j += [junction(vin[0], vin[1]), junction(cin_x, vin[1]), junction(cin_x + 7.62, vin[1])]
-    # Cin bottoms to GND symbols
     w += [
         wire(cin_x, cin_y + 3.81, cin_x, cin_y + 3.81 + 5.08),
         wire(cin_x + 7.62, cin_y + 3.81, cin_x + 7.62, cin_y + 3.81 + 5.08),
     ]
 
-    # FSW to VIN: route LEFT around, far from EN column
-    # FSW is BELOW center; VIN is TOP. Go left from FSW, up past EN x, to VIN y, to VIN.
+    # FSW to VIN: left around EN column (do not cross EN/SS column)
     bypass = en[0] - 25.4
     w += [
         wire(fsw[0], fsw[1], bypass, fsw[1]),
@@ -464,7 +428,6 @@ def build_buck_block(
     ]
     j += [junction(bypass, vin[1])]
 
-    # EN: label -- EN -- Ren top; Ren bottom -- GND
     w += [
         wire(en[0] - 12.7, en[1], en[0], en[1]),
         wire(en[0], en[1], ren_x, en[1]),
@@ -472,49 +435,34 @@ def build_buck_block(
     ]
     j += [junction(en[0], en[1]), junction(ren_x, en[1])]
 
-    # SS: label already on pin and Css top; Css bottom GND
+    # SS pin -- Css top; Css bottom -- GND
     w += [
+        wire(ss[0], ss[1], css_x, ss[1]),
         wire(css_x, css_y + 3.81, css_x, css_y + 3.81 + 5.08),
-    ]
-
-    # DEF to GND (horizontal only, short)
-    w += [
         wire(deff[0], deff[1], deff[0] - 7.62, deff[1]),
-    ]
-
-    # Chip GND pin to GND symbol
-    w += [
         wire(gndp[0], gndp[1], gndp[0], gndp[1] + 5.08),
-    ]
-
-    # SW -- Lbuck -- VOUT (labels on SW pin and L bottom)
-    w += [
         wire(sw[0], sw[1], lx, sw[1]),
-    ]
-
-    # Cout top on VOUT, bottom GND
-    w += [
+        # VOS to VOUT node under buck L
+        wire(vos[0], vos[1], vos[0], vout_y),
+        wire(vos[0], vout_y, lx, vout_y),
         wire(cout_x, cout_y + 3.81, cout_x, cout_y + 3.81 + 5.08),
-    ]
-
-    # Rtop: top on VOUT (label), bottom wired to FB node label at r_x,fb[1]
-    w += [
+        # FB pin to divider mid
+        wire(fb[0], fb[1], r_x, fb[1]),
         wire(r_x, rtop_y + 3.81, r_x, fb[1]),
-    ]
-    # Rbot bottom to GND
-    w += [
         wire(r_x, rbot_y + 3.81, r_x, rbot_y + 3.81 + 5.08),
-    ]
-
-    # Lfilt: top on VOUT label, bottom = rail
-    w += [
         wire(filt_x, rail_y, rail_x, rail_y),
         wire(rail_x, rail_y, rail_x + 7.62, rail_y),
         wire(rail_x, rail_y, rail_x, rail_y - 5.08),
         wire(rail_x, rail_y - 5.08, rail_x - 5.08, rail_y - 5.08),
         wire(rail_x, cfilt_y + 3.81, rail_x, cfilt_y + 3.81 + 5.08),
     ]
-    j += [junction(rail_x, rail_y), junction(rail_x, rail_y - 5.08)]
+    j += [
+        junction(rail_x, rail_y),
+        junction(rail_x, rail_y - 5.08),
+        junction(lx, vout_y),
+        junction(r_x, fb[1]),
+        junction(css_x, ss[1]),
+    ]
 
     note = f"""\t(text "{uref} TPS62130 12V->5V (105k/20k); EN={en_net}; LC->{rail}"
 \t\t(exclude_from_sim no)
@@ -531,80 +479,117 @@ def build_buck_block(
     return "\n".join(parts + w + j + [note])
 
 
+def ensure_buspower_fb_split(bus: str) -> str:
+    """Idempotent FB8/FB9 series split from +12V_PA (kept from prior commit)."""
+    if "+12V_PA_UHF" in bus and 'global_label "+12V_PA"' in bus:
+        return bus
+
+    def drop_label(m: re.Match) -> str:
+        name = m.group(1)
+        x, y = float(m.group(2)), float(m.group(3))
+        if name.lower() == "12v" and 145 <= x <= 152 and 120 <= y <= 145:
+            return ""
+        return m.group(0)
+
+    bus = re.sub(
+        r'\t\(label "([^"]+)"\n\t\t\(at ([0-9.]+) ([0-9.]+) [0-9.]+\)\n\t\t\(effects\n\t\t\t\(font\n\t\t\t\t\(size 1\.27 1\.27\)\n\t\t\t\)\n\t\t\t\(justify [^\)]+\)\n\t\t\)\n\t\t\(uuid "[^"]+"\)\n\t\)\n?',
+        drop_label,
+        bus,
+    )
+    bus = bus.replace(
+        '(global_label "+12V_PA"\n\t\t(shape input)\n\t\t(at 147.32 143.51 270)',
+        '(global_label "+12V_PA_UHF"\n\t\t(shape output)\n\t\t(at 147.32 143.51 270)',
+        1,
+    )
+    bus = bus.replace(
+        '(global_label "+12V_PA_RET"\n\t\t(shape input)\n\t\t(at 149.86 143.51 270)',
+        '(global_label "+12V_PA_VHF"\n\t\t(shape output)\n\t\t(at 149.86 143.51 270)',
+        1,
+    )
+    if 'global_label "+12V_PA"\n\t\t(shape input)\n\t\t(at 147.32 124.46' not in bus:
+        extra = "\n".join(
+            [
+                globallabel("+12V_PA", 147.32, 124.46, 270, shape="input"),
+                globallabel("+12V_PA", 149.86, 124.46, 270, shape="input"),
+                wire(147.32, 124.46, 149.86, 124.46),
+                junction(147.32, 124.46),
+                junction(149.86, 124.46),
+            ]
+        )
+        bus = append_before_end(bus, extra)
+    return bus
+
+
 def main() -> None:
     bp = BP.read_text()
     tps_lib = extract_lib_symbol(bp, "Regulator_Switching:TPS62130")
+    l_lib = extract_lib_symbol(bp, "Device:L")
 
-    bus = BUS.read_text()
-    if "+12V_PA_UHF" not in bus:
-        BUS.write_text(fix_buspower(bus))
-        print("updated", BUS)
-    else:
-        print("skip buspower (already split)")
-
-    uhf = UHF.read_text()
-    if 'Reference" "U14"' in uhf:
-        raise SystemExit("UHF already has U14; restore sheet before re-running")
-    uhf = insert_lib_symbol(uhf, tps_lib)
+    # 1) Restore RF sheets (loads only) and rename PA rails
+    uhf = git_show("PCB/sdr-repeater/RF-power.kicad_sch")
+    vhf = git_show("PCB/sdr-repeater/RF-power-vhf.kicad_sch")
     uhf = rewire_pa_rail(uhf, 162.56, 73.66, "+5V_PA_UHF")
-    uhf = append_before_sheet_instances(
-        uhf,
-        build_buck_block(
-            uref="U14",
-            rail="+5V_PA_UHF",
-            vin_net="+12V_PA_UHF",
-            en_net="PA_EN",
-            ox=48.26,
-            oy=45.72,
-            pwr_base=100,
-            refs={
-                "Lbuck": "L17",
-                "Lfilt": "L18",
-                "Cin": "C62",
-                "Cinb": "C63",
-                "Cout": "C64",
-                "Css": "C65",
-                "Cfilt": "C66",
-                "Rtop": "R42",
-                "Rbot": "R43",
-                "Ren": "R44",
-            },
-        ),
-    )
-    UHF.write_text(uhf)
-    print("updated", UHF)
-
-    vhf = VHF.read_text()
-    if 'Reference" "U15"' in vhf:
-        raise SystemExit("VHF already has U15; restore sheet before re-running")
-    vhf = insert_lib_symbol(vhf, tps_lib)
     vhf = rewire_pa_rail(vhf, 162.56, 73.66, "+5V_PA_VHF")
-    vhf = append_before_sheet_instances(
-        vhf,
-        build_buck_block(
-            uref="U15",
-            rail="+5V_PA_VHF",
-            vin_net="+12V_PA_VHF",
-            en_net="PA_EN_VHF",
-            ox=48.26,
-            oy=45.72,
-            pwr_base=200,
-            refs={
-                "Lbuck": "L19",
-                "Lfilt": "L20",
-                "Cin": "C67",
-                "Cinb": "C68",
-                "Cout": "C69",
-                "Css": "C70",
-                "Cfilt": "C71",
-                "Rtop": "R46",
-                "Rbot": "R47",
-                "Ren": "R48",
-            },
-        ),
-    )
+    UHF.write_text(uhf)
     VHF.write_text(vhf)
-    print("updated", VHF)
+    print("restored+renamed", UHF)
+    print("restored+renamed", VHF)
+
+    # 2) buspower: keep FB split, add both bucks
+    bus = BUS.read_text()
+    bus = ensure_buspower_fb_split(bus)
+    if 'Reference" "U14"' in bus or 'Reference" "U15"' in bus:
+        raise SystemExit("buspower already has U14/U15; restore before re-running")
+
+    bus = insert_lib_symbol(bus, tps_lib, "Regulator_Switching:TPS62130")
+    bus = insert_lib_symbol(bus, l_lib, "Device:L")
+
+    # Place both bucks in free lower band of A4 buspower sheet
+    uhf_block = build_buck_block(
+        uref="U14",
+        rail="+5V_PA_UHF",
+        vin_net="+12V_PA_UHF",
+        en_net="PA_EN",
+        ox=55.88,
+        oy=175.26,
+        pwr_base=300,
+        refs={
+            "Lbuck": "L17",
+            "Lfilt": "L18",
+            "Cin": "C62",
+            "Cinb": "C63",
+            "Cout": "C64",
+            "Css": "C65",
+            "Cfilt": "C66",
+            "Rtop": "R42",
+            "Rbot": "R43",
+            "Ren": "R44",
+        },
+    )
+    vhf_block = build_buck_block(
+        uref="U15",
+        rail="+5V_PA_VHF",
+        vin_net="+12V_PA_VHF",
+        en_net="PA_EN_VHF",
+        ox=175.26,
+        oy=175.26,
+        pwr_base=400,
+        refs={
+            "Lbuck": "L19",
+            "Lfilt": "L20",
+            "Cin": "C67",
+            "Cinb": "C68",
+            "Cout": "C69",
+            "Css": "C70",
+            "Cfilt": "C71",
+            "Rtop": "R46",
+            "Rbot": "R47",
+            "Ren": "R48",
+        },
+    )
+    bus = append_before_end(bus, uhf_block + "\n" + vhf_block)
+    BUS.write_text(bus)
+    print("updated", BUS)
 
 
 if __name__ == "__main__":
