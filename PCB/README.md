@@ -1,6 +1,12 @@
 # SDR-repeater RF module (Design C)
 
-KiCad project: `PCB/sdr-repeater/`. Schematic Design C (dual GRF5604). Layout is not done yet.
+KiCad project: `PCB/sdr-repeater/`. Schematic Design C (dual GRF5604).
+
+**Status (incomplete):**
+
+- **Routing is not done.** The board has placement and partial copper (including GND planes), but routing of the module is unfinished; RF trunks and other nets still have opens. Not fabrication-ready.
+- **Thermal analysis is not done.** No completed, signed-off thermal study of the PAs, B.Cu heatsink plane, or TH1/TH2 sensors.
+- **RF analysis is not done.** No completed, signed-off openEMS (or equivalent) RF analysis of the current layout.
 
 Sources: schematics + netlist; [docs/rf-filter-emc-analysis.md](../docs/rf-filter-emc-analysis.md) (Rev3); [docs/pa-match-and-parts.md](../docs/pa-match-and-parts.md) (Design C + Corrections); [docs/schematic-change-log.md](../docs/schematic-change-log.md); [PCB/analysis/results/swr_thresholds_v3.h](analysis/results/swr_thresholds_v3.h); datasheets under `docs/`.
 

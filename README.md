@@ -2,9 +2,11 @@
 
 Note: Please read the GitHub issues for this repo.
 
-**Revision:** 1.9.4  
+**Revision:** 1.9.5  
 **Date:** December 2026  
 **Architecture:** Open Silicon · Linux · Modular Eurocard  
+
+> **Revision 1.9.5 changes:** Documented RF-module status: **PCB routing is not finished**, and **thermal analysis** and **openEMS RF analysis** are **not done** (see note below and [PCB/README.md](PCB/README.md)).  
 
 > **Revision 1.9.4 changes:** README aligned with [repeater-control](https://github.com/Supermagnum/repeater-control) `main`: TX firmware max **3.5 W**, §8.2 adds `plugins/battery` and OOT list, §9 documents shipped Unix-socket control vs planned OTA auth, power section notes Mean Well **DRS**-240-24 Modbus telemetry. Module `PCB/README.md` net names synced (`ATT_*`, `PA_EN_VHF`).  
 
@@ -74,7 +76,13 @@ These pad values keep the detector diode below its 4 V reverse rating at full po
 | Repeater, 10 W | 27 Ω | 22 Ω | 1.60 V | ~1.4 V | ~3.0 V | 0805 |
 | Repeater, 20 W | 36 Ω | 15 Ω | 1.56 V | ~1.4 V | ~3.0 V | 1206 |
 
-**Note — PCB layout:** The **3U 4 HP backplane** is **fully routed** (KiCad `PCB/sdr-repeater/backplane-3U/`; 3D views in [Section 4](#4-backplane-architecture)). The **RF module** board is **not** fully routed — placement and copper exist in `PCB/sdr-repeater/`, but do not treat that PCB as fabrication-ready.
+**Note — PCB layout and analysis (RF module):** The **3U 4 HP backplane** is **fully routed** (KiCad `PCB/sdr-repeater/backplane-3U/`; 3D views in [Section 4](#4-backplane-architecture)). The **RF module** in `PCB/sdr-repeater/` is **not** finished:
+
+- **Routing is not done.** Placement and partial copper exist; many nets (including RF trunks) remain open. Do not treat the module PCB as fabrication-ready.
+- **Thermal analysis is not done.** No signed-off thermal result for the GRF5604 PAs, B.Cu heatsink, or TH1/TH2 NTCs.
+- **RF analysis (openEMS) is not done.** No signed-off S-parameter / isolation / leakage campaign for the current board.
+
+Details and working notes: [PCB/README.md](PCB/README.md).
 
 **Note — attenuator latch pins (per module):** PE4312 latch-enable pins are **slot-specific**. Module 1 uses `RF_ATT_LE1` / `RF_ATT_LE2` on DIN **B32** / **B31**; modules 2–4 use different B-row pins (`RF_ATT_LE3`…`RF_ATT_LE8`). To build another slot, **copy the relevant module schematics** (`PCB/sdr-repeater/` → `PCB/module-2/` …) and **rewire the LE nets to that slot’s pins** — see [docs/method-of-operation.md](docs/method-of-operation.md) §3–§4. Shared `RF_ATT_DATA` / `RF_ATT_CLK` stay the same; only the latch enables change.
 
