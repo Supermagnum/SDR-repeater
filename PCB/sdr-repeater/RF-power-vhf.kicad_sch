@@ -10706,7 +10706,7 @@
 
 	(symbol
 		(lib_id "Device:L")
-		(at 118.11 113.03 90)
+		(at 114.94 113.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10810,7 +10810,7 @@
 
 	(symbol
 		(lib_id "Device:C")
-		(at 121.92 116.84 0)
+		(at 116.84 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10977,20 +10977,10 @@
 		(uuid "66e82b09-0928-43f3-afba-136e24c27d0d")
 	)
 
-	(wire
-		(pts
-			(xy 121.92 113.03) (xy 124.46 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39dc8d67-0164-44e0-9414-1f1a97240455")
-	)
 
 	(symbol
 		(lib_id "Device:R")
-		(at 130.81 110.49 90)
+		(at 120.65 110.49 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11094,7 +11084,7 @@
 
 	(symbol
 		(lib_id "Device:L")
-		(at 130.81 115.57 90)
+		(at 120.65 115.57 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11196,16 +11186,6 @@
 		)
 	)
 
-	(wire
-		(pts
-			(xy 124.46 113.03) (xy 127.0 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1251a2a-ccb6-400e-a8b0-9296af33b651")
-	)
 
 	(junction
 		(at 127.0 113.03)
@@ -11214,49 +11194,9 @@
 		(uuid "a3fbd513-45ad-4368-87bd-ec532c3a11c3")
 	)
 
-	(wire
-		(pts
-			(xy 127.0 113.03) (xy 127.0 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bafad37a-376c-494c-879c-f241dc809c0c")
-	)
 
-	(wire
-		(pts
-			(xy 127.0 113.03) (xy 127.0 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81ac0172-9ef0-4ad4-96b2-849997144a07")
-	)
 
-	(wire
-		(pts
-			(xy 134.62 110.49) (xy 134.62 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e944e82c-2b90-4548-a608-3bb51b3814ed")
-	)
 
-	(wire
-		(pts
-			(xy 134.62 115.57) (xy 134.62 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3e1b6705-c46d-4d65-88fc-009e8986643a")
-	)
 
 	(junction
 		(at 134.62 113.03)
@@ -11265,20 +11205,10 @@
 		(uuid "0e8d44be-1855-4453-801e-223bec2406d9")
 	)
 
-	(wire
-		(pts
-			(xy 134.62 113.03) (xy 140.97 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ea71f0c-5ccf-4829-aaed-29381865a8fb")
-	)
 
 	(symbol
 		(lib_id "Device:R")
-		(at 134.62 116.84 0)
+		(at 124.46 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11382,7 +11312,7 @@
 
 	(symbol
 		(lib_id "Device:L")
-		(at 134.62 124.46 0)
+		(at 124.46 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11486,7 +11416,7 @@
 
 	(symbol
 		(lib_id "Device:L")
-		(at 134.62 132.08 0)
+		(at 124.46 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11590,7 +11520,7 @@
 
 	(symbol
 		(lib_id "power:GND")
-		(at 134.62 135.89 0)
+		(at 124.46 135.89 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11749,7 +11679,7 @@
 
 	(symbol
 		(lib_id "power:GND")
-		(at 121.92 123.19 0)
+		(at 116.84 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11854,5 +11784,93 @@
 			(type default)
 		)
 		(uuid "7f710771-00e3-4ecb-856c-1581e526acfe")
+	)
+	(junction
+		(at 113.03 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "63adc64a-16e1-465a-9b1c-346545207e06")
+	)
+	(junction
+		(at 116.84 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f9cce34a-439d-44a8-acbc-f3b763082388")
+	)
+	(junction
+		(at 124.46 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "72b0aa85-114c-4501-b1e7-0e12f09da766")
+	)
+	(wire
+		(pts
+			(xy 113.03 113.03) (xy 111.13 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1948e9a-ad4d-4cef-8c01-2b0ad1a93b53")
+	)
+	(wire
+		(pts
+			(xy 118.75 113.03) (xy 116.84 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9cf535d-3e3d-417e-b761-38ceae61afa0")
+	)
+	(wire
+		(pts
+			(xy 116.84 113.03) (xy 116.84 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee364294-bb26-4740-bff7-30a0c2afc940")
+	)
+	(wire
+		(pts
+			(xy 116.84 113.03) (xy 116.84 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91de6392-8b75-4223-83bc-8ac85e984d4d")
+	)
+	(wire
+		(pts
+			(xy 124.46 110.49) (xy 124.46 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dbe1ac4-243f-46cf-aef3-8e02210276a7")
+	)
+	(wire
+		(pts
+			(xy 124.46 115.57) (xy 124.46 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2300979-78ca-414e-b4b2-86cc598b020a")
+	)
+	(wire
+		(pts
+			(xy 116.84 120.65) (xy 116.84 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cae0a48-54c3-4698-915c-1bab8c12c06c")
 	)
 )
