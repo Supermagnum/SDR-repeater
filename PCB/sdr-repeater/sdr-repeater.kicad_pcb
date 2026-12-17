@@ -10749,7 +10749,7 @@
 				)
 			)
 		)
-		(property "Value" "39n"
+		(property "Value" "56n"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "86562949-d766-416e-bde9-ca95d38c854c")
@@ -10771,7 +10771,7 @@
 				)
 			)
 		)
-		(property "Description" "FIXED IND 39nH 0402 LQG15HS (GRF5604 146-166 input)"
+		(property "Description" "FIXED IND 56nH 0402 LQG15HS (U2 VHF 130-175 input Lsh)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10795,7 +10795,7 @@
 				)
 			)
 		)
-		(property "MP" "LQG15HH10NJ02D"
+		(property "MP" "LQG15HS56NJ02D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10821,7 +10821,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQG15HH10NJ02D"
+		(property "MPN" "LQG15HS56NJ02D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10910,7 +10910,7 @@
 			(size 0.59 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C15-Pad1)")
+			(net "Net-(C15-Pad2)")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "bebbff8f-32d8-4344-87f6-58927b3bfd3c")
@@ -10920,7 +10920,7 @@
 			(size 0.59 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C17-Pad1)")
+			(net "GND")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "74b45d82-60b3-4e12-b866-98702f85dca3")
@@ -14381,7 +14381,7 @@
 				)
 			)
 		)
-		(property "Value" "12p"
+		(property "Value" "11p"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "8ec26ec1-686e-465a-8492-5e7e9f4b8fa8")
@@ -14403,7 +14403,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 12pF 50V C0G/NP0 0402 GJM (GRF5604 146-166 input)"
+		(property "Description" "CAP CER 11pF 50V C0G/NP0 0402 GJM (U2 VHF 130-175 input Cser)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14427,7 +14427,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H100FB01D"
+		(property "MP" "GJM1555C1H110FB01D"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14453,7 +14453,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
+		(property "MPN" "GJM1555C1H110FB01D"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14562,7 +14562,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C15-Pad1)")
+			(net "PA_VHF_IN")
 			(pintype "passive")
 			(uuid "77bca438-dcd3-4fef-89bb-d535bb50256f")
 		)
@@ -14571,7 +14571,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "GND")
+			(net "Net-(C15-Pad2)")
 			(pintype "passive")
 			(uuid "f7917659-6edb-45b3-8e8a-c78c1797cb4d")
 		)
@@ -19213,7 +19213,7 @@
 				)
 			)
 		)
-		(property "Value" "47p"
+		(property "Value" "130p"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "e2813656-2e4e-4545-bd62-b67351f3bc1d")
@@ -19235,7 +19235,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 47pF 50V C0G/NP0 0402 GJM (GRF5604 146-166 input)"
+		(property "Description" "CAP CER 130pF 50V C0G/NP0 0402 GRM (U2 VHF 130-175 input Cser)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19259,7 +19259,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H330FB01D"
+		(property "MP" "GRM1555C1H131GA01D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19285,7 +19285,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
+		(property "MPN" "GRM1555C1H131GA01D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19394,7 +19394,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(C17-Pad1)")
+			(net "Net-(C15-Pad2)")
 			(pintype "passive")
 			(uuid "a19c59ec-e469-46e8-9333-a944a7b45d68")
 		)
@@ -54897,212 +54897,7 @@
 	)
 	(embedded_fonts no)
 
-	(footprint "Inductor_SMD:L_0402_1005Metric"
-		(layer "F.Cu")
-		(uuid "4182c374-f28d-4022-82c8-854f16911813")
-		(at 129.0 103.68)
-		(descr "Inductor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: http://www.tortai-tech.com/upload/download/2011102023233369053.pdf)")
-		(tags "inductor")
-		(property "Reference" "L23"
-			(at 0 -1.17 0)
-			(layer "F.SilkS")
-			(uuid "4aeaa3e5-bd45-4482-b937-7c1d2339db97")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "150n"
-			(at 0 1.17 0)
-			(layer "F.Fab")
-			(uuid "3cad2efc-a7c0-412a-b2f4-56dea99b96dd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9e87bfa5-c27c-42e8-896e-67aacf0cd8eb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "FIXED IND 150nH 0402 LQG15HS (GRF5604 146-166 input)"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "09c40746-dc7e-476d-ac27-f4b65cb19844")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C668375"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9a48966a-8b3d-4563-b7ec-3f1855550a99")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MP" "LQG15HH10NJ02D"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f03e34bc-0fb0-4b70-8d34-71f9fb34f96c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PN" "81-LQG15HH10NJ02D"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "251ca723-eb08-411f-9ef5-4122de73bc83")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "MPN" "LQG15HH10NJ02D"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "16884b8e-816e-4c3e-81e0-66b37983cfe0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Mouser" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5b789e3b-42ae-40dd-a5ed-d1e2196c8e3e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Mouser Part Number" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fc6216c1-2e83-4ded-9797-a022a34078f9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
-		(path "/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d/fb6fe5df-1c8f-4bf3-8f3f-a05ad4f0d8f1")
-		(sheetname "/RF power amp VHF/")
-		(sheetfile "RF-power-vhf.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "2")
-			)
-		)
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -0.93 -0.47)
-			(end 0.93 0.47)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d7d013bd-7287-4fef-bfd8-966c09788298")
-		)
-		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "0669e7b5-9065-4dd5-9d06-efa592b14575")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "3dbe749c-85e6-4c26-8433-6ce07250d4d5")
-			(effects
-				(font
-					(size 0.25 0.25)
-					(thickness 0.04)
-				)
-			)
-		)
-		(pad "1" smd roundrect
-			(at -0.485 0)
-			(size 0.59 0.64)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "PA_VHF_IN")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "30e81e5d-c536-4fb3-9ce3-0d3379d7fcc2")
-		)
-		(pad "2" smd roundrect
-			(at 0.485 0)
-			(size 0.59 0.64)
-			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.25)
-			(net "Net-(C15-Pad1)")
-			(pinfunction "2_2")
-			(pintype "passive")
-			(uuid "d8342054-1611-4014-9600-45237533b130")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0402_1005Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
+	
 	(footprint "Inductor_SMD:L_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "e5683d62-b769-496f-b549-10608602975b")
