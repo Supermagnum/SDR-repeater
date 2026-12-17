@@ -1,0 +1,82 @@
+{
+  "stability_mu": {
+    "before_no_pin_bypass": {
+      "mu_min": -0.20098499420960708,
+      "mu_min_MHz": 86.0,
+      "mu_86MHz": -0.20098499420960708,
+      "mu_145MHz": 1.0168640755255673,
+      "mu_435MHz": 1.0532420965482026
+    },
+    "after_pin_bypass_plus_RC": {
+      "mu_min": 0.8829898354822856,
+      "mu_min_MHz": 1146.0,
+      "mu_86MHz": 1.1547124006592548,
+      "mu_145MHz": 1.1544674557277477,
+      "mu_435MHz": 1.1497408323357918
+    },
+    "note": "mu_min=-0.201@86MHz is Zpin=jwL (caps on supply side of choke only)."
+  },
+  "cascade_UHF_435MHz": {
+    "band": "UHF",
+    "f_MHz": 435,
+    "PA_GT_dB_VCC1_correct": 18.749191646960085,
+    "PA_plus_match_GT_dB": 19.633979766630276,
+    "match_effective_IL_dB": -0.8847881196701906,
+    "Lfeed_50ohm_thru_S21_dB": -0.6376711909710636,
+    "Lfeed_note": "shunt choke; |S21|<=0 expected; any +dB is numerical/roundoff only",
+    "match_body_50ohm_thru_IL_dB": 10.629637006287263,
+    "match_body_50ohm_thru_note": "NOT PA load-line IL; body is not a 50 ohm network",
+    "false_attribution_bare3port_S21_roll_off_dB": 3.9030478583202033,
+    "false_attribution_note": "Bare P1->P3 S21 with VCC1=50 ohm falls ~4 dB from LF to 435 MHz; that is PA gain shape, not match_body loss."
+  },
+  "cascade_VHF_145MHz": {
+    "band": "VHF",
+    "f_MHz": 145,
+    "PA_GT_dB_VCC1_correct": 12.320747168264335,
+    "PA_plus_match_GT_dB": 17.850054298660826,
+    "match_effective_IL_dB": -5.529307130396491,
+    "Lfeed_50ohm_thru_S21_dB": -3.844260683650261,
+    "Lfeed_note": "shunt choke; |S21|<=0 expected; any +dB is numerical/roundoff only",
+    "match_body_50ohm_thru_IL_dB": 4.268847762999419,
+    "match_body_50ohm_thru_note": "NOT PA load-line IL; body is not a 50 ohm network",
+    "false_attribution_bare3port_S21_roll_off_dB": 0.05386757693107569,
+    "false_attribution_note": "Bare P1->P3 S21 with VCC1=50 ohm falls ~4 dB from LF to 435 MHz; that is PA gain shape, not match_body loss."
+  },
+  "switch_states": {
+    "UHF_TX": {
+      "path": "RFIC -> input LPF -> U5 T/R -> U11 PE42820 -> U1 -> match -> U12 -> U4 -> FL1 -> U13 -> U3 -> J1",
+      "IL_dB_budget": {
+        "input_LPF": 2.0,
+        "U5_TR": 0.2,
+        "PE42820_U11": 0.5,
+        "U6_U7_note": 0.6,
+        "FL1_LFCN": 1.1,
+        "U13": 0.5,
+        "PE42820_U12_U4": 0.5
+      }
+    },
+    "VHF_TX": {
+      "path": "RFIC -> input LPF -> U5 T/R -> U11 -> U2 -> VHF match+filter -> U12 -> U4 -> U3 -> J1",
+      "IL_dB_budget": {
+        "input_LPF": 2.0,
+        "U5_TR": 0.2,
+        "PE42820_U11": 0.5,
+        "VHF_elliptic_filter": 1.5,
+        "PE42820_U12_U4": 0.5,
+        "U13_coupler_path": 0.5
+      }
+    },
+    "UHF_RX": {
+      "path": "J1 -> U3 -> U4 -> FL1/UHF -> U5 RX -> RFIC",
+      "note": "PA off; stability N/A at PA ports"
+    },
+    "VHF_RX": {
+      "path": "J1 -> U3 -> U4 -> VHF filter -> U5 RX -> RFIC",
+      "note": "PA off; stability N/A at PA ports"
+    }
+  },
+  "schematic_fix": {
+    "U1_VCC1": "L2 + pin-side C72 100n || C73 1n + R45 10 ohm + C74 1u RC damper",
+    "U2_VCC1": "L22 + pin-side C75 100n || C76 1n + R49 10 ohm + C77 1u RC damper"
+  }
+}

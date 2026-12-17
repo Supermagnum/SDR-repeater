@@ -3,8 +3,8 @@ Quantity,Reference Designator,Value,Manufacturer Part Number,Digi-Key Part Numbe
 1,C3,33p,GJM1555C1H330FB01D,490-16377-1-ND,Murata Electronics,Capacitor_SMD:C_0402_1005Metric,CAP CER 33pF 50V C0G 0402,GJM1555C1H330FB01D,RF-power,,
 1,C15,11p,GJM1555C1H110FB01D,490-GJM1555C1H110FB01DCT-ND,Murata Electronics,Capacitor_SMD:C_0402_1005Metric,CAP CER 11pF 50V C0G 0402,GJM1555C1H110FB01D,RF-power-vhf,,
 1,C17,130p,GRM1555C1H131GA01D,490-6199-1-ND,Murata Electronics,Capacitor_SMD:C_0402_1005Metric,CAP CER 130pF 50V C0G 0402,GRM1555C1H131GA01D,RF-power-vhf,,
-6,"C2, C4, C8, C16, C18, C22",1n,CC0402JRNPO9BN102,311-1451-1-ND,YAGEO,Capacitor_SMD:C_0402_1005Metric,CAP CER 1000pF 50V C0G 0402,CC0402JRNPO9BN102,"RF-power,RF-power-vhf",,
-9,"C5, C19, C47, C48, C49, C50, C51, C52, C53",100n,CL05B104KO5NNNC,1276-1001-1-ND,Samsung Electro-Mechanics,Capacitor_SMD:C_0402_1005Metric,CAP CER 0.1uF 16V X7R 0402,CL05B104KO5NNNC,"RF-power,RF-power-vhf,buspower",,MPN assigned for Digi-Key (value-only on schematic)
+8,"C2, C4, C8, C16, C18, C22, C73, C76",1n,CC0402JRNPO9BN102,311-1451-1-ND,YAGEO,Capacitor_SMD:C_0402_1005Metric,CAP CER 1000pF 50V C0G 0402,CC0402JRNPO9BN102,"RF-power,RF-power-vhf",,
+11,"C5, C19, C47, C48, C49, C50, C51, C52, C53, C72, C75",100n,CL05B104KO5NNNC,1276-1001-1-ND,Samsung Electro-Mechanics,Capacitor_SMD:C_0402_1005Metric,CAP CER 0.1uF 16V X7R 0402,CL05B104KO5NNNC,"RF-power,RF-power-vhf,buspower",,MPN assigned for Digi-Key (value-only on schematic)
 1,C6,33p,100A330JW150XT,478-100A330JW150XTCT-ND,KYOCERA AVX,SDR-lib:C_0505_1414Metric,CAP RF porcelain 33pF 0505,100A330JW150XT,RF-power,,
 1,C7,2.0p,GJM1555C1H2R0BB01D,490-8091-1-ND,Murata Electronics,Capacitor_SMD:C_0402_1005Metric,CAP CER 2.0pF 50V C0G 0402,GJM1555C1H2R0BB01D,RF-power,,
 1,C9,10u,CL05A106MQ5NUNC,1276-CL05A106MQ5NUNCCT-ND,Samsung Electro-Mechanics,Capacitor_SMD:C_0402_1005Metric,CAP CER 10uF 6.3V X5R 0402,CL05A106MQ5NUNC,RF-power,,
@@ -85,3 +85,5 @@ Quantity,Reference Designator,Value,Manufacturer Part Number,Digi-Key Part Numbe
 1,U12,Heimdall X1,Heimdall X1,,Project RFIC,SDR:MLPQW-32_SEM,Heimdall X1 RFIC (not in production; https://github.com/Supermagnum/heimdall),Heimdall X1,rfic,,Not in production / not orderable — footprint SDR:MLPQW-32_SEM (MLPQW-32_SEM). See docs/bom.md
 1,U13,24LC024-I/SN,24LC024-I/SN,24LC024-I/SN-ND,Microchip Technology,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,"2-Kbit (256 x 8-bit) I2C Serial EEPROM, chip address inputs (A0, A1, A2), write-protect pin (WP), 4.5..5.5V supply, SOIC-8",24LC024-I/SN,buspower,,
 1,Y1,32MHz,ECS-TXO-20CSMV4-320-AY-TR,,ECS Inc.,Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm,TCXO 32.000 MHz,ECS-TXO-20CSMV4-320-AY-TR,rfic,,confirm Digi-Key PN
+2,"C74, C77",1u,CL05A105KA5NQNC,1276-CL05A105KA5NQNC,Samsung Electro-Mechanics,Capacitor_SMD:C_0402_1005Metric,CAP CER 1uF 25V X5R 0402 (VCC1 RC damper),CL05A105KA5NQNC,"RF-power,RF-power-vhf",,VCC1 LF stability RC damper
+2,"R45, R49",10,RC0402FR-0710RL,311-10.0LRCT-ND,Yageo,Resistor_SMD:R_0402_1005Metric,RES 10 OHM 1% 1/16W 0402 (VCC1 RC damper),RC0402FR-0710RL,"RF-power,RF-power-vhf",,VCC1 LF stability RC damper
