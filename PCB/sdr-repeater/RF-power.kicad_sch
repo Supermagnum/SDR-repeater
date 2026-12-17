@@ -6044,7 +6044,7 @@
 				)
 			)
 		)
-		(property "Value" "33p"
+		(property "Value" "10p"
 			(at 107.95 108.966 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6076,7 +6076,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "CAP CER 10pF 50V C0G/NP0 0402 GJM (EVB MX)"
 			(at 107.95 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6087,7 +6087,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C464434"
+		(property "LCSC" ""
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6109,7 +6109,7 @@
 				)
 			)
 		)
-		(property "PN" "81-GJM1555C1H330FB1D"
+		(property "PN" "81-GJM1555C1H100FB1D"
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6120,7 +6120,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
+		(property "MPN" "GJM1555C1H100FB01D"
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)

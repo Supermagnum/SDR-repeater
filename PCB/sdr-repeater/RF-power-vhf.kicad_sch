@@ -2236,7 +2236,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "VHF input match, look in the readme"
+	(text "VHF input 146-166: L23 150nH / C15 12pF / L5 39nH / C17 47pF (Guerrilla Rev1)"
 		(exclude_from_sim no)
 		(at 100.838 135.128 0)
 		(effects
@@ -2246,6 +2246,48 @@
 			(justify left bottom)
 		)
 		(uuid "21d1a3de-1efc-40f4-a88c-1cbbb4ce8ac3")
+	)
+	(wire
+		(pts
+			(xy 97.79 113.03) (xy 101.6 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7d9b5d4-f28f-4238-a39d-317c7efa2ae1")
+	)
+	(wire
+		(pts
+			(xy 109.22 113.03) (xy 109.22 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9579681d-19d1-462c-b2ac-314c648b0f86")
+	)
+	(wire
+		(pts
+			(xy 109.22 121.92) (xy 109.22 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1517554c-78fc-4737-848e-33f5954691d8")
+	)
+	(junction
+		(at 116.84 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "364cbdc2-f0a5-44b8-bd40-1207622ac4ac")
+	)
+	(junction
+		(at 124.46 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "778b24fb-3e23-4590-946a-6d9fce939cff")
 	)
 	(junction
 		(at 147.32 82.55)
@@ -2314,7 +2356,7 @@
 		(uuid "7fb3c8cd-308b-49cc-a068-abffd4f935b5")
 	)
 	(junction
-		(at 113.03 113.03)
+		(at 109.22 113.03)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8137c3db-6e9e-4e5d-b0be-a3fbdd5e7f0f")
@@ -2529,16 +2571,6 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 121.92) (xy 113.03 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20d5b342-3b9c-4696-aabd-00febc71fb39")
-	)
-	(wire
-		(pts
 			(xy 130.81 80.01) (xy 130.81 81.28)
 		)
 		(stroke
@@ -2629,16 +2661,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 113.03) (xy 104.14 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33a241fe-a162-4ee5-9f6e-ebb8e4695f1c")
-	)
-	(wire
-		(pts
 			(xy 109.22 88.9) (xy 109.22 90.17)
 		)
 		(stroke
@@ -2709,16 +2731,6 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 113.03) (xy 113.03 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c0c2a81-0fe9-455e-bbe7-64e5707a9042")
-	)
-	(wire
-		(pts
 			(xy 73.66 109.22) (xy 73.66 110.49)
 		)
 		(stroke
@@ -2756,16 +2768,6 @@
 			(type default)
 		)
 		(uuid "50aa6837-0a8f-4c88-88fc-2f4beb28adbe")
-	)
-	(wire
-		(pts
-			(xy 114.3 113.03) (xy 113.03 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50d5000a-2cc9-40f2-8e94-a908a5fc7611")
 	)
 	(wire
 		(pts
@@ -2926,16 +2928,6 @@
 			(type default)
 		)
 		(uuid "706edb87-8455-4269-bc3f-9b7a773cbb09")
-	)
-	(wire
-		(pts
-			(xy 111.76 113.03) (xy 113.03 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71ea1de4-51a1-4d61-89ed-013374f65182")
 	)
 	(wire
 		(pts
@@ -3299,16 +3291,6 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 113.03) (xy 124.46 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1f2ee98-5c35-45cc-8618-dd38c1e4adae")
-	)
-	(wire
-		(pts
 			(xy 162.56 73.66) (xy 162.56 82.55)
 		)
 		(stroke
@@ -3409,7 +3391,7 @@
 	)
 	(global_label "PA_VHF_IN"
 		(shape input)
-		(at 100.33 113.03 180)
+		(at 97.79 113.03 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3482,7 +3464,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 100.33 113.03 0)
+		(at 97.79 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3491,7 +3473,7 @@
 		)
 		(uuid "040acab0-72b7-4a9a-adb3-4b3036c3156f")
 		(property "Netclass" "RF_50"
-			(at 98.298 109.22 0)
+			(at 95.758 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3502,7 +3484,7 @@
 			)
 		)
 		(property "Component Class" ""
-			(at 100.33 113.03 0)
+			(at 97.79 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3584,7 +3566,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 113.03 113.03 0)
+		(at 109.22 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3593,7 +3575,7 @@
 		)
 		(uuid "3bf83f18-a8db-4781-b6b0-ac6537e76761")
 		(property "Netclass" "RF_50"
-			(at 110.744 109.22 0)
+			(at 106.934 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3618,7 +3600,7 @@
 	(netclass_flag ""
 		(length 2.54)
 		(shape dot)
-		(at 123.19 113.03 0)
+		(at 124.46 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3627,7 +3609,7 @@
 		)
 		(uuid "7c32c40b-b75c-4f03-93cb-20c0b76ce05b")
 		(property "Netclass" "RF_50"
-			(at 120.904 109.22 0)
+			(at 122.174 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3651,7 +3633,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 113.03 123.19 0)
+		(at 109.22 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3662,7 +3644,7 @@
 		(fields_autoplaced yes)
 		(uuid "119aaa0a-844f-42e5-9d42-4dc90086a373")
 		(property "Reference" "#PWR016"
-			(at 113.03 129.54 0)
+			(at 109.22 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3673,7 +3655,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 113.03 128.27 0)
+			(at 109.22 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3683,7 +3665,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 113.03 123.19 0)
+			(at 109.22 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3694,7 +3676,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 113.03 123.19 0)
+			(at 109.22 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3705,7 +3687,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 113.03 123.19 0)
+			(at 109.22 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6355,7 +6337,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 118.11 113.03 90)
+		(at 120.65 113.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6365,7 +6347,7 @@
 		(dnp no)
 		(uuid "91ffe249-7254-4c79-b20f-ed85e25ac5c5")
 		(property "Reference" "C17"
-			(at 118.11 106.68 90)
+			(at 120.65 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6374,8 +6356,8 @@
 				)
 			)
 		)
-		(property "Value" "33p"
-			(at 118.11 108.966 90)
+		(property "Value" "47p"
+			(at 120.65 108.966 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6385,7 +6367,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 121.92 112.0648 0)
+			(at 124.46 112.0648 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6396,7 +6378,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 113.03 0)
+			(at 120.65 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6406,8 +6388,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 118.11 113.03 0)
+		(property "Description" "CAP CER 47pF 50V C0G/NP0 0402 GJM (GRF5604 146-166 input)"
+			(at 120.65 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6417,8 +6399,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C464434"
-			(at 118.11 113.03 90)
+		(property "LCSC" ""
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6428,8 +6410,8 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H330FB01D"
-			(at 118.11 113.03 90)
+		(property "MP" "GJM1555C1H470FB01D"
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6439,8 +6421,8 @@
 				)
 			)
 		)
-		(property "PN" "81-GJM1555C1H330FB1D"
-			(at 118.11 113.03 90)
+		(property "PN" "81-GJM1555C1H470FB1D"
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6450,8 +6432,8 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
-			(at 118.11 113.03 90)
+		(property "MPN" "GJM1555C1H470FB01D"
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6462,7 +6444,7 @@
 			)
 		)
 		(property "Mouser" ""
-			(at 118.11 113.03 90)
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6473,7 +6455,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 118.11 113.03 90)
+			(at 120.65 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8252,8 +8234,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:L")
-		(at 113.03 118.11 0)
+		(lib_id "Device:C")
+		(at 109.22 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8263,8 +8245,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e16b5a3d-56ce-4059-abcb-8639c622426b")
-		(property "Reference" "L5"
-			(at 114.3 116.8399 0)
+		(property "Reference" "C15"
+			(at 110.49 116.8399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8274,8 +8256,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10n"
-			(at 114.3 119.3799 0)
+		(property "Value" "12p"
+			(at 110.49 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8285,8 +8267,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
-			(at 113.03 118.11 0)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8296,8 +8278,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/inductor/JELF243B-9101_PDF_INDUCTOR"
-			(at 113.03 118.11 0)
+		(property "Datasheet" ""
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8307,8 +8289,8 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
-			(at 113.03 118.11 0)
+		(property "Description" "CAP CER 12pF 50V C0G/NP0 0402 GJM (GRF5604 146-166 input)"
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8318,8 +8300,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C668375"
-			(at 113.03 118.11 0)
+		(property "LCSC" ""
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8329,8 +8311,8 @@
 				)
 			)
 		)
-		(property "MP" "LQG15HH10NJ02D"
-			(at 113.03 118.11 0)
+		(property "MP" "GJM1555C1H120FB01D"
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8340,8 +8322,8 @@
 				)
 			)
 		)
-		(property "PN" "81-LQG15HH10NJ02D"
-			(at 113.03 118.11 0)
+		(property "PN" "81-GJM1555C1H120FB1D"
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8351,8 +8333,8 @@
 				)
 			)
 		)
-		(property "MPN" "LQG15HH10NJ02D"
-			(at 113.03 118.11 0)
+		(property "MPN" "GJM1555C1H120FB01D"
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8363,7 +8345,7 @@
 			)
 		)
 		(property "Mouser" ""
-			(at 113.03 118.11 0)
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8374,73 +8356,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata Electronics"
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" "±5%"
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DCR" "0.26R max"
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Irated" "500mA (25C rise)"
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "SRF" "3.4GHz min"
-			(at 113.03 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Q" "8@100MHz min"
-			(at 113.03 118.11 0)
+			(at 109.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8459,7 +8375,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
-					(reference "L5")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -9517,8 +9433,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 107.95 113.03 90)
+		(lib_id "Device:L")
+		(at 105.41 113.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9527,8 +9443,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fb6fe5df-1c8f-4bf3-8f3f-a05ad4f0d8f1")
-		(property "Reference" "C15"
-			(at 107.95 106.68 90)
+		(property "Reference" "L23"
+			(at 105.41 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9537,8 +9453,8 @@
 				)
 			)
 		)
-		(property "Value" "33p"
-			(at 107.95 108.966 90)
+		(property "Value" "150n"
+			(at 105.41 108.966 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9547,7 +9463,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
 			(at 111.76 112.0648 0)
 			(hide yes)
 			(show_name no)
@@ -9559,7 +9475,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 107.95 113.03 0)
+			(at 105.41 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9569,8 +9485,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 107.95 113.03 0)
+		(property "Description" "FIXED IND 150nH 0402 LQG15HS (GRF5604 146-166 input)"
+			(at 105.41 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9580,8 +9496,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C464434"
-			(at 107.95 113.03 90)
+		(property "LCSC" ""
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9591,8 +9507,8 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H100FB01D"
-			(at 107.95 113.03 90)
+		(property "MP" "LQG15HS151J02D"
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9602,8 +9518,8 @@
 				)
 			)
 		)
-		(property "PN" "81-GJM1555C1H330FB1D"
-			(at 107.95 113.03 90)
+		(property "PN" "81-LQG15HS151J02D"
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9613,8 +9529,8 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H330FB01D"
-			(at 107.95 113.03 90)
+		(property "MPN" "LQG15HS151J02D"
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9625,7 +9541,7 @@
 			)
 		)
 		(property "Mouser" ""
-			(at 107.95 113.03 90)
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9636,7 +9552,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 107.95 113.03 90)
+			(at 105.41 113.03 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9655,7 +9571,7 @@
 		(instances
 			(project "sdr-repeater"
 				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
-					(reference "C15")
+					(reference "L23")
 					(unit 1)
 				)
 			)
@@ -9884,4 +9800,163 @@
 		(uuid "2508a608-08ea-40bc-bc29-66cba4557384")
 	)
 
+
+	(symbol
+		(lib_id "Device:L")
+		(at 113.03 113.03 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa6dc36d-296c-481d-b800-d89dc27727c4")
+		(property "Reference" "L5"
+			(at 113.03 106.68 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "39n"
+			(at 113.03 108.966 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "FIXED IND 39nH 0402 LQG15HS (GRF5604 146-166 input)"
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" ""
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MP" "LQG15HS39NJ02D"
+			(at 113.03 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "LQG15HS39NJ02D"
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "PN" "81-LQG15HS39NJ02D"
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" ""
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser Part Number" ""
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 113.03 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3140436a-b2af-430f-bc72-b32ea22deab0")
+		)
+		(pin "1"
+			(uuid "941725b3-d31f-4aa6-8353-8d1585e230c3")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "L5")
+					(unit 1)
+				)
+			)
+		)
+	)
 )
