@@ -1,0 +1,152 @@
+(footprint "L_Coilcraft_0807SQ"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Coilcraft 0806SQ/0807SQ square air-core inductor, land pattern from Coilcraft sq_spring.pdf")
+	(tags "inductor coilcraft 0807SQ air-core")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000001")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "L_Coilcraft_0807SQ"
+		(at 0 2.3 0)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000002")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.coilcraft.com/getmedia/b4a6ff85-4c1f-448e-aea7-541369538706/sq_spring.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a1b2c3d4-0807-4001-8001-000000000003")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Square Air Core Inductor Coilcraft 0807SQ series"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a1b2c3d4-0807-4001-8001-000000000004")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -0.4 -1.15)
+		(end 0.4 -1.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000010")
+	)
+	(fp_line
+		(start -0.4 1.15)
+		(end 0.4 1.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000011")
+	)
+	(fp_rect
+		(start -1.15 -1.25)
+		(end 1.15 1.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000012")
+	)
+	(fp_line
+		(start -0.9 -1.05)
+		(end -0.9 1.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000013")
+	)
+	(fp_line
+		(start -0.9 -1.05)
+		(end 0.9 -1.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000014")
+	)
+	(fp_line
+		(start -0.9 1.05)
+		(end 0.9 1.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000015")
+	)
+	(fp_line
+		(start 0.9 1.05)
+		(end 0.9 -1.05)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000016")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a1b2c3d4-0807-4001-8001-000000000017")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -0.8 0)
+		(size 0.55 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "a1b2c3d4-0807-4001-8001-000000000020")
+	)
+	(pad "2" smd roundrect
+		(at 0.8 0)
+		(size 0.55 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "a1b2c3d4-0807-4001-8001-000000000021")
+	)
+	(embedded_fonts no)
+)

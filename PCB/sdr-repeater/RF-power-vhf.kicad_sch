@@ -2527,16 +2527,7 @@
 		)
 		(uuid "2049724d-7aa6-4d23-b779-8888a52b0622")
 	)
-	(wire
-		(pts
-			(xy 113.03 121.92) (xy 113.03 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20d5b342-3b9c-4696-aabd-00febc71fb39")
-	)
+	
 	(wire
 		(pts
 			(xy 130.81 80.01) (xy 130.81 81.28)
@@ -2627,16 +2618,7 @@
 		)
 		(uuid "2e351d54-1b71-4857-86d5-dd3e538aff1d")
 	)
-	(wire
-		(pts
-			(xy 100.33 113.03) (xy 104.14 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33a241fe-a162-4ee5-9f6e-ebb8e4695f1c")
-	)
+	
 	(wire
 		(pts
 			(xy 109.22 88.9) (xy 109.22 90.17)
@@ -2707,16 +2689,7 @@
 		)
 		(uuid "4b6fe557-226e-48fa-a407-e9746d714a45")
 	)
-	(wire
-		(pts
-			(xy 113.03 113.03) (xy 113.03 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c0c2a81-0fe9-455e-bbe7-64e5707a9042")
-	)
+	
 	(wire
 		(pts
 			(xy 73.66 109.22) (xy 73.66 110.49)
@@ -2757,16 +2730,7 @@
 		)
 		(uuid "50aa6837-0a8f-4c88-88fc-2f4beb28adbe")
 	)
-	(wire
-		(pts
-			(xy 114.3 113.03) (xy 113.03 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50d5000a-2cc9-40f2-8e94-a908a5fc7611")
-	)
+	
 	(wire
 		(pts
 			(xy 162.56 113.03) (xy 162.56 114.3)
@@ -2927,16 +2891,7 @@
 		)
 		(uuid "706edb87-8455-4269-bc3f-9b7a773cbb09")
 	)
-	(wire
-		(pts
-			(xy 111.76 113.03) (xy 113.03 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71ea1de4-51a1-4d61-89ed-013374f65182")
-	)
+	
 	(wire
 		(pts
 			(xy 120.65 93.98) (xy 120.65 95.25)
@@ -3297,16 +3252,7 @@
 		)
 		(uuid "df40e867-79bd-4707-bf3f-61ae04a92c26")
 	)
-	(wire
-		(pts
-			(xy 121.92 113.03) (xy 124.46 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1f2ee98-5c35-45cc-8618-dd38c1e4adae")
-	)
+	
 	(wire
 		(pts
 			(xy 162.56 73.66) (xy 162.56 82.55)
@@ -4034,7 +3980,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "218cdcb3-ab1f-4ef4-9cf3-110b0c474070")
 		(property "Reference" "L7"
 			(at 163.83 99.568 0)
@@ -4080,7 +4026,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "DNP former parallel Lfeed; use L6 82nH"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -4576,7 +4522,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "180p"
+		(property "Value" "100p"
 			(at 159.258 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4587,7 +4533,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 163.5252 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -4609,7 +4555,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "VHF output C1 100pF C0G 100V"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4653,7 +4599,7 @@
 				)
 			)
 		)
-		(property "MPN" "GQM2195C2A181JB12D"
+		(property "MPN" "GRM1555C2A101GA01D"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4686,7 +4632,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Murata"
 			(at 162.56 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4699,6 +4645,17 @@
 		)
 		(property "DigiKey" "490-7181-1-ND"
 			(at 162.56 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4744,7 +4701,7 @@
 				)
 			)
 		)
-		(property "Value" "30p"
+		(property "Value" "39p"
 			(at 196.85 109.474 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4754,7 +4711,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 200.66 112.0648 0)
 			(hide yes)
 			(show_name no)
@@ -4776,7 +4733,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "VHF output Cblk 39pF C0G 100V"
 			(at 196.85 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4820,7 +4777,7 @@
 				)
 			)
 		)
-		(property "MPN" "GQM1875C2E300GB12D"
+		(property "MPN" "GRM1555C2A390GA01D"
 			(at 196.85 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -4853,7 +4810,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Murata"
 			(at 196.85 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4866,6 +4823,17 @@
 		)
 		(property "DigiKey" "490-GQM1875C2E300GB12DCT-ND"
 			(at 196.85 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5168,7 +5136,7 @@
 				)
 			)
 		)
-		(property "Value" "9.1nH"
+		(property "Value" "8.2nH"
 			(at 175.768 111.252 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5200,7 +5168,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "VHF output L1 8.2nH 0603DC"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5233,7 +5201,7 @@
 				)
 			)
 		)
-		(property "PN" "994-0603DC-9N1XGRW"
+		(property "PN" "4652-0603DC-8N2XGRW-ND"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -5244,7 +5212,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603DC-9N1XGRW"
+		(property "MPN" "0603DC-8N2XGRW"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -5378,7 +5346,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "9d282720-e2dd-4d5d-8b5f-8441a239b8b3")
 		(property "Reference" "L21"
 			(at 175.768 101.6 90)
@@ -5838,7 +5806,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "180p"
+		(property "Value" "100p"
 			(at 169.164 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5849,7 +5817,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 166.6748 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -5871,7 +5839,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "VHF output C2 100pF C0G 100V"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5915,7 +5883,7 @@
 				)
 			)
 		)
-		(property "MPN" "GQM2195C2A181JB12D"
+		(property "MPN" "GRM1555C2A101GA01D"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5948,7 +5916,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Murata"
 			(at 167.64 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -5961,6 +5929,17 @@
 		)
 		(property "DigiKey" "490-7181-1-ND"
 			(at 167.64 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6355,7 +6334,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 118.11 113.03 90)
+		(at 113.03 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6374,7 +6353,7 @@
 				)
 			)
 		)
-		(property "Value" "130p"
+		(property "Value" "47p"
 			(at 118.11 108.966 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6406,7 +6385,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 130pF 50V C0G/NP0 0402 GRM (U2 VHF 130-175 input Cser/DC block)"
+		(property "Description" "VHF RFIN ladder shunt C 47pF"
 			(at 118.11 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6428,7 +6407,7 @@
 				)
 			)
 		)
-		(property "MP" "GRM1555C1H131GA01D"
+		(property "MP" "GJM1555C1H470FB01D"
 			(at 118.11 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6439,7 +6418,7 @@
 				)
 			)
 		)
-		(property "PN" "81-GRM1555C1H131GA1D"
+		(property "PN" "490-16376-1-ND"
 			(at 118.11 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6450,7 +6429,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H131GA01D"
+		(property "MPN" "GJM1555C1H470FB01D"
 			(at 118.11 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -6474,6 +6453,17 @@
 		)
 		(property "Mouser Part Number" ""
 			(at 118.11 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6788,7 +6778,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "56nH"
+		(property "Value" "82nH"
 			(at 163.576 101.346 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6810,7 +6800,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/744912156.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/744912182.pdf"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6821,7 +6811,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "VHF Lfeed 82nH WE-CAIR"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6843,7 +6833,7 @@
 				)
 			)
 		)
-		(property "MP" "744912156"
+		(property "MP" "744912182"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6854,7 +6844,7 @@
 				)
 			)
 		)
-		(property "MPN" "744912156"
+		(property "MPN" "744912182"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6887,7 +6877,7 @@
 				)
 			)
 		)
-		(property "PN" ""
+		(property "PN" "732-5643-1-ND"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6898,7 +6888,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Würth Elektronik"
+		(property "Manufacturer" "Wurth Elektronik"
 			(at 162.56 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -7393,7 +7383,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "180p"
+		(property "Value" "27p"
 			(at 182.372 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7404,7 +7394,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 183.8452 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -7426,7 +7416,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "VHF output C3 27pF C0G 100V"
 			(at 182.88 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7459,7 +7449,7 @@
 				)
 			)
 		)
-		(property "MPN" "GQM2195C2A181JB12D"
+		(property "MPN" "GRM1555C2A270GA01D"
 			(at 182.88 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7503,7 +7493,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Murata"
 			(at 182.88 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -7516,6 +7506,17 @@
 		)
 		(property "DigiKey" "490-7181-1-ND"
 			(at 182.88 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "100V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7549,7 +7550,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c24abfac-4501-4b25-928b-806cf0dfcd0f")
 		(property "Reference" "C26"
 			(at 191.262 116.84 0)
@@ -8253,7 +8254,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 113.03 118.11 0)
+		(at 109.22 113.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8274,7 +8275,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "56n"
+		(property "Value" "47nH"
 			(at 114.3 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8307,7 +8308,7 @@
 				)
 			)
 		)
-		(property "Description" "FIXED IND 56nH 0402 LQG15HS (U2 VHF 130-175 input Lsh)"
+		(property "Description" "VHF RFIN ladder series L 47nH"
 			(at 113.03 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8340,7 +8341,7 @@
 				)
 			)
 		)
-		(property "PN" "81-LQG15HS56NJ02D"
+		(property "PN" "994-0402HP-47NXGRW"
 			(at 113.03 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8351,7 +8352,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQG15HS56NJ02D"
+		(property "MPN" "0402HP-47NXGRW"
 			(at 113.03 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8384,7 +8385,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata Electronics"
+		(property "Manufacturer" "Coilcraft"
 			(at 113.03 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8621,7 +8622,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "abacd8bd-221d-4385-b003-8c779ecf47ab")
 		(property "Reference" "L9"
 			(at 186.944 109.22 90)
@@ -8780,7 +8781,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+		(property "Footprint" "SDR-lib:L_Wurth_WE-CAIR-4248"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -8791,7 +8792,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.coilcraft.com/getmedia/f3d98f97-cbe2-41fa-b3a9-518f674e881e/0603dc.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/744912133.pdf"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -8802,7 +8803,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "VHF output L2 33nH WE-CAIR"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -8824,7 +8825,7 @@
 				)
 			)
 		)
-		(property "MP" "0603DC-33NXGRW"
+		(property "MP" "744912133"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -8835,7 +8836,7 @@
 				)
 			)
 		)
-		(property "PN" "994-0603DC-33NXGRW"
+		(property "PN" "732-5640-1-ND"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -8846,7 +8847,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603DC-33NXGRW"
+		(property "MPN" "744912133"
 			(at 175.26 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -8879,7 +8880,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Coilcraft"
+		(property "Manufacturer" "Wurth Elektronik"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -9518,7 +9519,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 107.95 113.03 90)
+		(at 104.14 116.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9537,7 +9538,7 @@
 				)
 			)
 		)
-		(property "Value" "11p"
+		(property "Value" "33p"
 			(at 107.95 108.966 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9569,7 +9570,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 11pF 50V C0G/NP0 0402 GJM (U2 VHF 130-175 input Cser)"
+		(property "Description" "VHF RFIN ladder shunt C 33pF"
 			(at 107.95 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -9591,7 +9592,7 @@
 				)
 			)
 		)
-		(property "MP" "GJM1555C1H110FB01D"
+		(property "MP" "GJM1555C1H330FB01D"
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -9602,7 +9603,7 @@
 				)
 			)
 		)
-		(property "PN" "81-GJM1555C1H110FB1D"
+		(property "PN" "490-16377-1-ND"
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -9613,7 +9614,7 @@
 				)
 			)
 		)
-		(property "MPN" "GJM1555C1H110FB01D"
+		(property "MPN" "GJM1555C1H330FB01D"
 			(at 107.95 113.03 90)
 			(hide yes)
 			(show_name no)
@@ -9637,6 +9638,17 @@
 		)
 		(property "Mouser Part Number" ""
 			(at 107.95 113.03 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10692,4 +10704,1155 @@
 		(uuid "4f986580-010a-4df7-8b88-1e3ef0e87c3b")
 	)
 
+	(symbol
+		(lib_id "Device:L")
+		(at 118.11 113.03 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07570ae2-f4f5-4203-a296-71718105a4a5")
+		(property "Reference" "L29"
+			(at 120.65 111.76 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "68nH"
+			(at 120.65 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+			(at 118.11 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 118.11 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "VHF RFIN ladder series L 68nH 0402HPH"
+			(at 118.11 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402HPH-68NXGRW"
+			(at 118.11 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Coilcraft"
+			(at 118.11 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cd341350-c4be-4ef9-9554-8706a40834c0")
+		)
+		(pin "2"
+			(uuid "a3b10b3c-a6c2-4c2d-b1d2-79b5f0938d36")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "L29")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Device:C")
+		(at 121.92 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "719975e6-f9bc-4f92-85de-2e0ff154032c")
+		(property "Reference" "C78"
+			(at 124.46000000000001 115.57000000000001 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "15p"
+			(at 124.46000000000001 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "VHF RFIN ladder shunt C 15pF"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GJM1555C1H150FB01D"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 121.92 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7bc5bc8f-f0e7-48ad-8ed9-48b684884761")
+		)
+		(pin "2"
+			(uuid "c2af7cf1-7ab9-4e60-9e36-97178ac80b45")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "C78")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(wire
+		(pts
+			(xy 100.33 113.03) (xy 104.14 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16e2541f-5e0e-49bd-8bc5-c1d820626490")
+	)
+
+	(junction
+		(at 104.14 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1d00f17a-1d9b-4ac9-be8d-4953626e1b22")
+	)
+
+	(wire
+		(pts
+			(xy 104.14 113.03) (xy 105.41 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2894f508-491c-456f-bd63-38c2128d7c5e")
+	)
+
+	(junction
+		(at 113.03 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e6a76940-c3b3-4cfe-9a8e-e6f9d83c41b0")
+	)
+
+	(wire
+		(pts
+			(xy 113.03 113.03) (xy 114.3 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "732c5dbc-4872-43de-a71e-0a9ecc8f16a3")
+	)
+
+	(junction
+		(at 121.92 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "66e82b09-0928-43f3-afba-136e24c27d0d")
+	)
+
+	(wire
+		(pts
+			(xy 121.92 113.03) (xy 124.46 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39dc8d67-0164-44e0-9414-1f1a97240455")
+	)
+
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 110.49 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0237736a-3e51-44de-8477-22c84bf752a8")
+		(property "Reference" "R52"
+			(at 133.35 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "82"
+			(at 133.35 111.75999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "R52 RFIN series stabilizer 82R thin-film || L26"
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RG1005P-820-B-T5"
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Susumu"
+			(at 130.81 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ce8ab13b-f047-4092-8891-26a1f3c40f92")
+		)
+		(pin "2"
+			(uuid "e86ab911-9ca4-4ca5-bba5-fbc7067832c1")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "R52")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Device:L")
+		(at 130.81 115.57 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "09ec82cf-808b-49e5-acce-e004d8686273")
+		(property "Reference" "L26"
+			(at 133.35 114.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "12nH"
+			(at 133.35 116.83999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+			(at 130.81 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "L26 RFIN series stabilizer 12nH || R52"
+			(at 130.81 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402HP-12NXGRW"
+			(at 130.81 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Coilcraft"
+			(at 130.81 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6440c31a-1cc0-4d37-9c23-210664193902")
+		)
+		(pin "2"
+			(uuid "ef2f2f33-e084-493f-9156-45f62a7d18c0")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "L26")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(wire
+		(pts
+			(xy 124.46 113.03) (xy 127.0 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1251a2a-ccb6-400e-a8b0-9296af33b651")
+	)
+
+	(junction
+		(at 127.0 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a3fbd513-45ad-4368-87bd-ec532c3a11c3")
+	)
+
+	(wire
+		(pts
+			(xy 127.0 113.03) (xy 127.0 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bafad37a-376c-494c-879c-f241dc809c0c")
+	)
+
+	(wire
+		(pts
+			(xy 127.0 113.03) (xy 127.0 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81ac0172-9ef0-4ad4-96b2-849997144a07")
+	)
+
+	(wire
+		(pts
+			(xy 134.62 110.49) (xy 134.62 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e944e82c-2b90-4548-a608-3bb51b3814ed")
+	)
+
+	(wire
+		(pts
+			(xy 134.62 115.57) (xy 134.62 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e1b6705-c46d-4d65-88fc-009e8986643a")
+	)
+
+	(junction
+		(at 134.62 113.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0e8d44be-1855-4453-801e-223bec2406d9")
+	)
+
+	(wire
+		(pts
+			(xy 134.62 113.03) (xy 140.97 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ea71f0c-5ccf-4829-aaed-29381865a8fb")
+	)
+
+	(symbol
+		(lib_id "Device:R")
+		(at 134.62 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ee44bf57-ec6e-4962-929e-ea124dbb7f9f")
+		(property "Reference" "R53"
+			(at 137.16 115.57000000000001 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22"
+			(at 137.16 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 134.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "R53 RFIN LF damper 22 ohm"
+			(at 134.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402FR-0722RL"
+			(at 134.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 134.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3826d791-0857-4943-a3ba-45e9d3cd5f9b")
+		)
+		(pin "2"
+			(uuid "f1280cf3-8e85-40da-a5b0-a396850ec8b5")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "R53")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Device:L")
+		(at 134.62 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "314f00a2-b865-4835-9e5a-296158f42eb8")
+		(property "Reference" "L27"
+			(at 137.16 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "47nH"
+			(at 137.16 125.72999999999999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+			(at 134.62 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "L27 RFIN LF damper 47nH #1"
+			(at 134.62 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402HP-47NXGRW"
+			(at 134.62 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Coilcraft"
+			(at 134.62 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "464d9a59-e822-4d0a-88a7-8b014f18be87")
+		)
+		(pin "2"
+			(uuid "c506cf05-5ce4-43ba-99cc-64e45252ddb7")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "L27")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "Device:L")
+		(at 134.62 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0f7df9bb-f9a9-4117-bf26-af9daa5058e2")
+		(property "Reference" "L28"
+			(at 137.16 130.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "47nH"
+			(at 137.16 133.35000000000002 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+			(at 134.62 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "L28 RFIN LF damper 47nH #2"
+			(at 134.62 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402HP-47NXGRW"
+			(at 134.62 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Coilcraft"
+			(at 134.62 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d992c6bd-44a7-45f5-855a-da7e1a35b8ff")
+		)
+		(pin "2"
+			(uuid "36ee4324-60a4-4094-aec7-16c9978ca448")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "L28")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
+		(lib_id "power:GND")
+		(at 134.62 135.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "750c75e3-1fe9-44a4-ab4a-bb9d6c1dec25")
+		(property "Reference" "#PWR51"
+			(at 134.62 134.61999999999998 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 134.62 138.42999999999998 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 134.62 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fed82edb-2fb2-4261-b29a-3f8cc119fb1e")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "#PWR51")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+
+(symbol
+		(lib_id "power:GND")
+		(at 104.14 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c7c02f29-f6af-4e57-a738-11a26728fade")
+		(property "Reference" "#PWR60"
+			(at 104.14 119.38000000000001 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 104.14 123.19000000000001 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccea22f1-cdf2-4db1-8ddf-870fbc30dcdc")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "#PWR60")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	
+
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "92a4faf2-85a4-4fad-b346-e6c4e7589dfa")
+		(property "Reference" "#PWR62"
+			(at 121.92 119.38000000000001 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 123.19000000000001 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "053ee9ff-4b10-4480-856e-657466162f1c")
+		)
+		(instances
+			(project "sdr-repeater"
+				(path "/e47f591f-8c53-4d9a-afaa-5a9aa8d9a460/a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d"
+					(reference "#PWR62")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(wire
+		(pts
+			(xy 104.14 120.65) (xy 104.14 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bd7f7c8-9070-48e0-8d83-0170f976fa46")
+	)
+	(wire
+		(pts
+			(xy 113.03 120.65) (xy 113.03 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc1239b1-44e7-4b4d-8a11-073e23d28418")
+	)
+	(wire
+		(pts
+			(xy 121.92 120.65) (xy 121.92 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f710771-00e3-4ecb-856c-1581e526acfe")
+	)
 )
