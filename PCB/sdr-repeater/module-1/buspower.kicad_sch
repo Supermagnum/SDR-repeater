@@ -7116,12 +7116,6 @@
 		(uuid "a62756de-8423-45e5-bf2e-c2e294c61bcf")
 	)
 	(junction
-		(at 229.87 214.63)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a6c507e8-22a0-4ccf-9925-ee36d4fe5a4a")
-	)
-	(junction
 		(at 121.92 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7230,12 +7224,6 @@
 		(uuid "e4883804-8aa4-48b0-9726-d0fc320ca06b")
 	)
 	(junction
-		(at 222.25 214.63)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e6674604-1449-4da7-8894-be2488574636")
-	)
-	(junction
 		(at 111.76 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7258,6 +7246,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f0febf76-b927-4822-b447-1cc643b2710a")
+	)
+	(junction
+		(at 222.25 207.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f1c0a8d4-6e29-4b73-9a15-7d2e4c8b0f63")
 	)
 	(junction
 		(at 111.76 125.73)
@@ -7298,10 +7292,6 @@
 		(uuid "453ab870-c394-4dda-8342-fbcf5f826681")
 	)
 	(no_connect
-		(at 81.28 48.26)
-		(uuid "5560e6fc-ac13-4a6b-91c3-97f7fef39b2f")
-	)
-	(no_connect
 		(at 88.9 48.26)
 		(uuid "672e2e37-a2ba-4d3b-ae25-d149ae004240")
 	)
@@ -7316,10 +7306,6 @@
 	(no_connect
 		(at 127 100.33)
 		(uuid "9e64e88b-a348-4f00-aa02-3ea4acf8d345")
-	)
-	(no_connect
-		(at 78.74 48.26)
-		(uuid "a0a1ed3d-6319-410d-bb6b-f4f7ecdc1baf")
 	)
 	(no_connect
 		(at 96.52 48.26)
@@ -8221,16 +8207,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 214.63) (xy 240.03 214.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9365fd03-cde1-4cbd-b869-bcd93fbf32f4")
-	)
-	(wire
-		(pts
 			(xy 106.68 125.73) (xy 109.22 125.73)
 		)
 		(stroke
@@ -8591,7 +8567,7 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 214.63) (xy 222.25 215.9)
+			(xy 222.25 207.01) (xy 222.25 215.9)
 		)
 		(stroke
 			(width 0)
@@ -8628,6 +8604,16 @@
 			(type default)
 		)
 		(uuid "d271da28-4100-4ee8-ba5e-5411ef577b7a")
+	)
+	(wire
+		(pts
+			(xy 21.59 214.63) (xy 59.69 214.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2a9c7e1-4b80-4f35-9c16-8e3a1d0b7f42")
 	)
 	(wire
 		(pts
@@ -8841,7 +8827,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 214.63) (xy 229.87 214.63)
+			(xy 185.42 214.63) (xy 240.03 214.63)
 		)
 		(stroke
 			(width 0)

@@ -102,7 +102,7 @@
 		)
 		(sheet
 			(number "3")
-			(name "/Filters, VSWR and  power/")
+			(name "/Filters, VSWR and power/")
 			(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			(title_block
 				(title)
@@ -5945,7 +5945,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -5960,7 +5960,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "244e2f0f-6346-4caf-a625-b8966e5c0edb")
@@ -6011,7 +6011,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6026,7 +6026,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "72dd78d3-1763-41d2-8f50-3d4999a6d2c1")
@@ -6077,7 +6077,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6092,7 +6092,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "01fc3a72-0f43-4fa2-8773-57a1636e9cfb")
@@ -6143,7 +6143,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6158,7 +6158,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "50d221bd-6d64-44ac-a083-ea5302e80e89")
@@ -6209,7 +6209,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6224,7 +6224,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "d18f70be-ab8a-4a09-81a8-f6de11cd1a0c")
@@ -6275,7 +6275,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6290,7 +6290,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "a019258a-51ab-43c6-9790-210d43e7007c")
@@ -6341,7 +6341,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6356,7 +6356,7 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "99a367ed-8051-412b-a441-426bae7791dd")
@@ -6434,7 +6434,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6449,7 +6449,7 @@
 				(value "Filter*Mini?Circuits*FV1206*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "49f10caa-af6a-4db4-be9a-91e97fac30cb")
@@ -6592,14 +6592,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
 				(value "swrfilters.kicad_sch")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "c6eea0a9-89b2-4746-9ce4-855f2a9398ca")
@@ -6653,7 +6653,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6668,7 +6668,7 @@
 				(value "Choke_* *Coil* Inductor_* L_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "2a3d1d72-78a1-481a-8b1c-1df9bbba0d7d")
@@ -6725,7 +6725,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6740,7 +6740,7 @@
 				(value "Choke_* *Coil* Inductor_* L_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "629e0682-138d-43c3-817e-c1a578073426")
@@ -6797,7 +6797,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6812,7 +6812,7 @@
 				(value "Choke_* *Coil* Inductor_* L_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "fe38b47a-da3e-4fca-8d9f-b2df7f329233")
@@ -6869,7 +6869,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6884,7 +6884,7 @@
 				(value "Shield_*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "4b9ecac3-3807-42f4-915c-0c98c0af4e07")
@@ -6938,7 +6938,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "Filters, VSWR and  power")
+				(value "Filters, VSWR and power")
 			)
 			(property
 				(name "Sheetfile")
@@ -6953,7 +6953,7 @@
 				(value "RDC-20-52-10W+*")
 			)
 			(sheetpath
-				(names "/Filters, VSWR and  power/")
+				(names "/Filters, VSWR and power/")
 				(tstamps "/3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd/")
 			)
 			(tstamps "9967bcba-c0ed-4821-ba7f-e0a60c234653")

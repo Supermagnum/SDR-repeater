@@ -1,0 +1,20 @@
+net_pattern = "RF_*"
+via_fence = true
+return_vias = true
+lock_first = true
+auto_place_cans = true
+place_rf_cans = false
+sheet_can_membership = false
+material = "fr4"
+
+[RF_145M]
+impedance = 50
+line = "cpwg"
+harmonic = 3
+max_vias = 2
+
+[RF_435M]
+impedance = 50
+line = "cpwg"
+harmonic = 3
+max_vias = 2
