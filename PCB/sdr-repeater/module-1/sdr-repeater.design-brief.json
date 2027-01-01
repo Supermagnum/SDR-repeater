@@ -1,0 +1,162 @@
+{
+  "cans": [
+    {
+      "name": "SH1",
+      "ref": "SH1",
+      "zone": [
+        95.1494,
+        151.3494,
+        131.3606,
+        187.5606
+      ],
+      "side": "F",
+      "interior_height_mm": 2.5,
+      "source": "RF tab: can height control",
+      "members": {
+        "F": {
+          "in": [
+            "C15",
+            "C17",
+            "L14",
+            "L29",
+            "L5",
+            "U4",
+            "U5",
+            "U6",
+            "U7",
+            "U8"
+          ],
+          "either": []
+        }
+      },
+      "context": {
+        "derived_from": "rf_cans.suggest_cans",
+        "detection": "name",
+        "netlist": "sdr-repeater.net"
+      }
+    },
+    {
+      "name": "SH2",
+      "ref": "SH2",
+      "zone": [
+        143.8594,
+        151.3494,
+        180.0706,
+        187.5606
+      ],
+      "side": "F",
+      "interior_height_mm": 2.5,
+      "source": "RF tab: can height control",
+      "members": {
+        "F": {
+          "in": [
+            "C1",
+            "C10",
+            "C13",
+            "C14",
+            "C3",
+            "C6",
+            "C7",
+            "L1",
+            "L23",
+            "L3",
+            "L4",
+            "R50",
+            "U1"
+          ],
+          "either": []
+        }
+      },
+      "context": {
+        "derived_from": "rf_cans.suggest_cans",
+        "detection": "name",
+        "netlist": "sdr-repeater.net"
+      }
+    },
+    {
+      "name": "SH3",
+      "ref": "SH3",
+      "zone": [
+        143.8594,
+        205.3694,
+        180.0706,
+        241.5806
+      ],
+      "side": "F",
+      "interior_height_mm": 2.5,
+      "source": "RF tab: can height control",
+      "members": {
+        "F": {
+          "in": [
+            "C12",
+            "C36",
+            "L15",
+            "L16",
+            "R11",
+            "R13",
+            "R15",
+            "R16",
+            "R17",
+            "U10",
+            "U11",
+            "U12"
+          ],
+          "either": []
+        }
+      },
+      "context": {
+        "derived_from": "rf_cans.suggest_cans",
+        "detection": "name",
+        "netlist": "sdr-repeater.net"
+      }
+    },
+    {
+      "name": "SH4",
+      "ref": "SH4",
+      "zone": [
+        229.4944,
+        83.5744,
+        265.7056,
+        119.7856
+      ],
+      "side": "F",
+      "interior_height_mm": 2.5,
+      "source": "RF tab: can height control",
+      "members": {
+        "F": {
+          "in": [
+            "C20",
+            "C21",
+            "C24",
+            "C26",
+            "C27",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32",
+            "C33",
+            "C34",
+            "FL1",
+            "L10",
+            "L11",
+            "L12",
+            "L13",
+            "L21",
+            "L7",
+            "L8",
+            "L9",
+            "U2",
+            "U3"
+          ],
+          "either": []
+        }
+      },
+      "context": {
+        "derived_from": "rf_cans.suggest_cans",
+        "detection": "name",
+        "netlist": "sdr-repeater.net"
+      }
+    }
+  ]
+}
