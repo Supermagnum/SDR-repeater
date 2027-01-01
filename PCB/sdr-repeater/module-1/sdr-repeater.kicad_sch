@@ -31,7 +31,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd")
-		(property "Sheetname" "Filters, VSWR and  power"
+		(property "Sheetname" "Filters, VSWR and power"
 			(at 186.69 246.9384 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -169,7 +169,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "9d3ec843-a999-4a64-87e3-e12b719414b1")
-		(property "Sheetname" "RF power amp"
+		(property "Sheetname" "RF power amp UHF"
 			(at 20.32 245.6684 0)
 			(show_name no)
 			(do_not_autoplace no)

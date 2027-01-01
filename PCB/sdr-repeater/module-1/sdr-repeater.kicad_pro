@@ -669,10 +669,19 @@
     },
     "net_colors": {},
     "netclass_assignments": {
-      "+12V_PA": [
+      "+12V_PA_UHF": [
+        "high-power"
+      ],
+      "+12V_PA_VHF": [
         "high-power"
       ],
       "+5V": [
+        "high-power"
+      ],
+      "+5V_PA_UHF": [
+        "high-power"
+      ],
+      "+5V_PA_VHF": [
         "high-power"
       ],
       "/Attunators/att-rf": [
@@ -687,13 +696,7 @@
       "Net-(C10-Pad2)": [
         "RF_50"
       ],
-      "Net-(C15-Pad2)": [
-        "RF_50"
-      ],
-      "Net-(C17-Pad2)": [
-        "RF_50"
-      ],
-      "Net-(C3-Pad2)": [
+      "Net-(C17-Pad1)": [
         "RF_50"
       ],
       "Net-(C36-Pad2)": [
@@ -703,6 +706,12 @@
         "RF_50"
       ],
       "Net-(L14-Pad2)": [
+        "RF_50"
+      ],
+      "Net-(L23-Pad2)": [
+        "RF_50"
+      ],
+      "Net-(L26-Pad2)": [
         "RF_50"
       ],
       "Net-(R11-Pad2)": [
@@ -1037,13 +1046,13 @@
         "uuid": "e47f591f-8c53-4d9a-afaa-5a9aa8d9a460"
       }
     ],
-    "used_designators": "#FLG1-10,#PWR1-126,#PWR145-148,#PWR213,C1-70,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-7,R1-36,R41,R55-56,R58-59,R62,SH1-5,U1-13,Y1-2",
+    "used_designators": "#FLG1-10,#PWR1-126,#PWR145-148,#PWR213,C1-70,C79,D1-3,FB1-21,FL1-2,IC1,J1-7,JP1-3,L1-18,Q1-7,R1-37,R41,R54-56,R58-59,R62,SH1-5,TH1,TH3,U1-13,Y1-2",
     "variants": []
   },
   "sheets": [
     [
       "9d3ec843-a999-4a64-87e3-e12b719414b1",
-      "RF power amp"
+      "RF power amp UHF"
     ],
     [
       "a7c3e91d-2b4f-4e8a-9c1d-5f6e7a8b9c0d",
@@ -1051,7 +1060,7 @@
     ],
     [
       "3167f4bb-37a8-47a5-8e3f-b88a0f75a3cd",
-      "Filters, VSWR and  power"
+      "Filters, VSWR and power"
     ],
     [
       "5b039681-8c70-4226-84b3-8a139d6c711c",
